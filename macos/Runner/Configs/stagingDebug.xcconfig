@@ -1,0 +1,6 @@
+#include "../../Flutter/stagingDebug.xcconfig"
+#include "Warnings.xcconfig"
+
+ASSET_PREFIX=staging
+BUNDLE_NAME=I-Store STG
+BUNDLE_DISPLAY_NAME=I-Store STG

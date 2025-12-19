@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:i_store/core/di/service_locator.dart';
+import 'package:i_store/core/navigation/navigation_service.dart';
+import 'package:i_store/core/theme/app_theme.dart';
+import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
+import 'package:i_store/features/Home/bloc/home_bloc.dart';
+import 'package:i_store/features/Product/bloc/product_bloc.dart';
+import 'package:i_store/features/Splash/bloc/splash_bloc.dart';
+import 'package:i_store/features/Splash/ui/pages/splash_page.dart';
+import 'package:i_store/features/cart/bloc/cart_bloc.dart';
+import 'package:i_store/l10n/l10n.dart';
+
+//for local
+// flutter gen-l10n
+
+//for flavor
+// dart pub run flutter_flavorizr
+
+//for get it
+// dart run build_runner watch --delete-conflicting-outputs
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (ctx) => getIt<SplashBloc>()..add(CheckUser())),
+        BlocProvider(create: (ctx) => getIt<AuthBloc>()),
+        BlocProvider(
+          create: (ctx) => getIt<ProductBloc>()..add(LoadProducts()),
+        ),
+        BlocProvider(create: (ctx) => getIt<HomeBloc>()),
+        BlocProvider(create: (ctx) => getIt<CartBloc>()),
+      ],
+      child: MaterialApp(
+        title: "I Store",
+        navigatorKey: getIt<NavigationService>().navigatorKey,
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        locale: const Locale('en'),
+        supportedLocales: S.supportedLocales,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        home: SplashPage(),
+      ),
+    );
+  }
+}

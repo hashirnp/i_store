@@ -1,0 +1,26 @@
+flavors:
+  production:
+    app:
+      name: "I-Store"
+      icon: "assets/icons/production/production.png"       
+    android:
+      applicationId: "com.np.istore"
+      adaptiveIcon:                                     
+        foreground: "assets/icons/production/production.png"
+        background: "assets/icons/production/production.png"
+    ios:
+      bundleId: "com.np.istore"
+      icon: "assets/icons/production/production.png" 
+  staging:
+    app:
+      name: "I-Store STG"
+      icon: "assets/icons/staging/staging.png"
+    android:
+      applicationId: "com.np.istore.staging"
+      adaptiveIcon:
+        foreground: "assets/icons/staging/staging.png"
+        background: "assets/icons/staging/staging.png"
+    ios:
+      bundleId: "com.np.istore.staging"
+      icon: "assets/icons/staging/staging.png"
+    

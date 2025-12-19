@@ -1,0 +1,170 @@
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/services.dart';
+import 'package:i_store/core/di/service_locator.dart';
+import 'package:i_store/core/error/failure.dart';
+import 'package:i_store/features/Auth/domain/entities/user.dart';
+import 'package:i_store/features/Auth/domain/repositories/auth_repository.dart';
+import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart' hide User;
+import 'package:injectable/injectable.dart';
+
+@LazySingleton(as: AuthRepository)
+class AuthRepositoryImpl implements AuthRepository {
+  final FirebaseAuth _firebaseAuth;
+  final FirebaseStorage _firebaseStorage;
+  final FirebaseFirestore _firestore;
+
+  AuthRepositoryImpl(
+    this._firebaseAuth,
+    this._firebaseStorage,
+    this._firestore,
+  );
+
+  @override
+  Future<Either<Failure, User>> login({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final result = await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      final firebaseUser = result.user!;
+      return Right(_mapUser(firebaseUser));
+    } on FirebaseAuthException catch (e) {
+      return Left(AuthFailure(e.message ?? 'Login failed'));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, User>> register({
+    required String email,
+    required String password,
+    required String name,
+    String? profileImage,
+  }) async {
+    try {
+      log("starting user creation");
+      final result = await _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      log("user created");
+      final firebaseUser = result.user!;
+      await firebaseUser.updateDisplayName(name);
+
+      final photoUrl = await _handleProfileImage(
+        uid: firebaseUser.uid,
+        profileImage: profileImage,
+      );
+      log("profile image handled");
+
+      await _saveUser(
+        uid: firebaseUser.uid,
+        email: email,
+        name: name,
+        photoUrl: photoUrl,
+      );
+      log("user saved to firestore");
+
+      await firebaseUser.updatePhotoURL(photoUrl);
+      log("photo URL updated");
+
+      return Right(_mapUser(firebaseUser));
+    } on FirebaseAuthException catch (e) {
+      return Left(AuthFailure(e.message ?? 'Registration failed'));
+    } catch (e) {
+      await _rollbackUser();
+
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> logout() async {
+    try {
+      await _firebaseAuth.signOut();
+      return const Right(unit);
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> checkUserLoggedIn() async {
+    try {
+      return Right(_firebaseAuth.currentUser != null);
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  // 🔹 Private mapper
+  User _mapUser(dynamic user) {
+    return User(
+      id: user.uid,
+      email: user.email ?? '',
+      name: user.displayName ?? '',
+    );
+  }
+
+  Future<String> _handleProfileImage({
+    required String uid,
+    String? profileImage,
+  }) async {
+    if (profileImage != null && profileImage.isNotEmpty) {
+      return _uploadProfileImage(uid, profileImage);
+    } else {
+      return _uploadDefaultProfileImage(uid);
+    }
+  }
+
+  Future<String> _uploadProfileImage(String uid, String imagePath) async {
+    final ref = _firebaseStorage.ref('users/$uid/profile.jpg');
+    await ref.putFile(File(imagePath));
+    return await ref.getDownloadURL();
+  }
+
+  Future<String> _uploadDefaultProfileImage(String uid) async {
+    final data = await rootBundle.load('assets/images/default_profile.jpg');
+
+    final ref = _firebaseStorage.ref('users/$uid/profile.jpg');
+    await ref.putData(data.buffer.asUint8List());
+
+    return await ref.getDownloadURL();
+  }
+
+  Future<void> _saveUser({
+    required String uid,
+    required String email,
+    required String name,
+    required String photoUrl,
+  }) {
+    return _firestore.collection('users').doc(uid).set({
+      'uid': uid,
+      'email': email,
+      'name': name,
+      'photoUrl': photoUrl,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  Future<void> _rollbackUser() async {
+    try {
+      if (getIt<FirebaseAuth>().currentUser != null) {
+        await getIt<FirebaseAuth>().currentUser!.delete();
+      }
+    } catch (_) {
+      // swallow error
+      // (nothing more we can do safely here)
+    }
+  }
+}

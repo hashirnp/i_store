@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+
+  "loginIn": "Log In",
+  "welcomeBack": "Welcome back!",
+  "email": "Email",
+  "password": "Password",
+  "signIn": "Sign In",
+  "forgetPassword": "Forgot Password",
+  "createAccount": "Create Account",
+  "enterValidEmail": "Enter a valid email",
+  "enterValidPassword": "Enter a valid password",
+  "invalidEmail": "Invalid email",
+  "registrationFailed": "Registration failed","passwordMinLength": "At least 8 characters",
+  "passwordUppercase": "One uppercase letter",
+  "passwordLowercase": "One lowercase letter",
+  "passwordNumber": "One number",
+
+  "products": "Products",
+  "searchProducts": "Search for Products",
+  "clear":"Clear",
+  "checkOut": "Check Out",
+  "subtotal": "Subtotal",
+  "delivery": "Delivery",
+  "estimatedTotal": "Estimated Total",
+
+  "home": "Home",
+  "search": "Search",
+  "cart": "Cart",
+  "profile": "Profile",
+
+  "name": "Name"
+}

@@ -1,0 +1,91 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'l10n.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Malayalam (`ml`).
+class SMl extends S {
+  SMl([String locale = 'ml']) : super(locale);
+
+  @override
+  String get loginIn => 'ലോഗിൻ ചെയ്യുക';
+
+  @override
+  String get welcomeBack => 'വീണ്ടും സ്വാഗതം!';
+
+  @override
+  String get email => 'ഇമെയിൽ';
+
+  @override
+  String get password => 'പാസ്‌വേഡ്';
+
+  @override
+  String get signIn => 'സൈൻ ഇൻ';
+
+  @override
+  String get forgetPassword => 'പാസ്‌വേഡ് മറന്നോ?';
+
+  @override
+  String get createAccount => 'അക്കൗണ്ട് സൃഷ്ടിക്കുക';
+
+  @override
+  String get enterValidEmail => 'സാധുവായ ഇമെയിൽ നൽകുക';
+
+  @override
+  String get enterValidPassword => 'സാധുവായ പാസ്‌വേഡ് നൽകുക';
+
+  @override
+  String get invalidEmail => 'അസാധുവായ ഇമെയിൽ';
+
+  @override
+  String get registrationFailed => 'രജിസ്ട്രേഷൻ പരാജയപ്പെട്ടു';
+
+  @override
+  String get passwordMinLength => 'കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ';
+
+  @override
+  String get passwordUppercase => 'ഒരു വലിയ അക്ഷരം (English)';
+
+  @override
+  String get passwordLowercase => 'ഒരു ചെറിയ അക്ഷരം (English)';
+
+  @override
+  String get passwordNumber => 'ഒരു നമ്പർ';
+
+  @override
+  String get products => 'ഉൽപ്പന്നങ്ങൾ';
+
+  @override
+  String get searchProducts => 'ഉൽപ്പന്നങ്ങൾ തിരയുക';
+
+  @override
+  String get clear => 'കളയുക';
+
+  @override
+  String get checkOut => 'ചെക്ക്ഔട്ട്';
+
+  @override
+  String get subtotal => 'ഉപമൊത്തം';
+
+  @override
+  String get delivery => 'ഡെലിവറി';
+
+  @override
+  String get estimatedTotal => 'കണക്കാക്കിയ മൊത്തം';
+
+  @override
+  String get home => 'ഹോം';
+
+  @override
+  String get search => 'തിരയുക';
+
+  @override
+  String get cart => 'കാർട്ട്';
+
+  @override
+  String get profile => 'പ്രൊഫൈൽ';
+
+  @override
+  String get name => 'പേര്';
+}

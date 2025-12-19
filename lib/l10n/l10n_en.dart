@@ -1,0 +1,91 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'l10n.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class SEn extends S {
+  SEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get loginIn => 'Log In';
+
+  @override
+  String get welcomeBack => 'Welcome back!';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get forgetPassword => 'Forgot Password';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get enterValidEmail => 'Enter a valid email';
+
+  @override
+  String get enterValidPassword => 'Enter a valid password';
+
+  @override
+  String get invalidEmail => 'Invalid email';
+
+  @override
+  String get registrationFailed => 'Registration failed';
+
+  @override
+  String get passwordMinLength => 'At least 8 characters';
+
+  @override
+  String get passwordUppercase => 'One uppercase letter';
+
+  @override
+  String get passwordLowercase => 'One lowercase letter';
+
+  @override
+  String get passwordNumber => 'One number';
+
+  @override
+  String get products => 'Products';
+
+  @override
+  String get searchProducts => 'Search for Products';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get checkOut => 'Check Out';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get delivery => 'Delivery';
+
+  @override
+  String get estimatedTotal => 'Estimated Total';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get name => 'Name';
+}
