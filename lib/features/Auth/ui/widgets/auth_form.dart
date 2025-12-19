@@ -108,7 +108,9 @@ class _AuthFormState extends State<AuthForm> {
                         }
                       }
                     : null,
-                child: Text(S.of(context)!.signIn),
+                child: state.submission.status == AuthStatus.loading
+                    ? const CircularProgressIndicator(strokeWidth: 0.5)
+                    : Text(S.of(context)!.signIn),
               ),
 
               verticalSpace(16),

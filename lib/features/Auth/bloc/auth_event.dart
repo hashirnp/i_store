@@ -30,3 +30,6 @@ class ProfileImageSelected extends AuthEvent {
   final String imagePath; // keep it simple
   ProfileImageSelected(this.imagePath);
 }
+
+
+class LogOut extends AuthEvent {}

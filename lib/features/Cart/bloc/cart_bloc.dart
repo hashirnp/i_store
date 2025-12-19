@@ -13,32 +13,39 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   void _onAdd(AddToCart event, Emitter<CartState> emit) {
-    final updated = [...state.items, CartItem(product: event.product, quantity: 1)];
+    final updated = [
+      ...state.items,
+      CartItem(product: event.product, quantity: 1),
+    ];
     emit(state.copyWith(items: updated));
   }
 
   void _onIncrease(IncreaseQuantity event, Emitter<CartState> emit) {
-    emit(state.copyWith(
-      items: state.items.map((item) {
-        if (item.product.id == event.product.id) {
-          return item.copyWith(quantity: item.quantity + 1);
-        }
-        return item;
-      }).toList(),
-    ));
+    emit(
+      state.copyWith(
+        items: state.items.map((item) {
+          if (item.product.id == event.product.id) {
+            return item.copyWith(quantity: item.quantity + 1);
+          }
+          return item;
+        }).toList(),
+      ),
+    );
   }
 
   void _onDecrease(DecreaseQuantity event, Emitter<CartState> emit) {
-    emit(state.copyWith(
-      items: state.items
-          .map((item) {
-            if (item.product.id == event.product.id) {
-              return item.copyWith(quantity: item.quantity - 1);
-            }
-            return item;
-          })
-          .where((item) => item.quantity > 0)
-          .toList(),
-    ));
+    emit(
+      state.copyWith(
+        items: state.items
+            .map((item) {
+              if (item.product.id == event.product.id) {
+                return item.copyWith(quantity: item.quantity - 1);
+              }
+              return item;
+            })
+            .where((item) => item.quantity > 0)
+            .toList(),
+      ),
+    );
   }
 }

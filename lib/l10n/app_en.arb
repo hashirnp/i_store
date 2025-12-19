@@ -19,6 +19,7 @@
   "products": "Products",
   "searchProducts": "Search for Products",
   "clear":"Clear",
+  "total" : "Total",
   "checkOut": "Check Out",
   "subtotal": "Subtotal",
   "delivery": "Delivery",
@@ -29,5 +30,8 @@
   "cart": "Cart",
   "profile": "Profile",
 
-  "name": "Name"
+  "name": "Name",
+
+  "changeLanguage": "Change Language",
+  "logout":"Logout"
 }

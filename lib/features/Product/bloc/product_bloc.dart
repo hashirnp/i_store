@@ -1,5 +1,4 @@
-import 'package:bloc/bloc.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:i_store/features/Product/domain/usecases/login_usecase.dart';

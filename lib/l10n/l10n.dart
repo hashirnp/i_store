@@ -205,6 +205,12 @@ abstract class S {
   /// **'Clear'**
   String get clear;
 
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
   /// No description provided for @checkOut.
   ///
   /// In en, this message translates to:
@@ -258,6 +264,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Name'**
   String get name;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguage;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

@@ -130,5 +130,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         ),
       );
     });
+
+    /// Logout
+    on<LogOut>((e, emit) {
+      // Handle logout logic if needed
+      emit(const AuthState());
+    });
   }
 }

@@ -4,16 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Home/bloc/home_state.dart';
-import 'package:i_store/features/Home/ui/pages/tabs/cart_tab.dart';
+import 'package:i_store/features/Cart/ui/cart_tab.dart';
 import 'package:i_store/features/Home/ui/pages/tabs/home_tab.dart';
-import 'package:i_store/features/Home/ui/pages/tabs/profile_tab.dart';
+import 'package:i_store/features/Profile/ui/profile_tab.dart';
 import 'package:i_store/features/Home/ui/pages/tabs/search_tab.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  static const _pages = [HomeTab(), SearchTab(), CartTab(), ProfileTab()];
+  static const _pages = [HomeTab(), SearchTab(), CartPage(), ProfilePage()];
 
   @override
   Widget build(BuildContext context) {

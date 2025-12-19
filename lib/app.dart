@@ -6,10 +6,11 @@ import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_theme.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
 import 'package:i_store/features/Home/bloc/home_bloc.dart';
+import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
 import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Splash/bloc/splash_bloc.dart';
 import 'package:i_store/features/Splash/ui/pages/splash_page.dart';
-import 'package:i_store/features/cart/bloc/cart_bloc.dart';
+import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 //for local
@@ -29,26 +30,34 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider(create: (ctx) => getIt<SplashBloc>()..add(CheckUser())),
         BlocProvider(create: (ctx) => getIt<AuthBloc>()),
+        BlocProvider(create: (ctx) => getIt<CartBloc>()),
         BlocProvider(
           create: (ctx) => getIt<ProductBloc>()..add(LoadProducts()),
         ),
         BlocProvider(create: (ctx) => getIt<HomeBloc>()),
-        BlocProvider(create: (ctx) => getIt<CartBloc>()),
+        BlocProvider(create: (ctx) => getIt<LocaleBloc>()..add(LoadLocale())),
       ],
-      child: MaterialApp(
-        title: "I Store",
-        navigatorKey: getIt<NavigationService>().navigatorKey,
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        locale: const Locale('en'),
-        supportedLocales: S.supportedLocales,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        home: SplashPage(),
+      child: BlocBuilder<LocaleBloc, LocaleState>(
+        buildWhen: (previous, current) {
+          return previous.localeCode != current.localeCode;
+        },
+        builder: (context, state) {
+          return MaterialApp(
+            title: "I Store",
+            navigatorKey: getIt<NavigationService>().navigatorKey,
+            localizationsDelegates: const [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            locale: Locale(state.localeCode),
+            supportedLocales: S.supportedLocales,
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            home: SplashPage(),
+          );
+        },
       ),
     );
   }

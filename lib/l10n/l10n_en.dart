@@ -63,6 +63,9 @@ class SEn extends S {
   String get clear => 'Clear';
 
   @override
+  String get total => 'Total';
+
+  @override
   String get checkOut => 'Check Out';
 
   @override
@@ -88,4 +91,10 @@ class SEn extends S {
 
   @override
   String get name => 'Name';
+
+  @override
+  String get changeLanguage => 'Change Language';
+
+  @override
+  String get logout => 'Logout';
 }

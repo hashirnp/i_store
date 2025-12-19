@@ -1,3 +1,3 @@
 class StringConstants {
-  static const String userLoggedIn = 'userLoggedIn';
+  static const String localeCode = 'localeCode';
 }

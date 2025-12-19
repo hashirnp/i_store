@@ -16,6 +16,13 @@ class CartState extends Equatable {
         .quantity;
   }
 
+  double totalPrice() {
+    return items.fold(
+      0.0,
+      (total, item) => total + (item.product.price ?? 0) * item.quantity,
+    );
+  }
+
   CartState copyWith({List<CartItem>? items}) {
     return CartState(items: items ?? this.items);
   }

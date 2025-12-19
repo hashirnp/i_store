@@ -19,6 +19,12 @@ class ProductCard extends StatelessWidget {
       onTap: () {
         // Navigate to product details page
         getIt<NavigationService>().push(ProductDetailPage(product: item));
+        // getIt<NavigationService>().push(
+        //   BlocProvider.value(
+        //     value: context.read<CartBloc>(),
+        //     child: ProductDetailPage(product: item),
+        //   ),
+        // );
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +64,7 @@ class _ProductImage extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // 🖼 Product Image
+          //  Product Image
           Container(
             alignment: Alignment.center,
             padding: const EdgeInsets.all(24),

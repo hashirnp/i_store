@@ -74,7 +74,9 @@ class _CreateAccountFormState extends State<CreateAccountForm> {
                         }
                       }
                     : null,
-                child: Text(S.of(context)!.createAccount),
+                child: state.submission.status == AuthStatus.loading
+                    ? const CircularProgressIndicator(strokeWidth: 0.5)
+                    : Text(S.of(context)!.createAccount),
               );
             },
             listener: (BuildContext context, AuthState state) {

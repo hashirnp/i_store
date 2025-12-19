@@ -15,7 +15,7 @@ class ProductSkeleton extends StatelessWidget {
         childAspectRatio: 0.65,
       ),
       itemCount: 6,
-      itemBuilder: (_, __) => _SkeletonCard(),
+      itemBuilder: (_, _) => _SkeletonCard(),
     );
   }
 }

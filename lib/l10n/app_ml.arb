@@ -23,6 +23,7 @@
 
 
   "checkOut": "ചെക്ക്ഔട്ട്",
+  "total" : "ആകെ",
   "subtotal": "ഉപമൊത്തം",
   "delivery": "ഡെലിവറി",
   "estimatedTotal": "കണക്കാക്കിയ മൊത്തം",
@@ -32,5 +33,7 @@
   "cart": "കാർട്ട്",
   "profile": "പ്രൊഫൈൽ",
 
-  "name": "പേര്"
+  "name": "പേര്",
+  "changeLanguage": "ഭാഷ മാറ്റുക",
+  "logout":"പുറത്ത് കടക്കുക"  
 }

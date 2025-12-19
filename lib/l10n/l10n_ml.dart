@@ -63,6 +63,9 @@ class SMl extends S {
   String get clear => 'കളയുക';
 
   @override
+  String get total => 'ആകെ';
+
+  @override
   String get checkOut => 'ചെക്ക്ഔട്ട്';
 
   @override
@@ -88,4 +91,10 @@ class SMl extends S {
 
   @override
   String get name => 'പേര്';
+
+  @override
+  String get changeLanguage => 'ഭാഷ മാറ്റുക';
+
+  @override
+  String get logout => 'പുറത്ത് കടക്കുക';
 }

@@ -75,7 +75,7 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
       ),
       trailing: [
         IconButton(
-          tooltip: S.of(context)!.clear,
+          // tooltip: S.of(context)!.clear,
           onPressed: _clearSearch,
           icon: const Icon(Icons.close),
         ),

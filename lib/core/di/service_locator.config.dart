@@ -18,8 +18,8 @@ import 'package:i_store/core/di/di_modules.dart' as _i193;
 import 'package:i_store/core/navigation/navigation_service.dart' as _i8;
 import 'package:i_store/core/network/dio_client.dart' as _i503;
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart' as _i1031;
-import 'package:i_store/features/Auth/data/models/repositories/auth_repository_impl.dart'
-    as _i31;
+import 'package:i_store/features/Auth/data/repositories/auth_repository_impl.dart'
+    as _i93;
 import 'package:i_store/features/Auth/domain/repositories/auth_repository.dart'
     as _i548;
 import 'package:i_store/features/Auth/domain/usecases/checkuser_usecase.dart'
@@ -32,6 +32,15 @@ import 'package:i_store/features/Auth/domain/usecases/register_usecase.dart'
     as _i480;
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart' as _i228;
 import 'package:i_store/features/Home/bloc/home_bloc.dart' as _i295;
+import 'package:i_store/features/Locale/bloc/locale_bloc.dart' as _i313;
+import 'package:i_store/features/Locale/data/repositories/locale_repository_impl.dart'
+    as _i443;
+import 'package:i_store/features/Locale/domain/repositories/locale_repository.dart'
+    as _i834;
+import 'package:i_store/features/Locale/domain/usecases/change_locale_usecase.dart'
+    as _i775;
+import 'package:i_store/features/Locale/domain/usecases/get_locale_usecase.dart'
+    as _i318;
 import 'package:i_store/features/Product/bloc/product_bloc.dart' as _i798;
 import 'package:i_store/features/Product/data/repositories/product_repository_impl.dart'
     as _i1056;
@@ -51,44 +60,63 @@ import 'package:i_store/features/Splash/domain/usecases/logout_usecase.dart'
 import 'package:i_store/features/Splash/domain/usecases/register_usecase.dart'
     as _i148;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
+  }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final firebaseModule = _$FirebaseModule();
+    final customModule = _$CustomModule();
+    await gh.factoryAsync<_i460.SharedPreferences>(
+      () => customModule.sharedPreferences,
+      preResolve: true,
+    );
     gh.factory<_i228.CartBloc>(() => _i228.CartBloc());
     gh.factory<_i295.HomeBloc>(() => _i295.HomeBloc());
     gh.singleton<_i518.AppConfig>(() => _i518.AppConfig());
-    gh.lazySingleton<_i59.FirebaseAuth>(() => firebaseModule.firebaseAuth);
+    gh.lazySingleton<_i59.FirebaseAuth>(() => customModule.firebaseAuth);
     gh.lazySingleton<_i974.FirebaseFirestore>(
-      () => firebaseModule.firebaseFirestore,
+      () => customModule.firebaseFirestore,
     );
-    gh.lazySingleton<_i457.FirebaseStorage>(
-      () => firebaseModule.firebaseStorage,
-    );
+    gh.lazySingleton<_i457.FirebaseStorage>(() => customModule.firebaseStorage);
     gh.lazySingleton<_i8.NavigationService>(() => _i8.NavigationService());
     gh.lazySingleton<_i503.DioClient>(() => _i503.DioClient());
     gh.lazySingleton<_i871.ProductRepository>(
       () => _i1056.ProductRepositoryImpl(gh<_i503.DioClient>()),
     );
-    gh.lazySingleton<_i69.SplashRepository>(
-      () => _i680.SplashRepositoryImpl(gh<_i503.DioClient>()),
+    gh.lazySingleton<_i69.SplashRepository>(() => _i680.SplashRepositoryImpl());
+    gh.lazySingleton<_i834.LocaleRepository>(
+      () => _i443.LocaleRepositoryImpl(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i237.LoadProductsUsecase>(
       () => _i237.LoadProductsUsecase(gh<_i871.ProductRepository>()),
+    );
+    gh.factory<_i775.ChangeLocaleUsecase>(
+      () => _i775.ChangeLocaleUsecase(gh<_i834.LocaleRepository>()),
+    );
+    gh.factory<_i318.GetLocaleUsecase>(
+      () => _i318.GetLocaleUsecase(gh<_i834.LocaleRepository>()),
     );
     gh.factory<_i798.ProductBloc>(
       () => _i798.ProductBloc(gh<_i237.LoadProductsUsecase>()),
     );
     gh.lazySingleton<_i548.AuthRepository>(
-      () => _i31.AuthRepositoryImpl(
+      () => _i93.AuthRepositoryImpl(
         gh<_i59.FirebaseAuth>(),
         gh<_i457.FirebaseStorage>(),
         gh<_i974.FirebaseFirestore>(),
+      ),
+    );
+    gh.factory<_i1017.CheckuserUsecase>(
+      () => _i1017.CheckuserUsecase(gh<_i548.AuthRepository>()),
+    );
+    gh.factory<_i423.SplashBloc>(
+      () => _i423.SplashBloc(
+        gh<_i518.AppConfig>(),
+        gh<_i1017.CheckuserUsecase>(),
       ),
     );
     gh.factory<_i1055.LoginUsecase>(
@@ -109,23 +137,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i148.RegisterUsecase>(
       () => _i148.RegisterUsecase(gh<_i548.AuthRepository>()),
     );
+    gh.factory<_i313.LocaleBloc>(
+      () => _i313.LocaleBloc(
+        gh<_i318.GetLocaleUsecase>(),
+        gh<_i775.ChangeLocaleUsecase>(),
+      ),
+    );
     gh.factory<_i1031.AuthBloc>(
       () => _i1031.AuthBloc(
         gh<_i1055.LoginUsecase>(),
         gh<_i480.RegisterUsecase>(),
       ),
     );
-    gh.factory<_i1017.CheckuserUsecase>(
-      () => _i1017.CheckuserUsecase(gh<_i548.AuthRepository>()),
-    );
-    gh.factory<_i423.SplashBloc>(
-      () => _i423.SplashBloc(
-        gh<_i518.AppConfig>(),
-        gh<_i1017.CheckuserUsecase>(),
-      ),
-    );
     return this;
   }
 }
 
-class _$FirebaseModule extends _i193.FirebaseModule {}
+class _$CustomModule extends _i193.CustomModule {}
