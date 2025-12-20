@@ -5,6 +5,8 @@ import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_theme.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
+import 'package:i_store/features/Cart/bloc/cart_event.dart';
+import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
 import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
 import 'package:i_store/features/Product/bloc/product_bloc.dart';
@@ -32,7 +34,7 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider(create: (ctx) => getIt<SplashBloc>()..add(CheckUser())),
         BlocProvider(create: (ctx) => getIt<AuthBloc>()),
-        BlocProvider(create: (ctx) => getIt<CartBloc>()),
+        BlocProvider(create: (ctx) => getIt<CartBloc>()..add(LoadCartItems())),
         BlocProvider(
           create: (ctx) => getIt<ProductBloc>()..add(LoadProducts()),
         ),
@@ -41,6 +43,7 @@ class App extends StatelessWidget {
         BlocProvider(
           create: (ctx) => getIt<WishListBloc>()..add(LoadWishList()),
         ),
+        BlocProvider(create: (ctx) => getIt<CheckoutBloc>()),
       ],
       child: BlocBuilder<LocaleBloc, LocaleState>(
         buildWhen: (previous, current) {

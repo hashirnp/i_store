@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/di/service_locator.dart';
@@ -8,6 +6,7 @@ import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:i_store/features/Product/ui/widgets/add_to_cart.dart';
+import 'package:i_store/l10n/l10n.dart';
 
 class ProductDetailPage extends StatefulWidget {
   final Product product;
@@ -77,7 +76,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           // Price
           Text(
-            "\$${widget.product.price?.toStringAsFixed(2) ?? '--'}",
+            "₹${widget.product.price?.toStringAsFixed(2) ?? '--'}",
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Colors.green,
               fontWeight: FontWeight.w600,
@@ -110,27 +109,50 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           AddToCartSection(product: widget.product),
 
           //similar products
-          BlocBuilder<ProductBloc, ProductState>(
-            buildWhen: (previous, current) {
-              if (previous is ProductLoaded && current is ProductLoaded) {
-                return previous.similarProducts != current.similarProducts;
-              }
-              return false;
-            },
-            builder: (context, state) {
-              if (state is! ProductLoaded || state.similarProducts.isEmpty) {
-                return const SizedBox.shrink();
-              }
+          SimilarProducts(),
+        ],
+      ),
+    );
+  }
+}
 
-              final similar = state.similarProducts;
+class SimilarProducts extends StatelessWidget {
+  const SimilarProducts({super.key});
 
-              return Container(
-                height: 175,
-                padding: const EdgeInsets.only(
-                  bottom: kBottomNavigationBarHeight,
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ProductBloc, ProductState>(
+      buildWhen: (previous, current) {
+        if (previous is ProductLoaded && current is ProductLoaded) {
+          return previous.similarProducts != current.similarProducts;
+        }
+        return false;
+      },
+      builder: (context, state) {
+        if (state is! ProductLoaded || state.similarProducts.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        final similar = state.similarProducts;
+
+        return Container(
+          height: 200,
+          padding: const EdgeInsets.only(bottom: kBottomNavigationBarHeight),
+          margin: const EdgeInsets.only(top: 12),
+          child: Column(
+            mainAxisAlignment: .start,
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                S.of(context)!.similarProducts,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
                 ),
-                margin: const EdgeInsets.only(top: 8),
+              ),
+              Expanded(
                 child: ListView.separated(
+                  shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   itemCount: similar.length,
@@ -172,11 +194,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     );
                   },
                 ),
-              );
-            },
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

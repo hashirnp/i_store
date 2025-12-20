@@ -4,11 +4,16 @@ import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/theme/app_theme.dart';
+import 'package:i_store/core/widgets/custom_loading_dialog_with_text.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/features/Cart/ui/widgets/cart_item_title.dart';
+import 'package:i_store/features/Cart/ui/widgets/check_out_bar.dart';
+import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
+import 'package:i_store/features/Checkout/bloc/check_out_state.dart';
 import 'package:i_store/features/Product/ui/pages/product_detail_page.dart';
+import 'package:i_store/features/Product/ui/widgets/product_skeleton.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 class CartPage extends StatelessWidget {
@@ -19,44 +24,69 @@ class CartPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: BlocBuilder<CartBloc, CartState>(
-        builder: (context, state) {
-          if (state.items.isEmpty) {
-            return const _EmptyCart();
+      child: BlocListener<CheckoutBloc, CheckoutState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          if (state.status == CheckoutStatus.processing) {
+            showDialog(
+              context: context,
+              barrierDismissible: false, // prevent dismiss
+              builder: (_) => const CustomLoadingDialogWithText(
+                title: 'Initiating Payment...',
+              ),
+            );
           }
 
-          return Stack(
-            children: [
-              ListView.separated(
-                padding: const EdgeInsets.fromLTRB(
-                  16,
-                  16,
-                  16,
-                  _checkoutBarHeight + 16, // 🔥 KEY FIX
-                ),
-                itemCount: state.items.length,
-                separatorBuilder: (_, _) => verticalSpace(8),
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () => getIt<NavigationService>().push(
-                      ProductDetailPage(product: state.items[index].product),
-                    ),
-                    child: CartItemTile(item: state.items[index]),
-                  );
-                },
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: SizedBox(
-                  height: _checkoutBarHeight,
-                  child: const _CheckoutBar(),
-                ),
-              ),
-            ],
-          );
+          if (state.status == CheckoutStatus.success ||
+              state.status == CheckoutStatus.failure) {
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context); // close loading dialog
+            }
+          }
         },
+        child: BlocBuilder<CartBloc, CartState>(
+          builder: (context, state) {
+            if (state.status == CartStatus.loading) {
+              return const ProductSkeleton();
+            }
+
+            if (state.items.isEmpty) {
+              return const _EmptyCart();
+            }
+
+            return Stack(
+              children: [
+                ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(
+                    16,
+                    16,
+                    16,
+                    _checkoutBarHeight + 16,
+                  ),
+                  itemCount: state.items.length,
+                  separatorBuilder: (_, _) => verticalSpace(8),
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () => getIt<NavigationService>().push(
+                        ProductDetailPage(product: state.items[index].product),
+                      ),
+                      child: CartItemTile(item: state.items[index]),
+                    );
+                  },
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: SizedBox(
+                    height: _checkoutBarHeight,
+                    child: const CheckoutBar(),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -91,84 +121,6 @@ class _EmptyCart extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _CheckoutBar extends StatelessWidget {
-  const _CheckoutBar();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 175,
-      alignment: Alignment.bottomCenter,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceColor,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: BlocBuilder<CartBloc, CartState>(
-        builder: (context, state) {
-          return Column(
-            mainAxisAlignment: .end,
-            spacing: 8,
-            children: [
-              CheckOutTextWidget(
-                isBold: false,
-                label: S.of(context)!.subtotal,
-                value: "\$${state.totalPrice.toStringAsFixed(2)}",
-              ),
-
-              CheckOutTextWidget(
-                isBold: false,
-                label: S.of(context)!.delivery,
-                value: "Free",
-              ),
-              // verticalSpace(8),
-              CheckOutTextWidget(
-                isBold: true,
-                label: S.of(context)!.estimatedTotal,
-                value: "\$${state.totalPrice.toStringAsFixed(2)}",
-              ),
-
-              GestureDetector(
-                onTap: () {},
-                child: Container(
-                  height: 48,
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  decoration: BoxDecoration(
-                    color: AppColors.black,
-                    borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.black.withValues(alpha: .35),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  alignment: .center,
-                  child: Text(
-                    S.of(context)!.checkOut,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: .w600,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
       ),
     );
   }

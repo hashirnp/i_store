@@ -318,6 +318,54 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Your cart is empty'**
   String get cartEmptyTitle;
+
+  /// No description provided for @similarProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar products'**
+  String get similarProducts;
+
+  /// No description provided for @orderSuccessfulTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Successful!'**
+  String get orderSuccessfulTitle;
+
+  /// No description provided for @orderSuccessfulMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your purchase.'**
+  String get orderSuccessfulMessage;
+
+  /// No description provided for @orderId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID'**
+  String get orderId;
+
+  /// No description provided for @transactionId.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID'**
+  String get transactionId;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @totalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get totalAmount;
+
+  /// No description provided for @continueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get continueShopping;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

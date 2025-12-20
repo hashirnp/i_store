@@ -40,5 +40,13 @@
   "wishList":"Wishlist",
   "wishlistEmptyTitle": "Your wishlist is empty",
   "wishlistEmptySubtitle": "Looks like you haven't added anything yet.",
-  "cartEmptyTitle": "Your cart is empty"
+  "cartEmptyTitle": "Your cart is empty",  "similarProducts": "Similar products",
+  "orderSuccessfulTitle": "Order Successful!",
+  "orderSuccessfulMessage": "Thank you for your purchase.",
+  "orderId": "Order ID",
+  "transactionId": "Transaction ID",
+  "items": "Items",
+  "totalAmount": "Total amount",
+  "continueShopping": "Continue shopping"
+
 }

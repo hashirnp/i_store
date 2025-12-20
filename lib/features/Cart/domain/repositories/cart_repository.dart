@@ -1,10 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:i_store/core/error/failure.dart';
 import 'package:i_store/features/Cart/domain/entities/cart.dart';
+import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 
 abstract class CartRepository {
   Future<Either<Failure, void>> addToCart({
-    required String productId,
+    required Product product,
     required int quantity,
   });
 

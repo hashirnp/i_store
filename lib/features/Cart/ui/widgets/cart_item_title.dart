@@ -54,7 +54,7 @@ class CartItemTile extends StatelessWidget {
                 ),
                 verticalSpace(6),
                 Text(
-                  "\$${item.product.price?.toStringAsFixed(2)}",
+                  "₹${item.product.price?.toStringAsFixed(2)}",
                   style: const TextStyle(color: AppTheme.textSecondary),
                 ),
               ],

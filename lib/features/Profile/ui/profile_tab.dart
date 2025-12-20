@@ -111,7 +111,7 @@ class _ProfileActions extends StatelessWidget {
               _showLanguageBottomSheet(context);
             },
           ),
-          const Divider(height: 1),
+          const Divider(height: 0, thickness: 0.2),
           _ActionTile(
             icon: Icons.shop,
             title: S.of(context)!.wishList,
@@ -119,7 +119,7 @@ class _ProfileActions extends StatelessWidget {
               getIt<NavigationService>().push(WishlistPage());
             },
           ),
-          const Divider(height: 1),
+          const Divider(height: 0, thickness: 0.2),
           BlocConsumer<AuthBloc, AuthState>(
             listenWhen: (previous, current) =>
                 previous.submission.status != current.submission.status,
@@ -176,7 +176,11 @@ class _ActionTile extends StatelessWidget {
             )
           : Text(
               title,
-              style: TextStyle(color: color, fontWeight: FontWeight.w500),
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.w500,
+                fontSize: 14,
+              ),
             ),
 
       trailing: isLoading ? null : const Icon(Icons.chevron_right),

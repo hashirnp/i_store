@@ -42,5 +42,13 @@
   "wishList": "വിഷ്‌ലിസ്റ്റ്",
   "wishlistEmptyTitle": "നിങ്ങളുടെ വിഷ്‌ലിസ്റ്റ് ശൂന്യമാണ്",
   "cartEmptyTitle": "നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്",
-  "wishlistEmptySubtitle": "ഇതുവരെ നിങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ലെന്ന് തോന്നുന്നു."
+  "wishlistEmptySubtitle": "ഇതുവരെ നിങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ലെന്ന് തോന്നുന്നു.",  "similarProducts": "സമാന ഉൽപ്പന്നങ്ങൾ",
+  "orderSuccessfulTitle": "ഓർഡർ വിജയകരമായി പൂർത്തിയായി!",
+  "orderSuccessfulMessage": "നിങ്ങളുടെ വാങ്ങലിന് നന്ദി.",
+  "orderId": "ഓർഡർ ഐഡി",
+  "transactionId": "ട്രാൻസാക്ഷൻ ഐഡി",
+  "items": "ഉൽപ്പന്നങ്ങൾ",
+  "totalAmount": "മൊത്തം തുക",
+  "continueShopping": "ഷോപ്പിംഗ് തുടരുക"
+
 }

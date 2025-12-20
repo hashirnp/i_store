@@ -37,10 +37,14 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           previous.submission != current.submission,
       listener: (context, state) {
         if (state.submission.status == AuthStatus.success) {
-          showTopSnackBar(
-            Overlay.of(context),
-            SuccessToast(message: S.of(context)!.passwordLinkSend),
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            showTopSnackBar(
+              Overlay.of(context),
+              ErrorToast(maxLines: 3, message: S.of(context)!.passwordLinkSend),
+              snackBarPosition: SnackBarPosition.top,
+              padding: const EdgeInsets.all(30),
+            );
+          });
         }
       },
       child: Scaffold(

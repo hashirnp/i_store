@@ -20,7 +20,7 @@ class CartRepoImple extends CartRepository {
 
   @override
   Future<Either<Failure, void>> addToCart({
-    required String productId,
+    required Product product,
     required int quantity,
   }) async {
     try {
@@ -28,7 +28,7 @@ class CartRepoImple extends CartRepository {
           .collection(StringConstants.cart)
           .doc(auth.currentUser?.uid)
           .collection('items')
-          .doc(productId);
+          .doc(product.id.toString());
 
       final cartItemDoc = await cartItemRef.get();
 
@@ -37,9 +37,9 @@ class CartRepoImple extends CartRepository {
         await cartItemRef.update({'quantity': currentQuantity + quantity});
       } else {
         await cartItemRef.set({
-          'productId': productId,
+          ...product.toMap(),
           'quantity': quantity,
-          'auth.currentUser?.uid': auth.currentUser?.uid,
+          'userId': auth.currentUser?.uid,
         });
       }
 
@@ -75,13 +75,14 @@ class CartRepoImple extends CartRepository {
       final cartItems = querySnapshot.docs.map((doc) {
         final data = doc.data();
         return CartItem(
-          product: Product(id: data['productId']),
+          product: Product.fromMap(data),
           quantity: data['quantity'],
         );
       }).toList();
 
       return Right(cartItems);
-    } catch (e) {
+    } catch (e, s) {
+      log(s.toString());
       return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }

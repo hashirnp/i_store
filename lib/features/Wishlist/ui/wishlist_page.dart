@@ -13,8 +13,6 @@ import 'package:i_store/l10n/l10n.dart';
 class WishlistPage extends StatelessWidget {
   const WishlistPage({super.key});
 
-  static const double _checkoutBarHeight = 175;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,12 +33,7 @@ class WishlistPage extends StatelessWidget {
             return Stack(
               children: [
                 ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(
-                    16,
-                    16,
-                    16,
-                    _checkoutBarHeight + 16, // 🔥 KEY FIX
-                  ),
+                  padding: const EdgeInsets.all(16),
                   itemCount: state.items.length,
                   separatorBuilder: (_, _) => verticalSpace(8),
                   itemBuilder: (context, index) {
@@ -51,6 +44,7 @@ class WishlistPage extends StatelessWidget {
                       child: ProductCard(
                         item: state.items[index],
                         index: index,
+                        showCartButton: true,
                       ),
                     );
                   },

@@ -7,18 +7,28 @@ import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/widgets/custom_toast.dart';
 import 'package:i_store/core/widgets/loading_widget.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
+import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
+import 'package:i_store/features/Cart/bloc/cart_event.dart';
+import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:i_store/features/Product/ui/pages/product_detail_page.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_state.dart';
+import 'package:i_store/l10n/l10n.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 class ProductCard extends StatelessWidget {
   final Product item;
   final int index;
+  final bool showCartButton;
 
-  const ProductCard({super.key, required this.item, required this.index});
+  const ProductCard({
+    super.key,
+    required this.item,
+    required this.index,
+    this.showCartButton = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +48,52 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           verticalSpace(3),
-          Text(
-            "\$${item.price ?? 0}",
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          Row(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Text(
+                "₹${item.price ?? 0}",
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (showCartButton)
+                BlocListener<CartBloc, CartState>(
+                  listener: (context, state) {
+                    if (state.error != null &&
+                        state.status == CartStatus.failure) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        showTopSnackBar(
+                          Overlay.of(context),
+                          ErrorToast(maxLines: 3, message: state.error),
+                          snackBarPosition: SnackBarPosition.top,
+                          padding: const EdgeInsets.all(30),
+                        );
+                      });
+                    }
+                  },
+                  child: TextButton(
+                    onPressed: () {
+                      context.read<CartBloc>().add(AddToCart(item));
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.black,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        S.of(context)!.addToCart,
+                        style: TextStyle(color: AppColors.white),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
       ),
@@ -60,13 +113,14 @@ class _ProductImage extends StatelessWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == WishStatus.failure) {
-          showTopSnackBar(
-            Overlay.of(context),
-
-            ErrorToast(maxLines: 3, message: state.error!),
-            snackBarPosition: SnackBarPosition.top,
-            padding: const EdgeInsets.all(30),
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            showTopSnackBar(
+              Overlay.of(context),
+              ErrorToast(maxLines: 3, message: state.error),
+              snackBarPosition: SnackBarPosition.top,
+              padding: const EdgeInsets.all(30),
+            );
+          });
         }
       },
       child: Container(

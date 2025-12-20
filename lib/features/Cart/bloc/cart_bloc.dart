@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
@@ -30,7 +31,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<AddToCart>(_onAdd);
     on<RemoveFromCart>(_removeFromCart);
 
-    on<UpdateCartItemQuantity>(_onUpdateQuantity);
+    on<UpdateCartItemQuantity>(_onUpdateQuantity, transformer: droppable());
   }
 
   Future<void> _loadCart(LoadCartItems event, Emitter<CartState> emit) async {
@@ -38,24 +39,19 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     final items = await getCartItemsUsecase();
     items.fold(
       (failure) {
-        // Handle failure if needed
         emit(
           state.copyWith(status: CartStatus.failure, error: failure.message),
         );
       },
       (cartItems) {
         emit(state.copyWith(items: cartItems, status: CartStatus.success));
-        ;
       },
     );
   }
 
   Future<void> _onAdd(AddToCart event, Emitter<CartState> emit) async {
     // emit(state.copyWith(status: CartStatus.loading));
-    final result = await addtocartusecase(
-      productId: event.product.id.toString(),
-      quantity: 1,
-    );
+    final result = await addtocartusecase(product: event.product, quantity: 1);
     result.fold(
       (failure) {
         emit(

@@ -120,4 +120,28 @@ class SEn extends S {
 
   @override
   String get cartEmptyTitle => 'Your cart is empty';
+
+  @override
+  String get similarProducts => 'Similar products';
+
+  @override
+  String get orderSuccessfulTitle => 'Order Successful!';
+
+  @override
+  String get orderSuccessfulMessage => 'Thank you for your purchase.';
+
+  @override
+  String get orderId => 'Order ID';
+
+  @override
+  String get transactionId => 'Transaction ID';
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get totalAmount => 'Total amount';
+
+  @override
+  String get continueShopping => 'Continue shopping';
 }

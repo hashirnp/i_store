@@ -120,4 +120,28 @@ class SMl extends S {
 
   @override
   String get cartEmptyTitle => 'നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്';
+
+  @override
+  String get similarProducts => 'സമാന ഉൽപ്പന്നങ്ങൾ';
+
+  @override
+  String get orderSuccessfulTitle => 'ഓർഡർ വിജയകരമായി പൂർത്തിയായി!';
+
+  @override
+  String get orderSuccessfulMessage => 'നിങ്ങളുടെ വാങ്ങലിന് നന്ദി.';
+
+  @override
+  String get orderId => 'ഓർഡർ ഐഡി';
+
+  @override
+  String get transactionId => 'ട്രാൻസാക്ഷൻ ഐഡി';
+
+  @override
+  String get items => 'ഉൽപ്പന്നങ്ങൾ';
+
+  @override
+  String get totalAmount => 'മൊത്തം തുക';
+
+  @override
+  String get continueShopping => 'ഷോപ്പിംഗ് തുടരുക';
 }

@@ -47,10 +47,14 @@ class _AddButton extends StatelessWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == CartStatus.failure) {
-          showTopSnackBar(
-            Overlay.of(context),
-            ErrorToast(message: state.error),
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            showTopSnackBar(
+              Overlay.of(context),
+              ErrorToast(maxLines: 3, message: state.error),
+              snackBarPosition: SnackBarPosition.top,
+              padding: const EdgeInsets.all(30),
+            );
+          });
         }
       },
       child: SizedBox(
@@ -94,10 +98,14 @@ class _QuantitySelector extends StatelessWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == CartStatus.failure) {
-          showTopSnackBar(
-            Overlay.of(context),
-            ErrorToast(message: state.error),
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            showTopSnackBar(
+              Overlay.of(context),
+              ErrorToast(maxLines: 3, message: state.error),
+              snackBarPosition: SnackBarPosition.top,
+              padding: const EdgeInsets.all(30),
+            );
+          });
         }
       },
       child: Column(
