@@ -1,22 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/features/Auth/bloc/auth_event.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
+import 'package:i_store/features/Auth/domain/usecases/complete_profile_usecase.dart';
 import 'package:i_store/features/Auth/domain/usecases/forgot_password_usecase.dart';
 import 'package:i_store/features/Auth/domain/usecases/login_usecase.dart';
+import 'package:i_store/features/Auth/domain/usecases/logout_usecase.dart';
 import 'package:i_store/features/Auth/domain/usecases/register_usecase.dart';
-import 'package:i_store/features/Splash/domain/usecases/logout_usecase.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final LoginUsecase loginUseCase;
-  final RegisterUsecase registerUseCase;
+  final RegisterUserUsecase registerUseCase;
+  final CompleteProfileUsecase completeProfileUsecase;
   final LogoutUsecase logoutUsecase;
   final ForgotPasswordUsecase forgotPasswordUsecase;
 
   AuthBloc(
     this.loginUseCase,
     this.registerUseCase,
+    this.completeProfileUsecase,
     this.logoutUsecase,
     this.forgotPasswordUsecase,
   ) : super(const AuthState()) {
@@ -95,7 +100,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         name: state.form.name,
         email: state.form.email,
         password: state.form.password.value,
-        profileImage: state.form.profileImage,
       );
 
       result.fold(
@@ -107,11 +111,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             ),
           ),
         ),
-        (_) => emit(
-          state.copyWith(
-            submission: const AuthSubmissionState(status: AuthStatus.success),
-          ),
-        ),
+        (user) {
+          emit(
+            state.copyWith(
+              submission: const AuthSubmissionState(
+                status: AuthStatus.authenticated,
+              ),
+            ),
+          );
+
+          unawaited(
+            completeProfileUsecase(
+              uid: user.id!,
+              profileImage: state.form.profileImage,
+            ),
+          );
+        },
       );
     });
 
@@ -121,7 +136,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           submission: const AuthSubmissionState(status: AuthStatus.loading),
         ),
       );
-      
+
       final status = await forgotPasswordUsecase(email: state.form.email);
       status.fold(
         (failure) => emit(
@@ -158,11 +173,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             ),
           ),
         ),
-        (_) => emit(
-          const AuthState(
-            submission: AuthSubmissionState(status: AuthStatus.unauthenticated),
-          ),
-        ),
+        (_) {
+          emit(
+            const AuthState(
+              submission: AuthSubmissionState(
+                status: AuthStatus.unauthenticated,
+              ),
+            ),
+          );
+        },
       );
     });
   }

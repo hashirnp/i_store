@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
+import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/l10n/l10n.dart';
 
@@ -168,6 +169,7 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
                         ),
                       ),
                       onPressed: () {
+                        context.read<CartBloc>().add(ClearCart());
                         Navigator.popUntil(context, (route) => route.isFirst);
                       },
                       child: Text(

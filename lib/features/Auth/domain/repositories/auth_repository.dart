@@ -8,10 +8,14 @@ abstract class AuthRepository {
     required String password,
   });
 
-  Future<Either<Failure, User>> register({
+  Future<Either<Failure, User>> registerBasic({
     required String email,
     required String password,
     required String name,
+  });
+
+  Future<Either<Failure, void>> completeProfile({
+    required String uid,
     String? profileImage,
   });
 

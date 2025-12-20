@@ -63,7 +63,9 @@ class _ProfileHeader extends StatelessWidget {
           CircleAvatar(
             radius: 36,
             backgroundColor: AppTheme.borderColor,
-            backgroundImage: NetworkImage(imageUrl),
+            backgroundImage: getIt<FirebaseAuth>().currentUser?.photoURL == null
+                ? AssetImage(imageUrl)
+                : NetworkImage(imageUrl),
           ),
           horizontalSpace(16),
           Expanded(
@@ -133,6 +135,7 @@ class _ProfileActions extends StatelessWidget {
                 previous.submission.status != current.submission.status,
             listener: (context, state) {
               if (state.submission.status == AuthStatus.unauthenticated) {
+                
                 getIt<NavigationService>().pushReplacement(LoginPage());
               }
             },

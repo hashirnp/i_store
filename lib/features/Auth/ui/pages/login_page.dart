@@ -7,6 +7,7 @@ import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/features/Auth/ui/widgets/auth_form.dart';
+import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Home/ui/pages/home_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 
@@ -20,7 +21,7 @@ class LoginPage extends StatelessWidget {
 
       listener: (context, state) {
         if (state.submission.status == AuthStatus.authenticated) {
-          
+          context.read<HomeBloc>().add(NavigateToPage(index: 0));
           getIt<NavigationService>().pushAndRemoveUntil(HomePage());
         }
       },

@@ -28,6 +28,8 @@ import 'package:i_store/features/Auth/domain/repositories/auth_repository.dart'
     as _i548;
 import 'package:i_store/features/Auth/domain/usecases/checkuser_usecase.dart'
     as _i1017;
+import 'package:i_store/features/Auth/domain/usecases/complete_profile_usecase.dart'
+    as _i567;
 import 'package:i_store/features/Auth/domain/usecases/forgot_password_usecase.dart'
     as _i302;
 import 'package:i_store/features/Auth/domain/usecases/login_usecase.dart'
@@ -91,12 +93,6 @@ import 'package:i_store/features/Splash/data/repositories/splash_repository_impl
     as _i680;
 import 'package:i_store/features/Splash/domain/repositories/splash_repository.dart'
     as _i69;
-import 'package:i_store/features/Splash/domain/usecases/login_usecase.dart'
-    as _i880;
-import 'package:i_store/features/Splash/domain/usecases/logout_usecase.dart'
-    as _i158;
-import 'package:i_store/features/Splash/domain/usecases/register_usecase.dart'
-    as _i148;
 import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart' as _i84;
 import 'package:i_store/features/Wishlist/data/repositories/wishlist_repo_imple.dart'
     as _i106;
@@ -245,17 +241,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i746.LogoutUsecase>(
       () => _i746.LogoutUsecase(gh<_i548.AuthRepository>()),
     );
-    gh.factory<_i480.RegisterUsecase>(
-      () => _i480.RegisterUsecase(gh<_i548.AuthRepository>()),
+    gh.factory<_i567.CompleteProfileUsecase>(
+      () => _i567.CompleteProfileUsecase(gh<_i548.AuthRepository>()),
     );
-    gh.factory<_i880.LoginUsecase>(
-      () => _i880.LoginUsecase(gh<_i548.AuthRepository>()),
-    );
-    gh.factory<_i158.LogoutUsecase>(
-      () => _i158.LogoutUsecase(gh<_i548.AuthRepository>()),
-    );
-    gh.factory<_i148.RegisterUsecase>(
-      () => _i148.RegisterUsecase(gh<_i548.AuthRepository>()),
+    gh.factory<_i480.RegisterUserUsecase>(
+      () => _i480.RegisterUserUsecase(gh<_i548.AuthRepository>()),
     );
     gh.factory<_i551.StartPaymentUsecase>(
       () => _i551.StartPaymentUsecase(gh<_i147.PaymentService>()),
@@ -266,6 +256,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i775.ChangeLocaleUsecase>(),
       ),
     );
+    gh.factory<_i1031.AuthBloc>(
+      () => _i1031.AuthBloc(
+        gh<_i1055.LoginUsecase>(),
+        gh<_i480.RegisterUserUsecase>(),
+        gh<_i567.CompleteProfileUsecase>(),
+        gh<_i746.LogoutUsecase>(),
+        gh<_i302.ForgotPasswordUsecase>(),
+      ),
+    );
     gh.factory<_i228.CartBloc>(
       () => _i228.CartBloc(
         gh<_i1002.Addtocartusecase>(),
@@ -273,14 +272,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i919.GetCartItemsUsecase>(),
         gh<_i1055.RemoveFromCartUsecase>(),
         gh<_i452.UpdateCartItemQuantityUsecase>(),
-      ),
-    );
-    gh.factory<_i1031.AuthBloc>(
-      () => _i1031.AuthBloc(
-        gh<_i1055.LoginUsecase>(),
-        gh<_i480.RegisterUsecase>(),
-        gh<_i158.LogoutUsecase>(),
-        gh<_i302.ForgotPasswordUsecase>(),
       ),
     );
     gh.factory<_i128.CheckoutBloc>(

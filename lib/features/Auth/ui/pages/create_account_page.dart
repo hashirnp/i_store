@@ -10,6 +10,7 @@ import 'package:i_store/features/Auth/bloc/auth_event.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/features/Auth/ui/widgets/create_account_form.dart';
 import 'package:i_store/features/Auth/ui/widgets/profile_image_picker.dart';
+import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Home/ui/pages/home_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 import 'package:image_picker/image_picker.dart';
@@ -24,6 +25,7 @@ class CreateAccountPage extends StatelessWidget {
 
       listener: (context, state) {
         if (state.submission.status == AuthStatus.success) {
+          context.read<HomeBloc>().add(NavigateToPage(index: 0));
           getIt<NavigationService>().pushAndRemoveUntil(HomePage());
         }
       },

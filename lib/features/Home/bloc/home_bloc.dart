@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:equatable/equatable.dart';
@@ -11,6 +13,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc() : super(const HomeViewState(selectedIndex: 0)) {
     on<NavigateToPage>((event, emit) {
       emit(HomeViewState(selectedIndex: event.index));
+      log("Home index changed to ${event.index}");
     });
+
+   
   }
 }
