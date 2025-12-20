@@ -101,7 +101,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-  // 🔹 Private mapper
+  
   User _mapUser(dynamic user) {
     return User(
       id: user.uid,

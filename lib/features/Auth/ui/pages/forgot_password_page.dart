@@ -61,7 +61,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     crossAxisAlignment: .center,
                     mainAxisAlignment: .center,
                     children: [
-                      // verticalSpace(maxHeight * 0.05),
+                      
                       verticalSpace(maxHeight * 0.05),
 
                       Row(
@@ -71,7 +71,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             onPressed: () => getIt<NavigationService>().pop(),
                             icon: Icon(Icons.chevron_left, size: 32),
                           ),
-                          // Spacer(),
+                          
                           Text(
                             S.of(context)!.forgetPassword,
 
@@ -84,7 +84,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
                       verticalSpace(maxHeight * 0.3),
 
-                      // const AuthForm(),
+                      
                       AppTextField(
                         controller: _emailController,
                         hint: S.of(context)!.email,

@@ -71,12 +71,10 @@ class WishlistRepoImple extends WishlistRepository {
           .where("id", isEqualTo: int.parse(productId))
           .get();
 
-      // If nothing found, treat as success (idempotent)
       if (querySnapshot.docs.isEmpty) {
         return const Right(null);
       }
 
-      // Delete all matching documents (safe even if multiple exist)
       final batch = firestore.batch();
       for (final doc in querySnapshot.docs) {
         batch.delete(doc.reference);

@@ -7,7 +7,8 @@ class CheckoutStarted extends CheckoutEvent {
 
 class PaymentSuccess extends CheckoutEvent {
   final String paymentId;
-  PaymentSuccess(this.paymentId);
+  final String orderId;
+  PaymentSuccess({required this.orderId, required this.paymentId});
 }
 
 class PaymentFailed extends CheckoutEvent {

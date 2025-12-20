@@ -97,8 +97,8 @@ class _AuthFormState extends State<AuthForm> {
               ),
 
               verticalSpace(12),
-              // const PasswordRules(),
-              // verticalSpace(12),
+              
+              
               ElevatedButton(
                 onPressed:
                     state.form.isLoginValid &&
@@ -123,7 +123,7 @@ class _AuthFormState extends State<AuthForm> {
                   ) {
                     return AppColors.grey.withValues(
                       alpha: 0.1,
-                    ); // Default color
+                    ); 
                   }),
                 ),
                 onPressed: () {

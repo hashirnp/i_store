@@ -74,11 +74,7 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
         child: Icon(CupertinoIcons.search),
       ),
       trailing: [
-        IconButton(
-          // tooltip: S.of(context)!.clear,
-          onPressed: _clearSearch,
-          icon: const Icon(Icons.close),
-        ),
+        IconButton(onPressed: _clearSearch, icon: const Icon(Icons.close)),
       ],
       backgroundColor: WidgetStatePropertyAll(Colors.grey.shade200),
       hintStyle: WidgetStatePropertyAll(TextStyle(color: Colors.grey.shade700)),

@@ -17,6 +17,10 @@
 		364F050E15D0567A32E07C5A /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C244CFFA8AC6F64644AC0E09 /* Pods_Runner.framework */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		4F6148D9D9F3046D3501F6F0 /* productionDebug.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 60F73C74758E89E838ADF926 /* productionDebug.xcconfig */; };
+		55EC429A2EF710C000CDB830 /* order_success.wav in Resources */ = {isa = PBXBuildFile; fileRef = 55EC42992EF710C000CDB830 /* order_success.wav */; };
+		55EC429B2EF710C000CDB830 /* order_delivered.wav in Resources */ = {isa = PBXBuildFile; fileRef = 55EC42972EF710C000CDB830 /* order_delivered.wav */; };
+		55EC429C2EF710C000CDB830 /* order_shipped.wav in Resources */ = {isa = PBXBuildFile; fileRef = 55EC42982EF710C000CDB830 /* order_shipped.wav */; };
+		55EC429D2EF710C000CDB830 /* order_cancelled.wav in Resources */ = {isa = PBXBuildFile; fileRef = 55EC42962EF710C000CDB830 /* order_cancelled.wav */; };
 		57A0D860B9BD6AE0766525C6 /* productionRelease.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 136EFB16371DABC246E010CA /* productionRelease.xcconfig */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		88308FF2AAA7647FDD943E9C /* productionLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BBD5F45178E02C25165AD5C6 /* productionLaunchScreen.storyboard */; };
@@ -69,6 +73,10 @@
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		3F37ADD5A4F53A591A77D95A /* Pods-RunnerTests.debug-apple.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-apple.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-apple.xcconfig"; sourceTree = "<group>"; };
 		463C148AD818CA2D350C6687 /* Pods-RunnerTests.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-production.xcconfig"; sourceTree = "<group>"; };
+		55EC42962EF710C000CDB830 /* order_cancelled.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = order_cancelled.wav; sourceTree = "<group>"; };
+		55EC42972EF710C000CDB830 /* order_delivered.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = order_delivered.wav; sourceTree = "<group>"; };
+		55EC42982EF710C000CDB830 /* order_shipped.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = order_shipped.wav; sourceTree = "<group>"; };
+		55EC42992EF710C000CDB830 /* order_success.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = order_success.wav; sourceTree = "<group>"; };
 		5E83139F4CBD0CD1A0192FF5 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		5F4190175129C84069F7B570 /* stagingDebug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = stagingDebug.xcconfig; path = Flutter/stagingDebug.xcconfig; sourceTree = "<group>"; };
 		60F73C74758E89E838ADF926 /* productionDebug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = productionDebug.xcconfig; path = Flutter/productionDebug.xcconfig; sourceTree = "<group>"; };
@@ -250,6 +258,10 @@
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+				55EC42962EF710C000CDB830 /* order_cancelled.wav */,
+				55EC42972EF710C000CDB830 /* order_delivered.wav */,
+				55EC42982EF710C000CDB830 /* order_shipped.wav */,
+				55EC42992EF710C000CDB830 /* order_success.wav */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -366,6 +378,10 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				55EC429A2EF710C000CDB830 /* order_success.wav in Resources */,
+				55EC429B2EF710C000CDB830 /* order_delivered.wav in Resources */,
+				55EC429C2EF710C000CDB830 /* order_shipped.wav in Resources */,
+				55EC429D2EF710C000CDB830 /* order_cancelled.wav in Resources */,
 				4F6148D9D9F3046D3501F6F0 /* productionDebug.xcconfig in Resources */,
 				0FD41C2A1C3DBDE5C65C1942 /* productionProfile.xcconfig in Resources */,
 				57A0D860B9BD6AE0766525C6 /* productionRelease.xcconfig in Resources */,

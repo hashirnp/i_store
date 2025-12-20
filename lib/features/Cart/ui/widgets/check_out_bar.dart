@@ -8,16 +8,19 @@ import 'package:i_store/core/theme/app_theme.dart';
 import 'package:i_store/core/widgets/custom_toast.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
-import 'package:i_store/features/Cart/ui/cart_tab.dart';
+import 'package:i_store/features/Cart/ui/widgets/check_out_text_widget.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_event.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_state.dart';
+import 'package:i_store/features/Order/Domain/entities/order.dart';
+import 'package:i_store/features/Order/bloc/order_bloc.dart';
 import 'package:i_store/features/Order/ui/order_success_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 class CheckoutBar extends StatefulWidget {
-  const CheckoutBar({super.key});
+  final CartState cartState;
+  const CheckoutBar({super.key, required this.cartState});
 
   @override
   State<CheckoutBar> createState() => _CheckoutBarState();
@@ -35,7 +38,12 @@ class _CheckoutBarState extends State<CheckoutBar> {
     _paymentService.registerCallbacks(
       onSuccess: (response) {
         if (mounted) {
-          context.read<CheckoutBloc>().add(PaymentSuccess(response.paymentId!));
+          context.read<CheckoutBloc>().add(
+            PaymentSuccess(
+              paymentId: response.paymentId!,
+              orderId: response.orderId!,
+            ),
+          );
         }
       },
       onError: (response) {
@@ -55,7 +63,25 @@ class _CheckoutBarState extends State<CheckoutBar> {
         if (state.status == CheckoutStatus.success) {
           if (!mounted) return;
 
-          getIt<NavigationService>().push(const OrderSuccessPage());
+          getIt<NavigationService>().push(
+            OrderSuccessPage(
+              orderId: state.orderId!,
+              paymentId: state.paymentId!,
+            ),
+          );
+
+          getIt<OrderBloc>().add(
+            CreateOrder(
+              OrderModel(
+                orderId: state.orderId!,
+                paymentId: state.paymentId!,
+                products: widget.cartState.items,
+                orderStatus: OrderStatus.processing,
+                orderTime: DateTime.now(),
+                userId: '',
+              ),
+            ),
+          );
         }
 
         if (state.status == CheckoutStatus.failure) {
@@ -98,7 +124,7 @@ class _CheckoutBarState extends State<CheckoutBar> {
                   label: S.of(context)!.delivery,
                   value: "Free",
                 ),
-                // verticalSpace(8),
+
                 CheckOutTextWidget(
                   isBold: true,
                   label: S.of(context)!.estimatedTotal,
@@ -107,7 +133,6 @@ class _CheckoutBarState extends State<CheckoutBar> {
 
                 GestureDetector(
                   onTap: () {
-                    // getIt<NavigationService>().push(CheckoutPage());
                     context.read<CheckoutBloc>().add(
                       CheckoutStarted(amount: state.totalPrice),
                     );

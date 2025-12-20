@@ -49,18 +49,10 @@ class ProductResponseModel extends Equatable {
     'rating': rating?.toMap(),
   };
 
-  /// `dart:convert`
-  ///
-  /// Parses the string and returns the resulting Json object as [ProductResponseModel].
-  factory ProductResponseModel.fromJson(String data) {
-    return ProductResponseModel.fromMap(
-      json.decode(data) as Map<String, dynamic>,
-    );
+  factory ProductResponseModel.fromJson(Map<String, dynamic> data) {
+    return ProductResponseModel.fromMap(data);
   }
 
-  /// `dart:convert`
-  ///
-  /// Converts [ProductResponseModel] to a JSON string.
   String toJson() => json.encode(toMap());
 
   ProductResponseModel copyWith({

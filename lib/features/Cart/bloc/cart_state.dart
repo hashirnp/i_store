@@ -14,13 +14,13 @@ class CartState extends Equatable {
     this.error,
   });
 
-  /// Quantity for a product
+  
   int getQuantity(int productId) {
     final item = items.where((e) => e.product.id == productId).firstOrNull;
     return item?.quantity ?? 0;
   }
 
-  /// Total price
+  
   double get totalPrice {
     return items.fold(
       0.0,

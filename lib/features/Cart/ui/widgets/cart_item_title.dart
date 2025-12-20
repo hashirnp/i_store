@@ -28,7 +28,6 @@ class CartItemTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Product image
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.network(
@@ -41,7 +40,6 @@ class CartItemTile extends StatelessWidget {
 
           horizontalSpace(12),
 
-          // Info
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +59,6 @@ class CartItemTile extends StatelessWidget {
             ),
           ),
 
-          // Quantity controls
           Row(
             children: [
               _QtyButton(

@@ -144,4 +144,28 @@ class SMl extends S {
 
   @override
   String get continueShopping => 'ഷോപ്പിംഗ് തുടരുക';
+
+  @override
+  String get myOrders => 'എന്റെ ഓർഡറുകൾ';
+
+  @override
+  String get status => 'നില';
+
+  @override
+  String get orderDate => 'ഓർഡർ തീയതി';
+
+  @override
+  String get noOrdersFound => 'ഓർഡറുകളൊന്നും കണ്ടെത്താനായില്ല';
+
+  @override
+  String get somethingWentWrong => 'എന്തോ ഒരു പിശക് സംഭവിച്ചു';
+
+  @override
+  String get order => 'ഓർഡർ';
+
+  @override
+  String get placedOn => 'ഓർഡർ നൽകിയ തീയതി';
+
+  @override
+  String get qty => 'എണ്ണം';
 }

@@ -49,6 +49,17 @@
   "transactionId": "ട്രാൻസാക്ഷൻ ഐഡി",
   "items": "ഉൽപ്പന്നങ്ങൾ",
   "totalAmount": "മൊത്തം തുക",
-  "continueShopping": "ഷോപ്പിംഗ് തുടരുക"
+  "continueShopping": "ഷോപ്പിംഗ് തുടരുക",
+    "myOrders": "എന്റെ ഓർഡറുകൾ","status": "നില",
+  "orderDate": "ഓർഡർ തീയതി",
+  "items": "ഉൽപ്പന്നങ്ങൾ",
+  "noOrdersFound": "ഓർഡറുകളൊന്നും കണ്ടെത്താനായില്ല",
+  "somethingWentWrong": "എന്തോ ഒരു പിശക് സംഭവിച്ചു",
+  "myOrders": "എന്റെ ഓർഡറുകൾ",
+  "order": "ഓർഡർ",
+  "placedOn": "ഓർഡർ നൽകിയ തീയതി",
+    "qty": "എണ്ണം"
+
+
 
 }

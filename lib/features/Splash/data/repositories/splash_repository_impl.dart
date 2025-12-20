@@ -6,10 +6,6 @@ import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: SplashRepository)
 class SplashRepositoryImpl implements SplashRepository {
-  // final DioClient _dioClient;
-
-  // SplashRepositoryImpl(this._dioClient);
-
   @override
   Future<Either<Failure, User>> login({
     required String email,

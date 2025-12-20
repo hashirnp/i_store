@@ -65,6 +65,7 @@ class CreateAccountPage extends StatelessWidget {
                           : null,
                       onTap: () async {
                         final path = await pickImage();
+
                         // ignore: use_build_context_synchronously
                         context.read<AuthBloc>().add(
                           ProfileImageSelected(path),

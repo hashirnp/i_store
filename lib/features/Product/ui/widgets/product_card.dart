@@ -131,7 +131,6 @@ class _ProductImage extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            //  Product Image
             Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.all(24),

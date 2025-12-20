@@ -13,9 +13,6 @@ class PaymentService {
 
   PaymentService(this._razorpay, this._dio, this.paymentConfig);
 
-  // ---------------------------------------------------------------------------
-  // Create Razorpay Order (API)
-  // ---------------------------------------------------------------------------
   Future<String> createOrder({
     required double amount,
     required String currency,
@@ -28,7 +25,7 @@ class PaymentService {
       headers: {'Authorization': auth, 'Content-Type': 'application/json'},
 
       data: {
-        'amount': amount * 100, // INR → paise
+        'amount': int.tryParse((amount * 100).toStringAsFixed(0)),
         'currency': currency,
         'receipt': 'rcpt_${DateTime.now().millisecondsSinceEpoch}',
         'payment_capture': 1,
@@ -38,9 +35,6 @@ class PaymentService {
     return response.data['id'];
   }
 
-  // ---------------------------------------------------------------------------
-  // Open Razorpay Checkout
-  // ---------------------------------------------------------------------------
   void openCheckout({
     required String orderId,
     required double amount,
@@ -60,9 +54,6 @@ class PaymentService {
     _razorpay.open(options);
   }
 
-  // ---------------------------------------------------------------------------
-  // Razorpay Callbacks (UI will subscribe)
-  // ---------------------------------------------------------------------------
   void onPaymentSuccess(Function(PaymentSuccessResponse) handler) {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, handler);
   }
@@ -75,9 +66,6 @@ class PaymentService {
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, handler);
   }
 
-  // ---------------------------------------------------------------------------
-  // Cleanup
-  // ---------------------------------------------------------------------------
   @disposeMethod
   void dispose() {
     _razorpay.clear();

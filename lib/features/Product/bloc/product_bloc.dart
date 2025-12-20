@@ -44,7 +44,6 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
 
     final query = event.query.trim().toLowerCase();
 
-    // Restore full list
     if (query.isEmpty) {
       emit(
         ProductLoaded(

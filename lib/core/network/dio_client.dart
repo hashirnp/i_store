@@ -41,8 +41,6 @@ class DioClient {
     }
   }
 
-  // ---------- PUBLIC API ----------
-
   Future<Response<T>> get<T>(
     String endpoint, {
     Map<String, dynamic>? queryParams,
@@ -71,18 +69,18 @@ class DioClient {
     );
   }
 
-  // ---------- CORE REQUEST ----------
-
   Future<Response<T>> _request<T>(
     String endpoint, {
     required String method,
     dynamic data,
     Map<String, dynamic>? queryParams,
     Map<String, dynamic>? headers,
+    ResponseType? responseType,
   }) async {
     final options = Options(
       method: method,
       headers: {...dio.options.headers, if (headers != null) ...headers},
+      responseType: responseType,
     );
 
     return dio.request<T>(
@@ -90,6 +88,18 @@ class DioClient {
       data: data,
       queryParameters: queryParams,
       options: options,
+    );
+  }
+
+  Future<Response<List<int>>> getBytes(
+    String endpoint, {
+    Map<String, dynamic>? headers,
+  }) {
+    return _request<List<int>>(
+      endpoint,
+      method: 'GET',
+      headers: headers,
+      responseType: ResponseType.bytes,
     );
   }
 }

@@ -10,6 +10,7 @@ import 'package:i_store/features/Auth/bloc/auth_event.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/features/Auth/ui/pages/login_page.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
+import 'package:i_store/features/Order/ui/my_orders_page.dart';
 import 'package:i_store/features/Wishlist/ui/wishlist_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 
@@ -38,12 +39,11 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Replace with AuthBloc state later
     final name = getIt<FirebaseAuth>().currentUser?.displayName ?? "Hashir";
     final email = getIt<FirebaseAuth>().currentUser?.email ?? "Hashir";
     final imageUrl =
         getIt<FirebaseAuth>().currentUser?.photoURL ??
-        "assets/images/default_profile.jpg"; // placeholder
+        "assets/images/default_profile.jpg";
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -120,12 +120,19 @@ class _ProfileActions extends StatelessWidget {
             },
           ),
           const Divider(height: 0, thickness: 0.2),
+          _ActionTile(
+            icon: Icons.refresh,
+            title: S.of(context)!.myOrders,
+            onTap: () {
+              getIt<NavigationService>().push(MyOrdersPage());
+            },
+          ),
+          const Divider(height: 0, thickness: 0.2),
           BlocConsumer<AuthBloc, AuthState>(
             listenWhen: (previous, current) =>
                 previous.submission.status != current.submission.status,
             listener: (context, state) {
               if (state.submission.status == AuthStatus.unauthenticated) {
-                // Navigate to login page
                 getIt<NavigationService>().pushReplacement(LoginPage());
               }
             },

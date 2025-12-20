@@ -50,7 +50,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   Future<void> _onAdd(AddToCart event, Emitter<CartState> emit) async {
-    // emit(state.copyWith(status: CartStatus.loading));
+    
     final result = await addtocartusecase(product: event.product, quantity: 1);
     result.fold(
       (failure) {
@@ -99,7 +99,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     RemoveFromCart event,
     Emitter<CartState> emit,
   ) async {
-    // emit(state.copyWith(status: CartStatus.loading));
+    
     final result = await removeFromCartUsecase(productId: event.productId);
     result.fold(
       (failure) {
@@ -120,7 +120,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     UpdateCartItemQuantity event,
     Emitter<CartState> emit,
   ) async {
-    // emit(state.copyWith(status: CartStatus.loading));
+    
     final result = await updateCartItemQuantityUsecase(
       productId: event.id,
       quantity: event.quantity,

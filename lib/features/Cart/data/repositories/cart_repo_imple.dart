@@ -12,11 +12,17 @@ import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: CartRepository)
+@LazySingleton(as: CartRepository)
 class CartRepoImple extends CartRepository {
   final FirebaseAuth auth;
   final FirebaseFirestore firestore;
 
   CartRepoImple({required this.auth, required this.firestore});
+
+  String get _userId => auth.currentUser!.uid;
+
+  CollectionReference get _cartRef =>
+      firestore.collection(StringConstants.cart);
 
   @override
   Future<Either<Failure, void>> addToCart({
@@ -24,23 +30,92 @@ class CartRepoImple extends CartRepository {
     required int quantity,
   }) async {
     try {
-      final cartItemRef = firestore
-          .collection(StringConstants.cart)
-          .doc(auth.currentUser?.uid)
-          .collection('items')
-          .doc(product.id.toString());
+      final query = await _cartRef
+          .where('userId', isEqualTo: _userId)
+          .where('productId', isEqualTo: product.id)
+          .limit(1)
+          .get();
 
-      final cartItemDoc = await cartItemRef.get();
+      if (query.docs.isNotEmpty) {
+        final doc = query.docs.first;
+        final currentQty = doc['quantity'] ?? 0;
 
-      if (cartItemDoc.exists) {
-        final currentQuantity = cartItemDoc.data()?['quantity'] ?? 0;
-        await cartItemRef.update({'quantity': currentQuantity + quantity});
+        await doc.reference.update({'quantity': currentQty + quantity});
       } else {
-        await cartItemRef.set({
-          ...product.toMap(),
+        await _cartRef.add({
+          'userId': _userId,
+          'productId': product.id,
           'quantity': quantity,
-          'userId': auth.currentUser?.uid,
+          'product': product.toMap(),
+          'createdAt': FieldValue.serverTimestamp(),
         });
+      }
+
+      return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure(FirebaseFailure.map(e)));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<CartItem>>> getCartItems() async {
+    try {
+      final snapshot = await _cartRef
+          .where('userId', isEqualTo: _userId)
+          .orderBy('createdAt', descending: true)
+          .get();
+
+      final items = snapshot.docs.map((doc) {
+        final data = doc.data() as Map<String, dynamic>;
+
+        return CartItem(
+          product: Product.fromMap(Map<String, dynamic>.from(data['product'])),
+          quantity: data['quantity'] as int,
+        );
+      }).toList();
+
+      return Right(items);
+    } catch (e) {
+      log(e.toString());
+      return Left(ServerFailure(FirebaseFailure.map(e)));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateCartItemQuantity({
+    required String productId,
+    required int quantity,
+  }) async {
+    try {
+      final query = await _cartRef
+          .where('userId', isEqualTo: _userId)
+          .where('productId', isEqualTo: productId)
+          .limit(1)
+          .get();
+
+      if (query.docs.isNotEmpty) {
+        await query.docs.first.reference.update({'quantity': quantity});
+      }
+
+      return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure(FirebaseFailure.map(e)));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> removeFromCart({
+    required String productId,
+  }) async {
+    try {
+      final query = await _cartRef
+          .where('userId', isEqualTo: _userId)
+          .where('productId', isEqualTo: productId)
+          .limit(1)
+          .get();
+
+      if (query.docs.isNotEmpty) {
+        await query.docs.first.reference.delete();
       }
 
       return const Right(null);
@@ -52,77 +127,18 @@ class CartRepoImple extends CartRepository {
   @override
   Future<Either<Failure, void>> clearCart() async {
     try {
-      final cartRef = firestore
-          .collection(StringConstants.cart)
-          .doc(auth.currentUser?.uid);
-      await cartRef.delete();
-      return const Right(null);
-    } catch (e) {
-      return Left(ServerFailure(FirebaseFailure.map(e)));
-    }
-  }
+      final snapshot = await _cartRef.where('userId', isEqualTo: _userId).get();
 
-  @override
-  Future<Either<Failure, List<CartItem>>> getCartItems() async {
-    try {
-      final cartItemsRef = firestore
-          .collection(StringConstants.cart)
-          .doc(auth.currentUser?.uid)
-          .collection('items');
+      final batch = firestore.batch();
 
-      final querySnapshot = await cartItemsRef.get();
+      for (final doc in snapshot.docs) {
+        batch.delete(doc.reference);
+      }
 
-      final cartItems = querySnapshot.docs.map((doc) {
-        final data = doc.data();
-        return CartItem(
-          product: Product.fromMap(data),
-          quantity: data['quantity'],
-        );
-      }).toList();
-
-      return Right(cartItems);
-    } catch (e, s) {
-      log(s.toString());
-      return Left(ServerFailure(FirebaseFailure.map(e)));
-    }
-  }
-
-  @override
-  Future<Either<Failure, void>> removeFromCart({
-    required String productId,
-  }) async {
-    try {
-      final cartItemRef = firestore
-          .collection(StringConstants.cart)
-          .doc(auth.currentUser?.uid)
-          .collection('items')
-          .doc(productId);
-
-      await cartItemRef.delete();
+      await batch.commit();
 
       return const Right(null);
     } catch (e) {
-      return Left(ServerFailure(FirebaseFailure.map(e)));
-    }
-  }
-
-  @override
-  Future<Either<Failure, void>> updateCartItemQuantity({
-    required String productId,
-    required int quantity,
-  }) async {
-    try {
-      final cartItemRef = firestore
-          .collection(StringConstants.cart)
-          .doc(auth.currentUser?.uid)
-          .collection('items')
-          .doc(productId);
-
-      await cartItemRef.update({'quantity': quantity});
-
-      return const Right(null);
-    } catch (e) {
-      log(e.toString());
       return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }

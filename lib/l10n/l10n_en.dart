@@ -144,4 +144,28 @@ class SEn extends S {
 
   @override
   String get continueShopping => 'Continue shopping';
+
+  @override
+  String get myOrders => 'My orders';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get orderDate => 'Order date';
+
+  @override
+  String get noOrdersFound => 'No orders found';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get order => 'Order';
+
+  @override
+  String get placedOn => 'Placed on';
+
+  @override
+  String get qty => 'Qty';
 }

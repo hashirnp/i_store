@@ -20,7 +20,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     this.logoutUsecase,
     this.forgotPasswordUsecase,
   ) : super(const AuthState()) {
-    /// Form initialized
     on<AuthFormInitialized>((event, emit) {
       emit(
         state.copyWith(
@@ -30,12 +29,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
     });
 
-    /// Email change
     on<EmailChanged>((e, emit) {
       emit(state.copyWith(form: state.form.copyWith(email: e.email)));
     });
 
-    /// Password change
     on<PasswordChanged>((e, emit) {
       emit(
         state.copyWith(
@@ -44,19 +41,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
     });
 
-    /// Name change (for register)
     on<NameChanged>((e, emit) {
       emit(state.copyWith(form: state.form.copyWith(name: e.name)));
     });
 
-    /// Profile image selection
     on<ProfileImageSelected>((e, emit) {
       emit(
         state.copyWith(form: state.form.copyWith(profileImage: e.imagePath)),
       );
     });
 
-    /// Login
     on<LoginSubmitted>((e, emit) async {
       if (!state.form.isLoginValid) return;
 
@@ -88,7 +82,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
     });
 
-    /// Register
     on<RegisterSubmitted>((e, emit) async {
       if (!state.form.isRegisterValid) return;
 
@@ -122,14 +115,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
     });
 
-    /// Reset password (UI triggers this)
     on<ResetPasswordSubmitted>((e, emit) async {
       emit(
         state.copyWith(
           submission: const AuthSubmissionState(status: AuthStatus.loading),
         ),
       );
-      // optional: call usecase later
+      
       final status = await forgotPasswordUsecase(email: state.form.email);
       status.fold(
         (failure) => emit(
@@ -148,7 +140,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
     });
 
-    /// Logout
     on<LogOut>((e, emit) async {
       emit(
         state.copyWith(

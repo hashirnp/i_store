@@ -9,6 +9,7 @@ import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
 import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
+import 'package:i_store/features/Order/bloc/order_bloc.dart';
 import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Splash/bloc/splash_bloc.dart';
 import 'package:i_store/features/Splash/ui/pages/splash_page.dart';
@@ -18,13 +19,11 @@ import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 //for local
-// flutter gen-l10n
 
 //for flavor
-// dart pub run flutter_flavorizr
 
 //for get it
-// dart run build_runner watch --delete-conflicting-outputs
+
 class App extends StatelessWidget {
   const App({super.key});
 
@@ -44,6 +43,7 @@ class App extends StatelessWidget {
           create: (ctx) => getIt<WishListBloc>()..add(LoadWishList()),
         ),
         BlocProvider(create: (ctx) => getIt<CheckoutBloc>()),
+        BlocProvider(create: (ctx) => getIt<OrderBloc>()),
       ],
       child: BlocBuilder<LocaleBloc, LocaleState>(
         buildWhen: (previous, current) {

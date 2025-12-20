@@ -24,7 +24,7 @@ class RegisterSubmitted extends AuthEvent {}
 class ResetPasswordSubmitted extends AuthEvent {}
 
 class ProfileImageSelected extends AuthEvent {
-  final String imagePath; // keep it simple
+  final String imagePath; 
   ProfileImageSelected(this.imagePath);
 }
 

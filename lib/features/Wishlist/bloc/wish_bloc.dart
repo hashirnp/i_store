@@ -43,7 +43,6 @@ class WishListBloc extends Bloc<WishEvent, WishListState> {
   }
 
   Future<void> _onAdd(AddToWishList event, Emitter<WishListState> emit) async {
-    // Preserve items while showing loading
     emit(state.copyWith(status: WishStatus.loading));
 
     final result = await addToWishListUseCase(product: event.product);
@@ -55,7 +54,6 @@ class WishListBloc extends Bloc<WishEvent, WishListState> {
         );
       },
       (_) {
-        // Immutable update
         final updatedItems = List.of(state.items)..add(event.product);
 
         emit(

@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/theme/app_colors.dart';
-import 'package:i_store/core/utils/order_utils.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
-import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 class OrderSuccessPage extends StatefulWidget {
-  const OrderSuccessPage({super.key});
+  final String orderId;
+  final String paymentId;
+  const OrderSuccessPage({
+    super.key,
+    required this.orderId,
+    required this.paymentId,
+  });
 
   @override
   State<OrderSuccessPage> createState() => _OrderSuccessPageState();
@@ -18,30 +22,33 @@ class OrderSuccessPage extends StatefulWidget {
 class _OrderSuccessPageState extends State<OrderSuccessPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  late final Animation<double> _scaleAnimation;
-  late final Animation<double> _fadeAnimation;
-
-  late final String orderId;
-  late final String transactionId;
+  late final Animation<double> _scale;
+  late final Animation<double> _fade;
+  late final Animation<Offset> _slide;
 
   @override
   void initState() {
     super.initState();
-
-    orderId = OrderUtils.generateOrderId();
-    transactionId = OrderUtils.generateTransactionId();
 
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
     );
 
-    _scaleAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.elasticOut,
-    );
+    _scale = Tween<double>(
+      begin: 0.6,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
 
-    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+    _fade = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
+
+    _slide = Tween<Offset>(
+      begin: const Offset(0, 0.15),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _controller.forward();
   }
@@ -67,13 +74,23 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
                   const Spacer(),
 
                   FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: ScaleTransition(
-                      scale: _scaleAnimation,
-                      child: const Icon(
-                        Icons.check_circle,
-                        color: Colors.green,
-                        size: 96,
+                    opacity: _fade,
+                    child: SlideTransition(
+                      position: _slide,
+                      child: ScaleTransition(
+                        scale: _scale,
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.green.withValues(alpha: 0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.check_rounded,
+                            size: 72,
+                            color: Colors.green,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -82,30 +99,60 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
 
                   Text(
                     S.of(context)!.orderSuccessfulTitle,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
 
-                  verticalSpace(12),
+                  verticalSpace(8),
 
                   Text(
                     S.of(context)!.orderSuccessfulMessage,
-                    style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.grey.shade600,
+                    ),
                   ),
 
                   verticalSpace(32),
 
-                  _OrderInfoTile(label: S.of(context)!.orderId, value: orderId),
-                  _OrderInfoTile(
-                    label: S.of(context)!.transactionId,
-                    value: transactionId,
-                  ),
-                  _OrderInfoTile(
-                    label: S.of(context)!.items,
-                    value: '${state.items.length}',
-                  ),
-                  _OrderInfoTile(
-                    label: S.of(context)!.totalAmount,
-                    value: '₹ ${state.totalPrice.toStringAsFixed(2)}',
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 24),
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.05),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        _OrderInfoTile(
+                          label: S.of(context)!.orderId,
+                          value: widget.orderId,
+                        ),
+                        _OrderInfoTile(
+                          label: S.of(context)!.transactionId,
+                          value: widget.paymentId,
+                        ),
+                        _OrderInfoTile(
+                          label: S.of(context)!.items,
+                          value: '${state.items.length}',
+                        ),
+                        const Divider(height: 24),
+                        _OrderInfoTile(
+                          label: S.of(context)!.totalAmount,
+                          value: '₹ ${state.totalPrice.toStringAsFixed(2)}',
+                          isBold: true,
+                        ),
+                      ],
+                    ),
                   ),
 
                   const Spacer(),
@@ -113,12 +160,23 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.black,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
                       onPressed: () {
-                        context.read<CartBloc>().add(ClearCart());
-
                         Navigator.popUntil(context, (route) => route.isFirst);
                       },
-                      child: Text(S.of(context)!.continueShopping),
+                      child: Text(
+                        S.of(context)!.continueShopping,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -134,8 +192,13 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
 class _OrderInfoTile extends StatelessWidget {
   final String label;
   final String value;
+  final bool isBold;
 
-  const _OrderInfoTile({required this.label, required this.value});
+  const _OrderInfoTile({
+    required this.label,
+    required this.value,
+    this.isBold = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -150,7 +213,10 @@ class _OrderInfoTile extends StatelessWidget {
           ),
           Text(
             value,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+            style: TextStyle(
+              fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
+              fontSize: 14,
+            ),
           ),
         ],
       ),

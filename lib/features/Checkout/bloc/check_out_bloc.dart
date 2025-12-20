@@ -1,16 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_event.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_state.dart';
-import 'package:i_store/features/Checkout/domain/usecases/create_order_usecase.dart';
 import 'package:i_store/features/Checkout/domain/usecases/start_payment_usecase.dart';
+import 'package:i_store/features/Order/Domain/usecase/add_order_usecase.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable
 class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
-  final CreateOrderUsecase createOrderUsecase;
   final StartPaymentUsecase startPaymentUsecase;
+  final AddOrderUsecase addOrderUsecase;
 
-  CheckoutBloc(this.createOrderUsecase, this.startPaymentUsecase)
+  CheckoutBloc(this.startPaymentUsecase, this.addOrderUsecase)
     : super(const CheckoutState()) {
     on<CheckoutStarted>((event, emit) async {
       emit(state.copyWith(status: CheckoutStatus.processing));
@@ -19,7 +19,7 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
         await startPaymentUsecase(
           email: 'test@mail.com',
           contact: '9999999999',
-          amount: event.amount,
+          amount: double.parse(event.amount.toStringAsFixed(2)),
         );
       } catch (e) {
         emit(
@@ -28,11 +28,12 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
       }
     });
 
-    on<PaymentSuccess>((event, emit) {
+    on<PaymentSuccess>((event, emit) async {
       emit(
         state.copyWith(
           status: CheckoutStatus.success,
           paymentId: event.paymentId,
+          orderId: event.orderId,
         ),
       );
     });

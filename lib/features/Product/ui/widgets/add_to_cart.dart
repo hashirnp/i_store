@@ -26,7 +26,6 @@ class AddToCartSection extends StatelessWidget {
         final quantity = state.getQuantity(product.id!);
 
         return SizedBox(
-          // height: 84,
           child: quantity == 0
               ? _AddButton(product: product)
               : _QuantitySelector(quantity: quantity, product: product),
@@ -59,7 +58,7 @@ class _AddButton extends StatelessWidget {
       },
       child: SizedBox(
         width: 140,
-        height: 48, // ✅ MUST be > 0
+        height: 48,
         child: Material(
           color: AppColors.black,
           borderRadius: BorderRadius.circular(14),
@@ -111,7 +110,6 @@ class _QuantitySelector extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            // height: 52,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: Colors.grey.shade100,

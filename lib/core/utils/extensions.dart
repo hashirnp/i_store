@@ -7,6 +7,13 @@ extension EmailValidation on String {
   }
 }
 
+extension CapFirst on String {
+  String capitalizeFirst() {
+    if (isEmpty) return this;
+    return this[0].toUpperCase() + substring(1);
+  }
+}
+
 extension PasswordValidation on String {
   bool get hasUpperCase => RegExp(r'[A-Z]').hasMatch(this);
   bool get hasLowerCase => RegExp(r'[a-z]').hasMatch(this);

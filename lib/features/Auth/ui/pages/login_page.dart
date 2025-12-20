@@ -20,7 +20,7 @@ class LoginPage extends StatelessWidget {
 
       listener: (context, state) {
         if (state.submission.status == AuthStatus.authenticated) {
-          // Navigate to home or other page on successful login
+          
           getIt<NavigationService>().pushAndRemoveUntil(HomePage());
         }
       },

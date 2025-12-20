@@ -15,16 +15,10 @@ class RatingResponse extends Equatable {
 
   Map<String, dynamic> toMap() => {'rate': rate, 'count': count};
 
-  /// `dart:convert`
-  ///
-  /// Parses the string and returns the resulting Json object as [RatingResponse].
   factory RatingResponse.fromJson(String data) {
     return RatingResponse.fromMap(json.decode(data) as Map<String, dynamic>);
   }
 
-  /// `dart:convert`
-  ///
-  /// Converts [RatingResponse] to a JSON string.
   String toJson() => json.encode(toMap());
 
   RatingResponse copyWith({double? rate, int? count}) {

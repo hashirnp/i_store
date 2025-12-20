@@ -3,30 +3,25 @@ import 'package:dio/dio.dart';
 
 Failure handleDioError(DioException e) {
   switch (e.type) {
-    //  Timeouts
     case DioExceptionType.connectionTimeout:
     case DioExceptionType.sendTimeout:
     case DioExceptionType.receiveTimeout:
       return const ServerFailure("Connection timeout. Please try again later.");
 
-    //  No internet / connection issue
     case DioExceptionType.connectionError:
       return const ServerFailure(
         "No internet connection. Please check your network.",
       );
 
-    // Request cancelled
     case DioExceptionType.cancel:
       return ClientFailure(
         "Request was cancelled.",
         statusCode: e.response!.statusCode!,
       );
 
-    //  Server responded with a status code
     case DioExceptionType.badResponse:
       return _handleBadResponse(e.response);
 
-    // Anything unexpected
     case DioExceptionType.unknown:
     default:
       return const UnknownFailure("Unexpected error occurred.");

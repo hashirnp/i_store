@@ -3,4 +3,6 @@ class StringConstants {
 
   static const String cart = 'carts';
   static const String wishList = 'wishList';
+
+  static const String orders = 'orders';
 }

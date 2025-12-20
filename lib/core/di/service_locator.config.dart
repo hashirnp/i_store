@@ -18,6 +18,8 @@ import 'package:i_store/core/config/payment_config.dart' as _i56;
 import 'package:i_store/core/di/di_modules.dart' as _i193;
 import 'package:i_store/core/navigation/navigation_service.dart' as _i8;
 import 'package:i_store/core/network/dio_client.dart' as _i503;
+import 'package:i_store/core/notification/local_notification_service.dart'
+    as _i377;
 import 'package:i_store/core/payment/payment_service.dart' as _i147;
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart' as _i1031;
 import 'package:i_store/features/Auth/data/repositories/auth_repository_impl.dart'
@@ -50,8 +52,6 @@ import 'package:i_store/features/Cart/domain/usecase/remove_from_cart_usecase.da
 import 'package:i_store/features/Cart/domain/usecase/update_cart_item_quantity.dart'
     as _i452;
 import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart' as _i128;
-import 'package:i_store/features/Checkout/data/repositories/razorpay_repository_impl.dart'
-    as _i118;
 import 'package:i_store/features/Checkout/domain/repositories/payment_repository.dart'
     as _i570;
 import 'package:i_store/features/Checkout/domain/usecases/create_order_usecase.dart'
@@ -68,6 +68,17 @@ import 'package:i_store/features/Locale/domain/usecases/change_locale_usecase.da
     as _i775;
 import 'package:i_store/features/Locale/domain/usecases/get_locale_usecase.dart'
     as _i318;
+import 'package:i_store/features/Order/bloc/order_bloc.dart' as _i679;
+import 'package:i_store/features/Order/Data/repositories/order_repository_imple.dart'
+    as _i16;
+import 'package:i_store/features/Order/Domain/repositories/order_repository.dart'
+    as _i359;
+import 'package:i_store/features/Order/Domain/usecase/add_order_usecase.dart'
+    as _i134;
+import 'package:i_store/features/Order/Domain/usecase/get_orders_usecase.dart'
+    as _i108;
+import 'package:i_store/features/Order/Domain/usecase/update_order_usecase.dart'
+    as _i987;
 import 'package:i_store/features/Product/bloc/product_bloc.dart' as _i798;
 import 'package:i_store/features/Product/data/repositories/product_repository_impl.dart'
     as _i1056;
@@ -124,6 +135,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i135.Razorpay>(() => customModule.razorpay);
     gh.lazySingleton<_i8.NavigationService>(() => _i8.NavigationService());
     gh.lazySingleton<_i503.DioClient>(() => _i503.DioClient());
+    gh.factory<_i895.CreateOrderUsecase>(
+      () => _i895.CreateOrderUsecase(gh<_i570.PaymentRepository>()),
+    );
     gh.lazySingleton<_i871.ProductRepository>(
       () => _i1056.ProductRepositoryImpl(gh<_i503.DioClient>()),
     );
@@ -146,12 +160,6 @@ extension GetItInjectableX on _i174.GetIt {
         firestore: gh<_i974.FirebaseFirestore>(),
       ),
     );
-    gh.lazySingleton<_i570.PaymentRepository>(
-      () => _i118.PaymentRepositoryImpl(
-        gh<_i503.DioClient>(),
-        gh<_i135.Razorpay>(),
-      ),
-    );
     gh.factory<_i1065.AddToWishListUseCase>(
       () => _i1065.AddToWishListUseCase(gh<_i0.WishlistRepository>()),
     );
@@ -161,8 +169,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i30.RemoveFromWishListUsecase>(
       () => _i30.RemoveFromWishListUsecase(gh<_i0.WishlistRepository>()),
     );
+    gh.lazySingleton<_i377.LocalNotificationService>(
+      () => _i377.LocalNotificationService(gh<_i503.DioClient>()),
+    );
     gh.factory<_i798.ProductBloc>(
       () => _i798.ProductBloc(gh<_i1072.LoadProductsUsecase>()),
+    );
+    gh.lazySingleton<_i359.OrderRepository>(
+      () => _i16.OrderRepositoryImpl(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
     );
     gh.lazySingleton<_i147.PaymentService>(
       () => _i147.PaymentService(
@@ -195,9 +212,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i30.RemoveFromWishListUsecase>(),
       ),
     );
-    gh.factory<_i895.CreateOrderUsecase>(
-      () => _i895.CreateOrderUsecase(gh<_i570.PaymentRepository>()),
-    );
     gh.factory<_i1002.Addtocartusecase>(
       () => _i1002.Addtocartusecase(gh<_i601.CartRepository>()),
     );
@@ -209,6 +223,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i1055.RemoveFromCartUsecase>(
       () => _i1055.RemoveFromCartUsecase(gh<_i601.CartRepository>()),
+    );
+    gh.factory<_i134.AddOrderUsecase>(
+      () => _i134.AddOrderUsecase(gh<_i359.OrderRepository>()),
+    );
+    gh.factory<_i108.GetOrdersUsecase>(
+      () => _i108.GetOrdersUsecase(gh<_i359.OrderRepository>()),
+    );
+    gh.factory<_i987.UpdateOrderUsecase>(
+      () => _i987.UpdateOrderUsecase(gh<_i359.OrderRepository>()),
     );
     gh.lazySingleton<_i302.ForgotPasswordUsecase>(
       () => _i302.ForgotPasswordUsecase(gh<_i548.AuthRepository>()),
@@ -262,8 +285,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i128.CheckoutBloc>(
       () => _i128.CheckoutBloc(
-        gh<_i895.CreateOrderUsecase>(),
         gh<_i551.StartPaymentUsecase>(),
+        gh<_i134.AddOrderUsecase>(),
+      ),
+    );
+    gh.factory<_i679.OrderBloc>(
+      () => _i679.OrderBloc(
+        gh<_i134.AddOrderUsecase>(),
+        gh<_i987.UpdateOrderUsecase>(),
+        gh<_i108.GetOrdersUsecase>(),
       ),
     );
     gh.factory<_i423.SplashBloc>(

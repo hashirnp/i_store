@@ -40,13 +40,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         centerTitle: true,
       ),
 
-      // 🔹 Scrollable content (NO overflow)
       body: ListView(
         scrollDirection: Axis.vertical,
         shrinkWrap: true,
         padding: const EdgeInsets.all(16),
         children: [
-          // Product Image
           Center(
             child: Container(
               padding: const EdgeInsets.all(16),
@@ -64,7 +62,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           verticalSpace(24),
 
-          // Title
           Text(
             widget.product.title ?? '',
             style: Theme.of(
@@ -74,7 +71,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           verticalSpace(8),
 
-          // Price
           Text(
             "₹${widget.product.price?.toStringAsFixed(2) ?? '--'}",
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -85,7 +81,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           verticalSpace(16),
 
-          // Description header
           Text(
             "Description",
             style: Theme.of(
@@ -95,7 +90,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           verticalSpace(8),
 
-          // Description text
           Text(
             widget.product.description ?? '',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -105,7 +99,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
 
           verticalSpace(24),
-          // Spacer(),
+
           AddToCartSection(product: widget.product),
 
           //similar products
@@ -156,7 +150,7 @@ class SimilarProducts extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   itemCount: similar.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 12),
+                  separatorBuilder: (_, i) => const SizedBox(width: 12),
                   itemBuilder: (ctx, index) {
                     final product = similar[index];
 
@@ -177,7 +171,7 @@ class SimilarProducts extends StatelessWidget {
                               child: Image.network(
                                 product.image ?? '',
                                 fit: BoxFit.contain,
-                                errorBuilder: (_, __, ___) =>
+                                errorBuilder: (_, o, s) =>
                                     const Icon(Icons.image),
                               ),
                             ),
