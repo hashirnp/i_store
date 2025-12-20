@@ -2,9 +2,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/di/service_locator.dart';
+import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_theme.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
 import 'package:i_store/features/Auth/bloc/auth_event.dart';
+import 'package:i_store/features/Auth/bloc/auth_state.dart';
+import 'package:i_store/features/Auth/ui/pages/login_page.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
 import 'package:i_store/l10n/l10n.dart';
 
@@ -107,12 +110,25 @@ class _ProfileActions extends StatelessWidget {
             },
           ),
           const Divider(height: 1),
-          _ActionTile(
-            icon: Icons.logout,
-            title: S.of(context)!.logout,
-            isDestructive: true,
-            onTap: () {
-              context.read<AuthBloc>().add(LogOut());
+          BlocConsumer<AuthBloc, AuthState>(
+            listenWhen: (previous, current) =>
+                previous.submission.status != current.submission.status,
+            listener: (context, state) {
+              if (state.submission.status == AuthStatus.unauthenticated) {
+                // Navigate to login page
+                getIt<NavigationService>().pushReplacement(LoginPage());
+              }
+            },
+            builder: (context, state) {
+              return _ActionTile(
+                icon: Icons.logout,
+                isLoading: state.submission.status == AuthStatus.loading,
+                title: S.of(context)!.logout,
+                isDestructive: true,
+                onTap: () {
+                  context.read<AuthBloc>().add(LogOut());
+                },
+              );
             },
           ),
         ],
@@ -126,12 +142,14 @@ class _ActionTile extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
   final bool isDestructive;
+  final bool isLoading;
 
   const _ActionTile({
     required this.icon,
     required this.title,
     required this.onTap,
     this.isDestructive = false,
+    this.isLoading = false,
   });
 
   @override
@@ -140,12 +158,20 @@ class _ActionTile extends StatelessWidget {
 
     return ListTile(
       leading: Icon(icon, color: color),
-      title: Text(
-        title,
-        style: TextStyle(color: color, fontWeight: FontWeight.w500),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: onTap,
+
+      title: isLoading
+          ? const Align(
+              alignment: Alignment.centerLeft,
+              child: SizedBox(child: CircularProgressIndicator(strokeWidth: 2)),
+            )
+          : Text(
+              title,
+              style: TextStyle(color: color, fontWeight: FontWeight.w500),
+            ),
+
+      trailing: isLoading ? null : const Icon(Icons.chevron_right),
+
+      onTap: isLoading ? null : onTap,
     );
   }
 }

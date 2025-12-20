@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:i_store/core/widgets/loading_widget.dart';
 
 class ProductSkeleton extends StatelessWidget {
   const ProductSkeleton({super.key});
@@ -10,9 +11,9 @@ class ProductSkeleton extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 24,
-        childAspectRatio: 0.65,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 0.699,
       ),
       itemCount: 6,
       itemBuilder: (_, _) => _SkeletonCard(),
@@ -27,11 +28,12 @@ class _SkeletonCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          height: 220,
+          height: 170,
           decoration: BoxDecoration(
             color: Colors.grey.shade300,
             borderRadius: BorderRadius.circular(28),
           ),
+          child: LoadingWidget(),
         ),
         const SizedBox(height: 12),
         Container(

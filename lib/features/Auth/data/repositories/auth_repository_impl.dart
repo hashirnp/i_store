@@ -2,14 +2,14 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/services.dart';
-import 'package:i_store/core/di/service_locator.dart';
-import 'package:i_store/core/error/failure.dart';
-import 'package:i_store/features/Auth/domain/entities/user.dart';
-import 'package:i_store/features/Auth/domain/repositories/auth_repository.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide User;
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/services.dart';
+import 'package:i_store/core/error/failure.dart';
+import 'package:i_store/core/error/firebase_failure.dart';
+import 'package:i_store/features/Auth/domain/entities/user.dart';
+import 'package:i_store/features/Auth/domain/repositories/auth_repository.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: AuthRepository)
@@ -37,10 +37,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
       final firebaseUser = result.user!;
       return Right(_mapUser(firebaseUser));
-    } on FirebaseAuthException catch (e) {
-      return Left(AuthFailure(e.message ?? 'Login failed'));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(AuthFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -79,22 +77,18 @@ class AuthRepositoryImpl implements AuthRepository {
       log("photo URL updated");
 
       return Right(_mapUser(firebaseUser));
-    } on FirebaseAuthException catch (e) {
-      return Left(AuthFailure(e.message ?? 'Registration failed'));
     } catch (e) {
-      await _rollbackUser();
-
-      return Left(ServerFailure(e.toString()));
+      return Left(AuthFailure(FirebaseFailure.map(e)));
     }
   }
 
   @override
-  Future<Either<Failure, Unit>> logout() async {
+  Future<Either<Failure, bool>> logout() async {
     try {
       await _firebaseAuth.signOut();
-      return const Right(unit);
+      return const Right(true);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(AuthFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -103,7 +97,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       return Right(_firebaseAuth.currentUser != null);
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(AuthFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -157,14 +151,13 @@ class AuthRepositoryImpl implements AuthRepository {
     });
   }
 
-  Future<void> _rollbackUser() async {
+  @override
+  Future<Either<Failure, void>> forgotPassword({required String email}) async {
     try {
-      if (getIt<FirebaseAuth>().currentUser != null) {
-        await getIt<FirebaseAuth>().currentUser!.delete();
-      }
-    } catch (_) {
-      // swallow error
-      // (nothing more we can do safely here)
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+      return const Right(null);
+    } catch (e) {
+      return Left(AuthFailure(FirebaseFailure.map(e)));
     }
   }
 }

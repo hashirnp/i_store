@@ -6,14 +6,14 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class RegisterUsecase {
-  final AuthRepository repository;
-  RegisterUsecase(this.repository);
+  final AuthRepository _repository;
+  RegisterUsecase(this._repository);
 
   Future<Either<Failure, User>> call({
     required String email,
     required String password,
     required String name,
   }) {
-    return repository.register(email: email, password: password, name: name);
+    return _repository.register(email: email, password: password, name: name);
   }
 }

@@ -35,11 +35,22 @@ class CreateAccountPage extends StatelessWidget {
               children: [
                 const SizedBox(height: 24),
 
-                Text(
-                  S.of(context)!.createAccount,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    IconButton(
+                      onPressed: () => getIt<NavigationService>().pop(),
+                      icon: Icon(Icons.chevron_left, size: 32),
+                    ),
+
+                    Text(
+                      S.of(context)!.createAccount,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(),
+                  ],
                 ),
 
                 verticalSpace(24),

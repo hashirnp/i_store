@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_colors.dart';
+import 'package:i_store/core/widgets/loading_widget.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:i_store/features/Product/ui/pages/product_detail_page.dart';
@@ -17,14 +18,7 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Navigate to product details page
         getIt<NavigationService>().push(ProductDetailPage(product: item));
-        // getIt<NavigationService>().push(
-        //   BlocProvider.value(
-        //     value: context.read<CartBloc>(),
-        //     child: ProductDetailPage(product: item),
-        //   ),
-        // );
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +51,7 @@ class _ProductImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 200,
+      height: 175,
       decoration: BoxDecoration(
         color: AppColors.dashboardColors[index % 4].withValues(alpha: 0.75),
         borderRadius: BorderRadius.circular(28),
@@ -68,7 +62,14 @@ class _ProductImage extends StatelessWidget {
           Container(
             alignment: Alignment.center,
             padding: const EdgeInsets.all(24),
-            child: Image.network(item.image ?? '', fit: BoxFit.contain),
+            child: Image.network(
+              item.image ?? '',
+              fit: BoxFit.contain,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                return LoadingWidget();
+              },
+            ),
           ),
           Positioned(
             top: 12,

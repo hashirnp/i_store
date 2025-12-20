@@ -5,10 +5,10 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class CheckuserUsecase {
-  final AuthRepository authRepository;
-  CheckuserUsecase(this.authRepository);
+  final AuthRepository _repository;
+  CheckuserUsecase(this._repository);
 
   Future<Either<Failure, bool>> call() {
-    return authRepository.checkUserLoggedIn();
+    return _repository.checkUserLoggedIn();
   }
 }

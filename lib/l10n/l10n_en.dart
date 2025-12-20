@@ -97,4 +97,14 @@ class SEn extends S {
 
   @override
   String get logout => 'Logout';
+
+  @override
+  String get resetPassword => 'Rest Password';
+
+  @override
+  String get passwordLinkSend =>
+      'Link for resetting password is sent to your mail id';
+
+  @override
+  String get addToCart => 'Add to Cart';
 }

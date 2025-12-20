@@ -15,7 +15,9 @@ abstract class AuthRepository {
     String? profileImage,
   });
 
-  Future<Either<Failure, Unit>> logout();
+  Future<Either<Failure, bool>> logout();
 
   Future<Either<Failure, bool>> checkUserLoggedIn();
+
+  Future<Either<Failure, void>> forgotPassword({required String email});
 }

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Product/ui/widgets/empty_product_widget.dart';
+import 'package:i_store/features/Product/ui/widgets/product_card.dart';
 import 'package:i_store/features/Product/ui/widgets/product_error_widget.dart';
 import 'package:i_store/features/Product/ui/widgets/product_skeleton.dart';
-import 'package:i_store/features/Product/bloc/product_bloc.dart';
-import 'package:i_store/features/Product/ui/widgets/product_card.dart';
 
 class ProductWidget extends StatelessWidget {
   const ProductWidget({super.key});
@@ -38,9 +38,9 @@ class ProductWidget extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 24,
-              childAspectRatio: 0.69,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 0.699,
             ),
             itemCount: state.products.length,
             itemBuilder: (context, index) {

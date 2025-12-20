@@ -6,10 +6,10 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class LoadProductsUsecase {
-  final ProductRepository repository;
-  LoadProductsUsecase(this.repository);
+  final ProductRepository _repository;
+  LoadProductsUsecase(this._repository);
 
   Future<Either<Failure, List<Product>>> call() {
-    return repository.loadProducts();
+    return _repository.loadProducts();
   }
 }

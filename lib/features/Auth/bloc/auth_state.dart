@@ -17,7 +17,7 @@ class AuthState {
   }
 }
 
-enum AuthStatus { initial, loading, success, failure }
+enum AuthStatus { initial, loading, success, failure, unauthenticated, authenticated }
 
 class AuthSubmissionState {
   final AuthStatus status;

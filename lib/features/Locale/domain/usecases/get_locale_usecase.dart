@@ -5,10 +5,10 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class GetLocaleUsecase {
-  final LocaleRepository repository;
-  GetLocaleUsecase(this.repository);
+  final LocaleRepository _repository;
+  GetLocaleUsecase(this._repository);
 
   Future<Either<Failure, String>> call() {
-    return repository.getLocaleCode();
+    return _repository.getLocaleCode();
   }
 }

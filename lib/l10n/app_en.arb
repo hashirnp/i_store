@@ -33,5 +33,8 @@
   "name": "Name",
 
   "changeLanguage": "Change Language",
-  "logout":"Logout"
+  "logout":"Logout",
+  "resetPassword" : "Rest Password",
+  "passwordLinkSend" : "Link for resetting password is sent to your mail id",
+  "addToCart": "Add to Cart"
 }

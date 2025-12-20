@@ -5,10 +5,10 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class LogoutUsecase {
-  final AuthRepository repository;
-  LogoutUsecase(this.repository);
+  final AuthRepository _repository;
+  LogoutUsecase(this._repository);
 
-  Future<Either<Failure, Unit>> call() {
-    return repository.logout();
+  Future<Either<Failure, bool>> call() {
+    return _repository.logout();
   }
 }

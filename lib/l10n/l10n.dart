@@ -276,6 +276,24 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Logout'**
   String get logout;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest Password'**
+  String get resetPassword;
+
+  /// No description provided for @passwordLinkSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Link for resetting password is sent to your mail id'**
+  String get passwordLinkSend;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Cart'**
+  String get addToCart;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

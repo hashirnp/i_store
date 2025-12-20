@@ -13,12 +13,17 @@ class AddToCart extends CartEvent {
   const AddToCart(this.product);
 }
 
-class IncreaseQuantity extends CartEvent {
-  final Product product;
-  const IncreaseQuantity(this.product);
+class UpdateCartItemQuantity extends CartEvent {
+  final String id;
+  final int quantity;
+  const UpdateCartItemQuantity({required this.id, required this.quantity});
 }
 
-class DecreaseQuantity extends CartEvent {
-  final Product product;
-  const DecreaseQuantity(this.product);
+class ClearCart extends CartEvent {}
+
+class LoadCartItems extends CartEvent {}
+
+class RemoveFromCart extends CartEvent {
+  final String productId;
+  const RemoveFromCart({required this.productId});
 }

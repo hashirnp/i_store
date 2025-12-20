@@ -97,4 +97,14 @@ class SMl extends S {
 
   @override
   String get logout => 'പുറത്ത് കടക്കുക';
+
+  @override
+  String get resetPassword => 'പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക';
+
+  @override
+  String get passwordLinkSend =>
+      'പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുന്നതിനുള്ള ലിങ്ക് നിങ്ങളുടെ ഇമെയിൽ വിലാസത്തിലേക്ക് അയച്ചിട്ടുണ്ട്';
+
+  @override
+  String get addToCart => 'കാർട്ടിലേക്ക് ചേർക്കുക';
 }

@@ -77,31 +77,12 @@ class ProductDetailPage extends StatelessWidget {
             ),
           ),
 
-          // AddToCartSection(product: product),
           verticalSpace(24),
           // Spacer(),
           AddToCartSection(product: product),
+          
         ],
       ),
-      // bottomNavigationBar: SafeArea(
-      //   child: Container(
-      //     height: 80,
-      //     padding: const EdgeInsets.symmetric(horizontal: 16),
-      //     decoration: BoxDecoration(
-      //       color: Colors.white,
-      //       boxShadow: [
-      //         BoxShadow(
-      //           color: Colors.black.withOpacity(0.05),
-      //           blurRadius: 10,
-      //           offset: const Offset(0, -2),
-      //         ),
-      //       ],
-      //     ),
-      //     child: AddToCartSection(product: product),
-      //   ),
-      // ),
-
-      // 🔹 Fixed bottom action (BEST UX)
     );
   }
 }

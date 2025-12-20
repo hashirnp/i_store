@@ -30,6 +30,7 @@ dependencies:
   injectable: ^2.7.1+2
   intl: ^0.20.2
   shared_preferences: ^2.5.4
+  shimmer: ^3.0.0
   top_snackbar_flutter: ^3.3.0
 
 dev_dependencies:

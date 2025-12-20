@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/theme/app_colors.dart';
+import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
+import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Home/bloc/home_state.dart';
 import 'package:i_store/features/Cart/ui/cart_tab.dart';
@@ -20,7 +22,18 @@ class HomePage extends StatelessWidget {
     return BlocBuilder<HomeBloc, HomeState>(
       builder: (context, state) {
         return Scaffold(
-          appBar: AppBar(title: Text(_title(context, state.selectedIndex))),
+          extendBody: true,
+          appBar: AppBar(
+            title: Text(_title(context, state.selectedIndex)),
+            actions: [
+              if (state.selectedIndex == 2 &&
+                  context.read<CartBloc>().state.items.isNotEmpty)
+                IconButton(
+                  icon: const Icon(CupertinoIcons.clear),
+                  onPressed: () => context.read<CartBloc>().add(ClearCart()),
+                ),
+            ],
+          ),
           body: _pages[state.selectedIndex],
           bottomNavigationBar: BottomNavigationBar(
             currentIndex: state.selectedIndex,

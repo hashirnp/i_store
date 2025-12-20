@@ -1,32 +1,45 @@
 import 'package:equatable/equatable.dart';
 import 'package:i_store/features/Cart/domain/entities/cart.dart';
-import 'package:i_store/features/Product/domain/entities/prodcut.dart';
+
+enum CartStatus { initial, loading, success, failure }
 
 class CartState extends Equatable {
   final List<CartItem> items;
+  final CartStatus status;
+  final String? error;
 
-  const CartState({required this.items});
+  const CartState({
+    this.items = const [],
+    this.status = CartStatus.initial,
+    this.error,
+  });
 
+  /// Quantity for a product
   int getQuantity(int productId) {
-    return items
-        .firstWhere(
-          (item) => item.product.id == productId,
-          orElse: () => const CartItem(product: Product(), quantity: 0),
-        )
-        .quantity;
+    final item = items.where((e) => e.product.id == productId).firstOrNull;
+    return item?.quantity ?? 0;
   }
 
-  double totalPrice() {
+  /// Total price
+  double get totalPrice {
     return items.fold(
       0.0,
       (total, item) => total + (item.product.price ?? 0) * item.quantity,
     );
   }
 
-  CartState copyWith({List<CartItem>? items}) {
-    return CartState(items: items ?? this.items);
+  CartState copyWith({
+    List<CartItem>? items,
+    CartStatus? status,
+    String? error,
+  }) {
+    return CartState(
+      items: items ?? this.items,
+      status: status ?? this.status,
+      error: error,
+    );
   }
 
   @override
-  List<Object?> get props => [items];
+  List<Object?> get props => [items, status, error];
 }

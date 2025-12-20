@@ -24,6 +24,8 @@ import 'package:i_store/features/Auth/domain/repositories/auth_repository.dart'
     as _i548;
 import 'package:i_store/features/Auth/domain/usecases/checkuser_usecase.dart'
     as _i1017;
+import 'package:i_store/features/Auth/domain/usecases/forgot_password_usecase.dart'
+    as _i302;
 import 'package:i_store/features/Auth/domain/usecases/login_usecase.dart'
     as _i1055;
 import 'package:i_store/features/Auth/domain/usecases/logout_usecase.dart'
@@ -31,6 +33,20 @@ import 'package:i_store/features/Auth/domain/usecases/logout_usecase.dart'
 import 'package:i_store/features/Auth/domain/usecases/register_usecase.dart'
     as _i480;
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart' as _i228;
+import 'package:i_store/features/Cart/data/repositories/cart_repo_imple.dart'
+    as _i902;
+import 'package:i_store/features/Cart/domain/repositories/cart_repository.dart'
+    as _i601;
+import 'package:i_store/features/Cart/domain/usecase/add_to_cart_usecase.dart'
+    as _i1002;
+import 'package:i_store/features/Cart/domain/usecase/clear_cart_usecase.dart'
+    as _i30;
+import 'package:i_store/features/Cart/domain/usecase/get_cart_items_usecase.dart'
+    as _i919;
+import 'package:i_store/features/Cart/domain/usecase/remove_from_cart_usecase.dart'
+    as _i1055;
+import 'package:i_store/features/Cart/domain/usecase/update_cart_item_quantity.dart'
+    as _i452;
 import 'package:i_store/features/Home/bloc/home_bloc.dart' as _i295;
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart' as _i313;
 import 'package:i_store/features/Locale/data/repositories/locale_repository_impl.dart'
@@ -74,7 +90,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => customModule.sharedPreferences,
       preResolve: true,
     );
-    gh.factory<_i228.CartBloc>(() => _i228.CartBloc());
     gh.factory<_i295.HomeBloc>(() => _i295.HomeBloc());
     gh.singleton<_i518.AppConfig>(() => _i518.AppConfig());
     gh.lazySingleton<_i59.FirebaseAuth>(() => customModule.firebaseAuth);
@@ -88,20 +103,23 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1056.ProductRepositoryImpl(gh<_i503.DioClient>()),
     );
     gh.lazySingleton<_i69.SplashRepository>(() => _i680.SplashRepositoryImpl());
-    gh.lazySingleton<_i834.LocaleRepository>(
-      () => _i443.LocaleRepositoryImpl(gh<_i460.SharedPreferences>()),
-    );
     gh.factory<_i237.LoadProductsUsecase>(
       () => _i237.LoadProductsUsecase(gh<_i871.ProductRepository>()),
     );
-    gh.factory<_i775.ChangeLocaleUsecase>(
-      () => _i775.ChangeLocaleUsecase(gh<_i834.LocaleRepository>()),
+    gh.lazySingleton<_i834.LocaleRepository>(
+      () => _i443.LocaleRepositoryImpl(gh<_i460.SharedPreferences>()),
     );
-    gh.factory<_i318.GetLocaleUsecase>(
-      () => _i318.GetLocaleUsecase(gh<_i834.LocaleRepository>()),
+    gh.lazySingleton<_i601.CartRepository>(
+      () => _i902.CartRepoImple(
+        auth: gh<_i59.FirebaseAuth>(),
+        firestore: gh<_i974.FirebaseFirestore>(),
+      ),
     );
     gh.factory<_i798.ProductBloc>(
       () => _i798.ProductBloc(gh<_i237.LoadProductsUsecase>()),
+    );
+    gh.factory<_i452.UpdateCartItemQuantityUsecase>(
+      () => _i452.UpdateCartItemQuantityUsecase(gh<_i601.CartRepository>()),
     );
     gh.lazySingleton<_i548.AuthRepository>(
       () => _i93.AuthRepositoryImpl(
@@ -110,14 +128,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i974.FirebaseFirestore>(),
       ),
     );
+    gh.factory<_i775.ChangeLocaleUsecase>(
+      () => _i775.ChangeLocaleUsecase(gh<_i834.LocaleRepository>()),
+    );
+    gh.factory<_i318.GetLocaleUsecase>(
+      () => _i318.GetLocaleUsecase(gh<_i834.LocaleRepository>()),
+    );
+    gh.factory<_i1002.Addtocartusecase>(
+      () => _i1002.Addtocartusecase(gh<_i601.CartRepository>()),
+    );
+    gh.factory<_i30.ClearCartUsecase>(
+      () => _i30.ClearCartUsecase(gh<_i601.CartRepository>()),
+    );
+    gh.factory<_i919.GetCartItemsUsecase>(
+      () => _i919.GetCartItemsUsecase(gh<_i601.CartRepository>()),
+    );
+    gh.factory<_i1055.RemoveFromCartUsecase>(
+      () => _i1055.RemoveFromCartUsecase(gh<_i601.CartRepository>()),
+    );
+    gh.lazySingleton<_i302.ForgotPasswordUsecase>(
+      () => _i302.ForgotPasswordUsecase(gh<_i548.AuthRepository>()),
+    );
     gh.factory<_i1017.CheckuserUsecase>(
       () => _i1017.CheckuserUsecase(gh<_i548.AuthRepository>()),
-    );
-    gh.factory<_i423.SplashBloc>(
-      () => _i423.SplashBloc(
-        gh<_i518.AppConfig>(),
-        gh<_i1017.CheckuserUsecase>(),
-      ),
     );
     gh.factory<_i1055.LoginUsecase>(
       () => _i1055.LoginUsecase(gh<_i548.AuthRepository>()),
@@ -143,10 +176,27 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i775.ChangeLocaleUsecase>(),
       ),
     );
+    gh.factory<_i228.CartBloc>(
+      () => _i228.CartBloc(
+        gh<_i1002.Addtocartusecase>(),
+        gh<_i30.ClearCartUsecase>(),
+        gh<_i919.GetCartItemsUsecase>(),
+        gh<_i1055.RemoveFromCartUsecase>(),
+        gh<_i452.UpdateCartItemQuantityUsecase>(),
+      ),
+    );
     gh.factory<_i1031.AuthBloc>(
       () => _i1031.AuthBloc(
         gh<_i1055.LoginUsecase>(),
         gh<_i480.RegisterUsecase>(),
+        gh<_i158.LogoutUsecase>(),
+        gh<_i302.ForgotPasswordUsecase>(),
+      ),
+    );
+    gh.factory<_i423.SplashBloc>(
+      () => _i423.SplashBloc(
+        gh<_i518.AppConfig>(),
+        gh<_i1017.CheckuserUsecase>(),
       ),
     );
     return this;

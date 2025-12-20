@@ -66,7 +66,16 @@ class CartItemTile extends StatelessWidget {
               _QtyButton(
                 icon: Icons.remove,
                 onTap: () {
-                  context.read<CartBloc>().add(DecreaseQuantity(item.product));
+                  item.quantity == 1
+                      ? context.read<CartBloc>().add(
+                          RemoveFromCart(productId: item.product.id.toString()),
+                        )
+                      : context.read<CartBloc>().add(
+                          UpdateCartItemQuantity(
+                            id: item.product.id.toString(),
+                            quantity: item.quantity - 1,
+                          ),
+                        );
                 },
               ),
               Padding(
@@ -79,7 +88,12 @@ class CartItemTile extends StatelessWidget {
               _QtyButton(
                 icon: Icons.add,
                 onTap: () {
-                  context.read<CartBloc>().add(IncreaseQuantity(item.product));
+                  context.read<CartBloc>().add(
+                    UpdateCartItemQuantity(
+                      id: item.product.id.toString(),
+                      quantity: item.quantity + 1,
+                    ),
+                  );
                 },
               ),
             ],

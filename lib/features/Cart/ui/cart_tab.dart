@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_store/core/di/service_locator.dart';
+import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/theme/app_theme.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/features/Cart/ui/widgets/cart_item_title.dart';
+import 'package:i_store/features/Product/ui/pages/product_detail_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
+
+  static const double _checkoutBarHeight = 175;
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +28,32 @@ class CartPage extends StatelessWidget {
           return Stack(
             children: [
               ListView.separated(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(
+                  16,
+                  16,
+                  16,
+                  _checkoutBarHeight + 16, // 🔥 KEY FIX
+                ),
                 itemCount: state.items.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
+                separatorBuilder: (_, _) => verticalSpace(8),
                 itemBuilder: (context, index) {
-                  return CartItemTile(item: state.items[index]);
+                  return GestureDetector(
+                    onTap: () => getIt<NavigationService>().push(
+                      ProductDetailPage(product: state.items[index].product),
+                    ),
+                    child: CartItemTile(item: state.items[index]),
+                  );
                 },
               ),
-              Align(alignment: .bottomCenter, child: _CheckoutBar()),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: SizedBox(
+                  height: _checkoutBarHeight,
+                  child: const _CheckoutBar(),
+                ),
+              ),
             ],
           );
         },
@@ -100,7 +124,7 @@ class _CheckoutBar extends StatelessWidget {
               CheckOutTextWidget(
                 isBold: false,
                 label: S.of(context)!.subtotal,
-                value: "\$${state.totalPrice().toStringAsFixed(2)}",
+                value: "\$${state.totalPrice.toStringAsFixed(2)}",
               ),
 
               CheckOutTextWidget(
@@ -112,7 +136,7 @@ class _CheckoutBar extends StatelessWidget {
               CheckOutTextWidget(
                 isBold: true,
                 label: S.of(context)!.estimatedTotal,
-                value: "\$${state.totalPrice().toStringAsFixed(2)}",
+                value: "\$${state.totalPrice.toStringAsFixed(2)}",
               ),
 
               GestureDetector(

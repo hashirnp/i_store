@@ -10,6 +10,7 @@ import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
 import 'package:i_store/features/Auth/bloc/auth_event.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/features/Auth/ui/pages/create_account_page.dart';
+import 'package:i_store/features/Auth/ui/pages/forgot_password_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
@@ -125,7 +126,9 @@ class _AuthFormState extends State<AuthForm> {
                     ); // Default color
                   }),
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  getIt<NavigationService>().push(const ForgotPasswordPage());
+                },
                 child: Text(S.of(context)!.forgetPassword),
               ),
 

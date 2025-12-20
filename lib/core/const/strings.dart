@@ -1,3 +1,6 @@
 class StringConstants {
   static const String localeCode = 'localeCode';
+
+  static const String cart = 'carts';
+  static const String wishList = 'wishList';
 }
