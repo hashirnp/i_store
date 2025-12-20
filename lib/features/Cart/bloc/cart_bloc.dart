@@ -40,17 +40,18 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       (failure) {
         // Handle failure if needed
         emit(
-          state.copyWith(status: CartStatus.failure, error: failure.toString()),
+          state.copyWith(status: CartStatus.failure, error: failure.message),
         );
       },
       (cartItems) {
-        emit(state.copyWith(items: cartItems));
+        emit(state.copyWith(items: cartItems, status: CartStatus.success));
+        ;
       },
     );
   }
 
-  void _onAdd(AddToCart event, Emitter<CartState> emit) async {
-    emit(state.copyWith(status: CartStatus.loading));
+  Future<void> _onAdd(AddToCart event, Emitter<CartState> emit) async {
+    // emit(state.copyWith(status: CartStatus.loading));
     final result = await addtocartusecase(
       productId: event.product.id.toString(),
       quantity: 1,
@@ -58,7 +59,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     result.fold(
       (failure) {
         emit(
-          state.copyWith(status: CartStatus.failure, error: failure.toString()),
+          state.copyWith(status: CartStatus.failure, error: failure.message),
         );
       },
       (_) {
@@ -89,7 +90,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     result.fold(
       (failure) {
         emit(
-          state.copyWith(status: CartStatus.failure, error: failure.toString()),
+          state.copyWith(status: CartStatus.failure, error: failure.message),
         );
       },
       (_) {
@@ -102,12 +103,12 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     RemoveFromCart event,
     Emitter<CartState> emit,
   ) async {
-    emit(state.copyWith(status: CartStatus.loading));
+    // emit(state.copyWith(status: CartStatus.loading));
     final result = await removeFromCartUsecase(productId: event.productId);
     result.fold(
       (failure) {
         emit(
-          state.copyWith(status: CartStatus.failure, error: failure.toString()),
+          state.copyWith(status: CartStatus.failure, error: failure.message),
         );
       },
       (_) {
@@ -123,7 +124,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     UpdateCartItemQuantity event,
     Emitter<CartState> emit,
   ) async {
-    emit(state.copyWith(status: CartStatus.loading));
+    // emit(state.copyWith(status: CartStatus.loading));
     final result = await updateCartItemQuantityUsecase(
       productId: event.id,
       quantity: event.quantity,
@@ -131,7 +132,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     result.fold(
       (failure) {
         emit(
-          state.copyWith(status: CartStatus.failure, error: failure.toString()),
+          state.copyWith(status: CartStatus.failure, error: failure.message),
         );
       },
       (_) {

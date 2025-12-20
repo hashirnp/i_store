@@ -107,4 +107,17 @@ class SEn extends S {
 
   @override
   String get addToCart => 'Add to Cart';
+
+  @override
+  String get wishList => 'Wishlist';
+
+  @override
+  String get wishlistEmptyTitle => 'Your wishlist is empty';
+
+  @override
+  String get wishlistEmptySubtitle =>
+      'Looks like you haven\'t added anything yet.';
+
+  @override
+  String get cartEmptyTitle => 'Your cart is empty';
 }

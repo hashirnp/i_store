@@ -78,14 +78,14 @@ class _EmptyCart extends StatelessWidget {
               size: 64,
               color: AppTheme.textSecondary,
             ),
-            const SizedBox(height: 16),
-            const Text(
-              "Your cart is empty",
+            verticalSpace(16),
+            Text(
+              S.of(context)!.cartEmptyTitle,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              "Looks like you haven't added anything yet.",
+            verticalSpace(8),
+            Text(
+              S.of(context)!.wishlistEmptySubtitle,
               textAlign: TextAlign.center,
               style: TextStyle(color: AppTheme.textSecondary),
             ),

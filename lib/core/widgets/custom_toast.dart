@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:i_store/core/theme/app_colors.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 
 import 'package:top_snackbar_flutter/custom_snack_bar.dart';
 
@@ -11,9 +12,10 @@ class ErrorToast extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (message == null || message == "" || message!.isEmpty) {
-      return const SizedBox();
+      return verticalSpace(0);
     }
     return CustomSnackBar.error(
+      boxShadow: [],
       backgroundColor:
           AppColors.primary, //const Color.fromARGB(255, 229, 113, 116),
       message: message ?? "",

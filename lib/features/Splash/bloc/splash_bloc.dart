@@ -19,7 +19,9 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
       final result = await checkuserUsecase();
       result.fold(
         (failure) {
-          emit(SplashError(message: failure.message));
+          emit(
+            SplashError(message: failure.message, imageUrl: config.splashImage),
+          );
         },
         (status) {
           if (status) {

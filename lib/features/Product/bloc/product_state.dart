@@ -14,11 +14,28 @@ final class ProductLoading extends ProductState {}
 final class ProductLoaded extends ProductState {
   final List<Product> products;
   final List<Product> allProducts;
+  final List<Product> similarProducts;
 
-  const ProductLoaded({required this.products, required this.allProducts});
+  const ProductLoaded({
+    required this.products,
+    required this.allProducts,
+    this.similarProducts = const [],
+  });
+
+  ProductLoaded copyWith({
+    List<Product>? products,
+    List<Product>? allProducts,
+    List<Product>? similarProducts,
+  }) {
+    return ProductLoaded(
+      products: products ?? this.products,
+      allProducts: allProducts ?? this.allProducts,
+      similarProducts: similarProducts ?? this.similarProducts,
+    );
+  }
 
   @override
-  List<Object> get props => [products, allProducts];
+  List<Object> get props => [products, allProducts, similarProducts];
 }
 
 final class EmptyProduct extends ProductState {

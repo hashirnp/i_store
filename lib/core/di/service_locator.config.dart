@@ -62,8 +62,8 @@ import 'package:i_store/features/Product/data/repositories/product_repository_im
     as _i1056;
 import 'package:i_store/features/Product/domain/repositories/product_repository.dart'
     as _i871;
-import 'package:i_store/features/Product/domain/usecases/login_usecase.dart'
-    as _i237;
+import 'package:i_store/features/Product/domain/usecases/load_products_usecase.dart'
+    as _i1072;
 import 'package:i_store/features/Splash/bloc/splash_bloc.dart' as _i423;
 import 'package:i_store/features/Splash/data/repositories/splash_repository_impl.dart'
     as _i680;
@@ -75,6 +75,17 @@ import 'package:i_store/features/Splash/domain/usecases/logout_usecase.dart'
     as _i158;
 import 'package:i_store/features/Splash/domain/usecases/register_usecase.dart'
     as _i148;
+import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart' as _i84;
+import 'package:i_store/features/Wishlist/data/repositories/wishlist_repo_imple.dart'
+    as _i106;
+import 'package:i_store/features/Wishlist/domain/repositories/wishlist_repository.dart'
+    as _i0;
+import 'package:i_store/features/Wishlist/domain/usecase/add_to_wishlist_usecase.dart'
+    as _i1065;
+import 'package:i_store/features/Wishlist/domain/usecase/get_wishlist_items_usecase.dart'
+    as _i557;
+import 'package:i_store/features/Wishlist/domain/usecase/remove_from_wishlist_usecase.dart'
+    as _i30;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -102,9 +113,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i871.ProductRepository>(
       () => _i1056.ProductRepositoryImpl(gh<_i503.DioClient>()),
     );
+    gh.lazySingleton<_i0.WishlistRepository>(
+      () => _i106.WishlistRepoImple(
+        auth: gh<_i59.FirebaseAuth>(),
+        firestore: gh<_i974.FirebaseFirestore>(),
+      ),
+    );
     gh.lazySingleton<_i69.SplashRepository>(() => _i680.SplashRepositoryImpl());
-    gh.factory<_i237.LoadProductsUsecase>(
-      () => _i237.LoadProductsUsecase(gh<_i871.ProductRepository>()),
+    gh.factory<_i1072.LoadProductsUsecase>(
+      () => _i1072.LoadProductsUsecase(gh<_i871.ProductRepository>()),
     );
     gh.lazySingleton<_i834.LocaleRepository>(
       () => _i443.LocaleRepositoryImpl(gh<_i460.SharedPreferences>()),
@@ -115,8 +132,17 @@ extension GetItInjectableX on _i174.GetIt {
         firestore: gh<_i974.FirebaseFirestore>(),
       ),
     );
+    gh.factory<_i1065.AddToWishListUseCase>(
+      () => _i1065.AddToWishListUseCase(gh<_i0.WishlistRepository>()),
+    );
+    gh.factory<_i557.GetWishListItemsUseCase>(
+      () => _i557.GetWishListItemsUseCase(gh<_i0.WishlistRepository>()),
+    );
+    gh.factory<_i30.RemoveFromWishListUsecase>(
+      () => _i30.RemoveFromWishListUsecase(gh<_i0.WishlistRepository>()),
+    );
     gh.factory<_i798.ProductBloc>(
-      () => _i798.ProductBloc(gh<_i237.LoadProductsUsecase>()),
+      () => _i798.ProductBloc(gh<_i1072.LoadProductsUsecase>()),
     );
     gh.factory<_i452.UpdateCartItemQuantityUsecase>(
       () => _i452.UpdateCartItemQuantityUsecase(gh<_i601.CartRepository>()),
@@ -133,6 +159,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i318.GetLocaleUsecase>(
       () => _i318.GetLocaleUsecase(gh<_i834.LocaleRepository>()),
+    );
+    gh.factory<_i84.WishListBloc>(
+      () => _i84.WishListBloc(
+        gh<_i557.GetWishListItemsUseCase>(),
+        gh<_i1065.AddToWishListUseCase>(),
+        gh<_i30.RemoveFromWishListUsecase>(),
+      ),
     );
     gh.factory<_i1002.Addtocartusecase>(
       () => _i1002.Addtocartusecase(gh<_i601.CartRepository>()),

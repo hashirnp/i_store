@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:i_store/core/widgets/loading_widget.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 
 class ProductSkeleton extends StatelessWidget {
   const ProductSkeleton({super.key});
@@ -35,7 +36,7 @@ class _SkeletonCard extends StatelessWidget {
           ),
           child: LoadingWidget(),
         ),
-        const SizedBox(height: 12),
+        verticalSpace(12),
         Container(
           height: 14,
           width: double.infinity,
@@ -44,7 +45,7 @@ class _SkeletonCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
           ),
         ),
-        const SizedBox(height: 8),
+        verticalSpace(8),
         Container(
           height: 14,
           width: 80,

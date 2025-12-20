@@ -1,17 +1,45 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_store/core/di/service_locator.dart';
+import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
+import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:i_store/features/Product/ui/widgets/add_to_cart.dart';
 
-class ProductDetailPage extends StatelessWidget {
+class ProductDetailPage extends StatefulWidget {
   final Product product;
 
   const ProductDetailPage({super.key, required this.product});
 
   @override
+  State<ProductDetailPage> createState() => _ProductDetailPageState();
+}
+
+class _ProductDetailPageState extends State<ProductDetailPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    final category = widget.product.category;
+    final id = widget.product.id;
+
+    if (category != null && id != null) {
+      context.read<ProductBloc>().add(
+        GetSimilarProducts(category: category, currentProductId: id),
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(product.title ?? ''), centerTitle: true),
+      appBar: AppBar(
+        title: Text(widget.product.title ?? ''),
+        centerTitle: true,
+      ),
 
       // 🔹 Scrollable content (NO overflow)
       body: ListView(
@@ -28,7 +56,7 @@ class ProductDetailPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Image.network(
-                product.image ?? '',
+                widget.product.image ?? '',
                 height: 220,
                 fit: BoxFit.contain,
               ),
@@ -39,7 +67,7 @@ class ProductDetailPage extends StatelessWidget {
 
           // Title
           Text(
-            product.title ?? '',
+            widget.product.title ?? '',
             style: Theme.of(
               context,
             ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
@@ -49,7 +77,7 @@ class ProductDetailPage extends StatelessWidget {
 
           // Price
           Text(
-            "\$${product.price?.toStringAsFixed(2) ?? '--'}",
+            "\$${widget.product.price?.toStringAsFixed(2) ?? '--'}",
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Colors.green,
               fontWeight: FontWeight.w600,
@@ -70,7 +98,7 @@ class ProductDetailPage extends StatelessWidget {
 
           // Description text
           Text(
-            product.description ?? '',
+            widget.product.description ?? '',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               height: 1.5,
               color: Colors.grey.shade800,
@@ -79,8 +107,74 @@ class ProductDetailPage extends StatelessWidget {
 
           verticalSpace(24),
           // Spacer(),
-          AddToCartSection(product: product),
-          
+          AddToCartSection(product: widget.product),
+
+          //similar products
+          BlocBuilder<ProductBloc, ProductState>(
+            buildWhen: (previous, current) {
+              if (previous is ProductLoaded && current is ProductLoaded) {
+                return previous.similarProducts != current.similarProducts;
+              }
+              return false;
+            },
+            builder: (context, state) {
+              if (state is! ProductLoaded || state.similarProducts.isEmpty) {
+                return const SizedBox.shrink();
+              }
+
+              final similar = state.similarProducts;
+
+              return Container(
+                height: 175,
+                padding: const EdgeInsets.only(
+                  bottom: kBottomNavigationBarHeight,
+                ),
+                margin: const EdgeInsets.only(top: 8),
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: similar.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 12),
+                  itemBuilder: (ctx, index) {
+                    final product = similar[index];
+
+                    return GestureDetector(
+                      onTap: () => getIt<NavigationService>().push(
+                        ProductDetailPage(product: product),
+                      ),
+                      child: Container(
+                        width: 120,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade100,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Image.network(
+                                product.image ?? '',
+                                fit: BoxFit.contain,
+                                errorBuilder: (_, __, ___) =>
+                                    const Icon(Icons.image),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              product.title ?? '',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
         ],
       ),
     );

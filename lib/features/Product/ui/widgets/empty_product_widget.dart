@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 
 class EmptyProductWidget extends StatelessWidget {
   const EmptyProductWidget({super.key});
@@ -18,12 +19,12 @@ class EmptyProductWidget extends StatelessWidget {
               size: 80,
               color: Colors.grey.shade400,
             ),
-            const SizedBox(height: 16),
+            verticalSpace(16),
             const Text(
               "No products found",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
             ),
-            const SizedBox(height: 8),
+            verticalSpace(8),
             const Text(
               "Please check back later",
               textAlign: TextAlign.center,

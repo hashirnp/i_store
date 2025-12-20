@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/theme/app_colors.dart';
+import 'package:i_store/core/widgets/custom_toast.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/features/Product/domain/entities/prodcut.dart';
 import 'package:i_store/l10n/l10n.dart';
+import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 class AddToCartSection extends StatelessWidget {
   final Product product;
@@ -40,25 +43,36 @@ class _AddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 140,
-      height: 48, // ✅ MUST be > 0
-      child: Material(
-        color: AppColors.black,
-        borderRadius: BorderRadius.circular(14),
-        elevation: 4,
-        child: InkWell(
+    return BlocListener<CartBloc, CartState>(
+      listenWhen: (previous, current) => previous.status != current.status,
+      listener: (context, state) {
+        if (state.status == CartStatus.failure) {
+          showTopSnackBar(
+            Overlay.of(context),
+            ErrorToast(message: state.error),
+          );
+        }
+      },
+      child: SizedBox(
+        width: 140,
+        height: 48, // ✅ MUST be > 0
+        child: Material(
+          color: AppColors.black,
           borderRadius: BorderRadius.circular(14),
-          onTap: () {
-            context.read<CartBloc>().add(AddToCart(product));
-          },
-          child: Center(
-            child: Text(
-              S.of(context)!.addToCart,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
+          elevation: 4,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () {
+              context.read<CartBloc>().add(AddToCart(product));
+            },
+            child: Center(
+              child: Text(
+                S.of(context)!.addToCart,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
@@ -76,75 +90,88 @@ class _QuantitySelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          // height: 52,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _ActionButton(
-                    icon: Icons.remove,
-                    onTap: () {
-                      quantity == 1
-                          ? context.read<CartBloc>().add(
-                              RemoveFromCart(productId: product.id.toString()),
-                            )
-                          : context.read<CartBloc>().add(
-                              UpdateCartItemQuantity(
-                                id: product.id.toString(),
-                                quantity: quantity - 1,
-                              ),
-                            );
-                    },
-                  ),
-                  const SizedBox(width: 16),
-                  Text(
-                    quantity.toString(),
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+    return BlocListener<CartBloc, CartState>(
+      listenWhen: (previous, current) => previous.status != current.status,
+      listener: (context, state) {
+        if (state.status == CartStatus.failure) {
+          showTopSnackBar(
+            Overlay.of(context),
+            ErrorToast(message: state.error),
+          );
+        }
+      },
+      child: Column(
+        children: [
+          Container(
+            // height: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _ActionButton(
+                      icon: Icons.remove,
+                      onTap: () {
+                        quantity == 1
+                            ? context.read<CartBloc>().add(
+                                RemoveFromCart(
+                                  productId: product.id.toString(),
+                                ),
+                              )
+                            : context.read<CartBloc>().add(
+                                UpdateCartItemQuantity(
+                                  id: product.id.toString(),
+                                  quantity: quantity - 1,
+                                ),
+                              );
+                      },
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  _ActionButton(
-                    icon: Icons.add,
-                    onTap: () {
-                      context.read<CartBloc>().add(
-                        UpdateCartItemQuantity(
-                          id: product.id.toString(),
-                          quantity: quantity + 1,
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ],
+                    horizontalSpace(16),
+                    Text(
+                      quantity.toString(),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    horizontalSpace(16),
+                    _ActionButton(
+                      icon: Icons.add,
+                      onTap: () {
+                        context.read<CartBloc>().add(
+                          UpdateCartItemQuantity(
+                            id: product.id.toString(),
+                            quantity: quantity + 1,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
 
-        TextButton(
-          onPressed: () => context.read<CartBloc>().add(
-            RemoveFromCart(productId: product.id.toString()),
+          TextButton(
+            onPressed: () => context.read<CartBloc>().add(
+              RemoveFromCart(productId: product.id.toString()),
+            ),
+            child: Text("Remove from Cart"),
           ),
-          child: Text("Remove from Cart"),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

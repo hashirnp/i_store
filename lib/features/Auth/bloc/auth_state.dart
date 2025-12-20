@@ -1,6 +1,7 @@
+import 'package:equatable/equatable.dart';
 import 'package:i_store/core/utils/extensions.dart';
 
-class AuthState {
+class AuthState extends Equatable {
   final AuthFormState form;
   final AuthSubmissionState submission;
 
@@ -15,11 +16,21 @@ class AuthState {
       submission: submission ?? this.submission,
     );
   }
+
+  @override
+  List<Object?> get props => [form, submission];
 }
 
-enum AuthStatus { initial, loading, success, failure, unauthenticated, authenticated }
+enum AuthStatus {
+  initial,
+  loading,
+  success,
+  failure,
+  unauthenticated,
+  authenticated,
+}
 
-class AuthSubmissionState {
+class AuthSubmissionState extends Equatable {
   final AuthStatus status;
   final String? error;
 
@@ -28,9 +39,12 @@ class AuthSubmissionState {
   AuthSubmissionState copyWith({AuthStatus? status, String? error}) {
     return AuthSubmissionState(status: status ?? this.status, error: error);
   }
+
+  @override
+  List<Object?> get props => [status, error];
 }
 
-class AuthFormState {
+class AuthFormState extends Equatable {
   final String name;
   final String email;
   final PasswordState password;
@@ -60,6 +74,9 @@ class AuthFormState {
       profileImage: profileImage ?? this.profileImage,
     );
   }
+
+  @override
+  List<Object?> get props => [name, email, password, profileImage];
 }
 
 class PasswordState {

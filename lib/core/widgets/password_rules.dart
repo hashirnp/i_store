@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/l10n/l10n.dart';
@@ -53,7 +54,7 @@ class _RuleItem extends StatelessWidget {
           color: isValid ? Colors.green : Colors.grey,
           size: 16,
         ),
-        const SizedBox(width: 8),
+        horizontalSpace(8),
         Text(
           label,
           style: TextStyle(

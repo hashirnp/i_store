@@ -36,5 +36,9 @@
   "logout":"Logout",
   "resetPassword" : "Rest Password",
   "passwordLinkSend" : "Link for resetting password is sent to your mail id",
-  "addToCart": "Add to Cart"
+  "addToCart": "Add to Cart",
+  "wishList":"Wishlist",
+  "wishlistEmptyTitle": "Your wishlist is empty",
+  "wishlistEmptySubtitle": "Looks like you haven't added anything yet.",
+  "cartEmptyTitle": "Your cart is empty"
 }

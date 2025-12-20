@@ -24,7 +24,7 @@ class HomeTab extends StatelessWidget {
                 child: CustomSearchBar(isEnabled: false),
               ),
               verticalSpace(12),
-              ProductWidget(),
+              ProductWidget(isFromSearch: false,),
             ],
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/core/theme/app_theme.dart';
@@ -38,7 +39,7 @@ class CartItemTile extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(width: 12),
+          horizontalSpace(12),
 
           // Info
           Expanded(
@@ -51,7 +52,7 @@ class CartItemTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 6),
+                verticalSpace(6),
                 Text(
                   "\$${item.product.price?.toStringAsFixed(2)}",
                   style: const TextStyle(color: AppTheme.textSecondary),

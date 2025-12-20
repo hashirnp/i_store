@@ -4,11 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_theme.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
 import 'package:i_store/features/Auth/bloc/auth_event.dart';
 import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/features/Auth/ui/pages/login_page.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
+import 'package:i_store/features/Wishlist/ui/wishlist_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -20,10 +22,10 @@ class ProfilePage extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          children: const [
-            _ProfileHeader(),
-            SizedBox(height: 24),
-            _ProfileActions(),
+          children: [
+            const _ProfileHeader(),
+            verticalSpace(24),
+            const _ProfileActions(),
           ],
         ),
       ),
@@ -63,7 +65,7 @@ class _ProfileHeader extends StatelessWidget {
             backgroundColor: AppTheme.borderColor,
             backgroundImage: NetworkImage(imageUrl),
           ),
-          const SizedBox(width: 16),
+          horizontalSpace(16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,7 +74,7 @@ class _ProfileHeader extends StatelessWidget {
                   name,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
-                SizedBox(height: 4),
+                verticalSpace(4),
                 Text(email, style: TextStyle(color: AppTheme.textSecondary)),
               ],
             ),
@@ -107,6 +109,14 @@ class _ProfileActions extends StatelessWidget {
             title: S.of(context)!.changeLanguage,
             onTap: () {
               _showLanguageBottomSheet(context);
+            },
+          ),
+          const Divider(height: 1),
+          _ActionTile(
+            icon: Icons.shop,
+            title: S.of(context)!.wishList,
+            onTap: () {
+              getIt<NavigationService>().push(WishlistPage());
             },
           ),
           const Divider(height: 1),
@@ -194,7 +204,7 @@ void _showLanguageBottomSheet(BuildContext context) {
                 S.of(context)!.changeLanguage,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 16),
+              verticalSpace(16),
               ListTile(
                 title: const Text("English"),
                 onTap: () {

@@ -38,7 +38,7 @@ class AuthRepositoryImpl implements AuthRepository {
       final firebaseUser = result.user!;
       return Right(_mapUser(firebaseUser));
     } catch (e) {
-      return Left(AuthFailure(FirebaseFailure.map(e)));
+      return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -78,7 +78,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
       return Right(_mapUser(firebaseUser));
     } catch (e) {
-      return Left(AuthFailure(FirebaseFailure.map(e)));
+      return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -88,7 +88,7 @@ class AuthRepositoryImpl implements AuthRepository {
       await _firebaseAuth.signOut();
       return const Right(true);
     } catch (e) {
-      return Left(AuthFailure(FirebaseFailure.map(e)));
+      return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -97,7 +97,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       return Right(_firebaseAuth.currentUser != null);
     } catch (e) {
-      return Left(AuthFailure(FirebaseFailure.map(e)));
+      return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }
 
@@ -157,7 +157,7 @@ class AuthRepositoryImpl implements AuthRepository {
       await _firebaseAuth.sendPasswordResetEmail(email: email);
       return const Right(null);
     } catch (e) {
-      return Left(AuthFailure(FirebaseFailure.map(e)));
+      return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }
 }

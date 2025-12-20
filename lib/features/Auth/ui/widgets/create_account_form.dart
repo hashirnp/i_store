@@ -40,7 +40,7 @@ class _CreateAccountFormState extends State<CreateAccountForm> {
             onChanged: (v) => context.read<AuthBloc>().add(NameChanged(v)),
           ),
 
-          const SizedBox(height: 16),
+          verticalSpace(16),
 
           AppTextField(
             controller: _emailController,
@@ -50,7 +50,7 @@ class _CreateAccountFormState extends State<CreateAccountForm> {
                 v!.isValidEmail() ? null : S.of(context)!.invalidEmail,
           ),
 
-          const SizedBox(height: 16),
+          verticalSpace(16),
 
           AppTextField(
             controller: _passwordController,

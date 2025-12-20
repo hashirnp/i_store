@@ -20,11 +20,17 @@ final class SearchProducts extends ProductEvent {
   List<Object> get props => [query];
 }
 
-final class FilterProducts extends ProductEvent {
-  final String category;
+final class ResetSearch extends ProductEvent {}
 
-  const FilterProducts(this.category);
+class GetSimilarProducts extends ProductEvent {
+  final String category;
+  final int currentProductId;
+
+  const GetSimilarProducts({
+    required this.category,
+    required this.currentProductId,
+  });
 
   @override
-  List<Object> get props => [category];
+  List<Object> get props => [category, currentProductId];
 }

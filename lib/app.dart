@@ -11,6 +11,8 @@ import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Splash/bloc/splash_bloc.dart';
 import 'package:i_store/features/Splash/ui/pages/splash_page.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
+import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart';
+import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 //for local
@@ -36,6 +38,9 @@ class App extends StatelessWidget {
         ),
         BlocProvider(create: (ctx) => getIt<HomeBloc>()),
         BlocProvider(create: (ctx) => getIt<LocaleBloc>()..add(LoadLocale())),
+        BlocProvider(
+          create: (ctx) => getIt<WishListBloc>()..add(LoadWishList()),
+        ),
       ],
       child: BlocBuilder<LocaleBloc, LocaleState>(
         buildWhen: (previous, current) {

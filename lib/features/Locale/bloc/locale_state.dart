@@ -1,31 +1,29 @@
 part of 'locale_bloc.dart';
 
-sealed class LocaleState extends Equatable {
+
+class LocaleState extends Equatable {
   final String localeCode;
+  final bool isLoading;
+  final Failure? failure;
 
-  const LocaleState({required this.localeCode});
+  const LocaleState({
+    this.localeCode = 'en',
+    this.isLoading = false,
+    this.failure,
+  });
 
-  @override
-  List<Object> get props => [localeCode];
-}
-
-final class LocaleInitial extends LocaleState {
-  const LocaleInitial({required super.localeCode});
-}
-
-final class LocaleChanged extends LocaleState {
-  const LocaleChanged({required super.localeCode});
-}
-
-final class LocaleLoaded extends LocaleState {
-  const LocaleLoaded({required super.localeCode});
-}
-
-final class LocaleFailure extends LocaleState {
-  final Failure failure;
-
-  const LocaleFailure(this.failure) : super(localeCode: "en");
+  LocaleState copyWith({
+    String? localeCode,
+    bool? isLoading,
+    Failure? failure,
+  }) {
+    return LocaleState(
+      localeCode: localeCode ?? this.localeCode,
+      isLoading: isLoading ?? this.isLoading,
+      failure: failure,
+    );
+  }
 
   @override
-  List<Object> get props => [failure, localeCode];
+  List<Object?> get props => [localeCode, isLoading, failure];
 }

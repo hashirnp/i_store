@@ -7,7 +7,8 @@ import 'package:i_store/features/Product/ui/widgets/product_error_widget.dart';
 import 'package:i_store/features/Product/ui/widgets/product_skeleton.dart';
 
 class ProductWidget extends StatelessWidget {
-  const ProductWidget({super.key});
+  final bool isFromSearch;
+  const ProductWidget({super.key, required this.isFromSearch});
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +28,12 @@ class ProductWidget extends StatelessWidget {
         }
 
         if (state is ProductLoaded) {
-          if (state.products.isEmpty) {
+          if (isFromSearch && state.products.isEmpty) {
             return const EmptyProductWidget();
           }
-
+          if (!isFromSearch && state.allProducts.isEmpty) {
+            return const EmptyProductWidget();
+          }
           return GridView.builder(
             padding: const EdgeInsets.all(16),
             shrinkWrap: true,
@@ -42,9 +45,16 @@ class ProductWidget extends StatelessWidget {
               mainAxisSpacing: 12,
               childAspectRatio: 0.699,
             ),
-            itemCount: state.products.length,
+            itemCount: isFromSearch
+                ? state.products.length
+                : state.allProducts.length,
             itemBuilder: (context, index) {
-              return ProductCard(item: state.products[index], index: index);
+              return ProductCard(
+                item: isFromSearch
+                    ? state.products[index]
+                    : state.allProducts[index],
+                index: index,
+              );
             },
           );
         }

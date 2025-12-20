@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 
 class ProductErrorWidget extends StatelessWidget {
   final String message;
@@ -19,13 +20,13 @@ class ProductErrorWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.error_outline, size: 64, color: Colors.red.shade400),
-            const SizedBox(height: 16),
+            verticalSpace(16),
             Text(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 24),
+            verticalSpace(24),
             ElevatedButton(onPressed: onRetry, child: const Text("Retry")),
           ],
         ),

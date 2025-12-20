@@ -294,6 +294,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Add to Cart'**
   String get addToCart;
+
+  /// No description provided for @wishList.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get wishList;
+
+  /// No description provided for @wishlistEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wishlist is empty'**
+  String get wishlistEmptyTitle;
+
+  /// No description provided for @wishlistEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like you haven\'t added anything yet.'**
+  String get wishlistEmptySubtitle;
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get cartEmptyTitle;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

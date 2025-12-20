@@ -33,7 +33,7 @@ class CreateAccountPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               children: [
-                const SizedBox(height: 24),
+                verticalSpace(24),
 
                 Row(
                   mainAxisAlignment: .spaceBetween,

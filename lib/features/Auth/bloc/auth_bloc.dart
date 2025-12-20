@@ -155,8 +155,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           submission: const AuthSubmissionState(status: AuthStatus.loading),
         ),
       );
-      await Future.delayed(const Duration(seconds: 3));
+
       final result = await logoutUsecase();
+
       result.fold(
         (failure) => emit(
           state.copyWith(
@@ -166,18 +167,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             ),
           ),
         ),
-        (_) {
-          emit(
-            state.copyWith(
-              submission: const AuthSubmissionState(
-                status: AuthStatus.unauthenticated,
-              ),
-            ),
-          );
-        },
+        (_) => emit(
+          const AuthState(
+            submission: AuthSubmissionState(status: AuthStatus.unauthenticated),
+          ),
+        ),
       );
-      // Handle logout logic if needed
-      emit(const AuthState());
     });
   }
 }

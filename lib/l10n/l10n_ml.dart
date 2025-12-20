@@ -107,4 +107,17 @@ class SMl extends S {
 
   @override
   String get addToCart => 'കാർട്ടിലേക്ക് ചേർക്കുക';
+
+  @override
+  String get wishList => 'വിഷ്‌ലിസ്റ്റ്';
+
+  @override
+  String get wishlistEmptyTitle => 'നിങ്ങളുടെ വിഷ്‌ലിസ്റ്റ് ശൂന്യമാണ്';
+
+  @override
+  String get wishlistEmptySubtitle =>
+      'ഇതുവരെ നിങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ലെന്ന് തോന്നുന്നു.';
+
+  @override
+  String get cartEmptyTitle => 'നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്';
 }

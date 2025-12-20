@@ -13,23 +13,40 @@ part 'locale_state.dart';
 class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
   final GetLocaleUsecase getLocaleUsecase;
   final ChangeLocaleUsecase changeLocaleUsecase;
-  LocaleBloc(this.getLocaleUsecase, this.changeLocaleUsecase)
-    : super(LocaleInitial(localeCode: "en")) {
-    on<LoadLocale>((event, emit) async {
-      final result = await getLocaleUsecase();
-      result.fold(
-        (failure) => emit(LocaleFailure(failure)),
-        (localeCode) => emit(LocaleLoaded(localeCode: localeCode)),
-      );
-    });
 
-    on<ChangeLocale>((event, emit) async {
-      final result = await changeLocaleUsecase(localeCode: event.localeCode);
-      result.fold((failure) => emit(LocaleFailure(failure)), (isChanged) {
-        if (isChanged) {
-          emit(LocaleChanged(localeCode: event.localeCode));
-        }
-      });
-    });
+  LocaleBloc(this.getLocaleUsecase, this.changeLocaleUsecase)
+    : super(const LocaleState()) {
+    on<LoadLocale>(_onLoadLocale);
+    on<ChangeLocale>(_onChangeLocale);
+  }
+
+  Future<void> _onLoadLocale(
+    LoadLocale event,
+    Emitter<LocaleState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true, failure: null));
+
+    final result = await getLocaleUsecase();
+
+    result.fold(
+      (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
+      (localeCode) =>
+          emit(state.copyWith(localeCode: localeCode, isLoading: false)),
+    );
+  }
+
+  Future<void> _onChangeLocale(
+    ChangeLocale event,
+    Emitter<LocaleState> emit,
+  ) async {
+    emit(state.copyWith(isLoading: true, failure: null));
+
+    final result = await changeLocaleUsecase(localeCode: event.localeCode);
+
+    result.fold(
+      (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
+      (_) =>
+          emit(state.copyWith(localeCode: event.localeCode, isLoading: false)),
+    );
   }
 }
