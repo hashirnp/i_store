@@ -113,7 +113,7 @@ Domain Layer
  └── Entities, UseCases, Repository Interfaces
 
 Data Layer
- └── Repository Implementations, Data Sources (API / Firebase)
+ └── Repository Implementations
 ```
 
 ### Folder Structure
