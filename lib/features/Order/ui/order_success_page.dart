@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_store/core/di/service_locator.dart';
+import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/l10n/l10n.dart';
+import 'package:flutter_confetti/flutter_confetti.dart';
 
 class OrderSuccessPage extends StatefulWidget {
   final String orderId;
@@ -52,6 +55,12 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _controller.forward();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Confetti.launch(
+        context,
+        options: const ConfettiOptions(particleCount: 100, spread: 70, y: 0.6),
+      );
+    });
   }
 
   @override
@@ -62,129 +71,135 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: SafeArea(
-        child: BlocBuilder<CartBloc, CartState>(
-          builder: (context, state) {
-            return Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const Spacer(),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        context.read<CartBloc>().add(ClearCart());
+        getIt<NavigationService>().popToRoot();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        body: SafeArea(
+          child: BlocBuilder<CartBloc, CartState>(
+            builder: (context, state) {
+              return Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const Spacer(),
 
-                  FadeTransition(
-                    opacity: _fade,
-                    child: SlideTransition(
-                      position: _slide,
-                      child: ScaleTransition(
-                        scale: _scale,
-                        child: Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: Colors.green.withValues(alpha: 0.1),
-                            shape: BoxShape.circle,
+                    FadeTransition(
+                      opacity: _fade,
+                      child: SlideTransition(
+                        position: _slide,
+                        child: ScaleTransition(
+                          scale: _scale,
+                          child: Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: Colors.green.withValues(alpha: 0.1),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.check_rounded,
+                              size: 72,
+                              color: Colors.green,
+                            ),
                           ),
-                          child: const Icon(
-                            Icons.check_rounded,
-                            size: 72,
-                            color: Colors.green,
+                        ),
+                      ),
+                    ),
+
+                    verticalSpace(24),
+
+                    Text(
+                      S.of(context)!.orderSuccessfulTitle,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+
+                    verticalSpace(8),
+
+                    Text(
+                      S.of(context)!.orderSuccessfulMessage,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+
+                    verticalSpace(32),
+
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.symmetric(vertical: 24),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 20,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          _OrderInfoTile(
+                            label: S.of(context)!.orderId,
+                            value: widget.orderId,
+                          ),
+                          _OrderInfoTile(
+                            label: S.of(context)!.transactionId,
+                            value: widget.paymentId,
+                          ),
+                          _OrderInfoTile(
+                            label: S.of(context)!.items,
+                            value: '${state.items.length}',
+                          ),
+                          const Divider(height: 24),
+                          _OrderInfoTile(
+                            label: S.of(context)!.totalAmount,
+                            value: '₹ ${state.totalPrice.toStringAsFixed(2)}',
+                            isBold: true,
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const Spacer(),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.black,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
+                        onPressed: () {
+                          context.read<CartBloc>().add(ClearCart());
+                          getIt<NavigationService>().popToRoot();
+                        },
+                        child: Text(
+                          S.of(context)!.continueShopping,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                     ),
-                  ),
-
-                  verticalSpace(24),
-
-                  Text(
-                    S.of(context)!.orderSuccessfulTitle,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-
-                  verticalSpace(8),
-
-                  Text(
-                    S.of(context)!.orderSuccessfulMessage,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey.shade600,
-                    ),
-                  ),
-
-                  verticalSpace(32),
-
-                  Container(
-                    width: double.infinity,
-                    margin: const EdgeInsets.symmetric(vertical: 24),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        _OrderInfoTile(
-                          label: S.of(context)!.orderId,
-                          value: widget.orderId,
-                        ),
-                        _OrderInfoTile(
-                          label: S.of(context)!.transactionId,
-                          value: widget.paymentId,
-                        ),
-                        _OrderInfoTile(
-                          label: S.of(context)!.items,
-                          value: '${state.items.length}',
-                        ),
-                        const Divider(height: 24),
-                        _OrderInfoTile(
-                          label: S.of(context)!.totalAmount,
-                          value: '₹ ${state.totalPrice.toStringAsFixed(2)}',
-                          isBold: true,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const Spacer(),
-
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.black,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      onPressed: () {
-                        context.read<CartBloc>().add(ClearCart());
-                        Navigator.popUntil(context, (route) => route.isFirst);
-                      },
-                      child: Text(
-                        S.of(context)!.continueShopping,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

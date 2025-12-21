@@ -58,6 +58,8 @@ import 'package:i_store/features/Checkout/domain/repositories/payment_repository
     as _i570;
 import 'package:i_store/features/Checkout/domain/usecases/create_order_usecase.dart'
     as _i895;
+import 'package:i_store/features/Checkout/domain/usecases/open_checkout_usecase.dart'
+    as _i661;
 import 'package:i_store/features/Checkout/domain/usecases/start_payment_usecase.dart'
     as _i551;
 import 'package:i_store/features/Home/bloc/home_bloc.dart' as _i295;
@@ -247,6 +249,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i480.RegisterUserUsecase>(
       () => _i480.RegisterUserUsecase(gh<_i548.AuthRepository>()),
     );
+    gh.factory<_i661.OpenCheckoutUsecase>(
+      () => _i661.OpenCheckoutUsecase(gh<_i147.PaymentService>()),
+    );
     gh.factory<_i551.StartPaymentUsecase>(
       () => _i551.StartPaymentUsecase(gh<_i147.PaymentService>()),
     );
@@ -265,6 +270,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i302.ForgotPasswordUsecase>(),
       ),
     );
+    gh.factory<_i128.CheckoutBloc>(
+      () => _i128.CheckoutBloc(
+        gh<_i551.StartPaymentUsecase>(),
+        gh<_i134.AddOrderUsecase>(),
+        gh<_i59.FirebaseAuth>(),
+      ),
+    );
     gh.factory<_i228.CartBloc>(
       () => _i228.CartBloc(
         gh<_i1002.Addtocartusecase>(),
@@ -272,12 +284,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i919.GetCartItemsUsecase>(),
         gh<_i1055.RemoveFromCartUsecase>(),
         gh<_i452.UpdateCartItemQuantityUsecase>(),
-      ),
-    );
-    gh.factory<_i128.CheckoutBloc>(
-      () => _i128.CheckoutBloc(
-        gh<_i551.StartPaymentUsecase>(),
-        gh<_i134.AddOrderUsecase>(),
       ),
     );
     gh.factory<_i679.OrderBloc>(

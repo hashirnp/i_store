@@ -16,6 +16,7 @@ import 'package:i_store/features/Order/Domain/entities/order.dart';
 import 'package:i_store/features/Order/bloc/order_bloc.dart';
 import 'package:i_store/features/Order/ui/order_success_page.dart';
 import 'package:i_store/l10n/l10n.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 class CheckoutBar extends StatefulWidget {
@@ -37,21 +38,19 @@ class _CheckoutBarState extends State<CheckoutBar> {
 
     _paymentService.registerCallbacks(
       onSuccess: (response) {
-        if (mounted) {
-          context.read<CheckoutBloc>().add(
-            PaymentSuccess(
-              paymentId: response.paymentId!,
-              orderId: response.orderId!,
-            ),
-          );
-        }
+        context.read<CheckoutBloc>().add(
+          PaymentSuccess(
+            paymentId: response.paymentId!,
+            orderId: response.orderId!,
+          ),
+        );
       },
       onError: (response) {
-        if (mounted) {
-          context.read<CheckoutBloc>().add(
-            PaymentFailed(response.message ?? 'Payment failed'),
-          );
-        }
+        final message = response.code == Razorpay.PAYMENT_CANCELLED
+            ? "Payment cancelled by user"
+            : response.message ?? "Payment failed";
+
+        context.read<CheckoutBloc>().add(PaymentFailed(message));
       },
     );
   }
@@ -61,15 +60,6 @@ class _CheckoutBarState extends State<CheckoutBar> {
     return BlocListener<CheckoutBloc, CheckoutState>(
       listener: (context, state) {
         if (state.status == CheckoutStatus.success) {
-          if (!mounted) return;
-
-          getIt<NavigationService>().push(
-            OrderSuccessPage(
-              orderId: state.orderId!,
-              paymentId: state.paymentId!,
-            ),
-          );
-
           getIt<OrderBloc>().add(
             CreateOrder(
               OrderModel(
@@ -80,6 +70,13 @@ class _CheckoutBarState extends State<CheckoutBar> {
                 orderTime: DateTime.now(),
                 userId: '',
               ),
+            ),
+          );
+
+          getIt<NavigationService>().push(
+            OrderSuccessPage(
+              orderId: state.orderId!,
+              paymentId: state.paymentId!,
             ),
           );
         }

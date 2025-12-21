@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:i_store/core/config/payment_config.dart';
+import 'package:i_store/core/error/payment_failure.dart';
 import 'package:i_store/core/network/dio_client.dart';
 import 'package:injectable/injectable.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -17,22 +18,29 @@ class PaymentService {
     required double amount,
     required String currency,
   }) async {
-    final auth =
-        'Basic ${base64Encode(utf8.encode('${paymentConfig.keyId}:${paymentConfig.keySecret}'))}';
+    if (amount <= 0) {
+      throw PaymentFailure.invalidAmount();
+    }
 
-    final response = await _dio.post(
-      'https://api.razorpay.com/v1/orders',
-      headers: {'Authorization': auth, 'Content-Type': 'application/json'},
+    try {
+      final auth =
+          'Basic ${base64Encode(utf8.encode('${paymentConfig.keyId}:${paymentConfig.keySecret}'))}';
 
-      data: {
-        'amount': int.tryParse((amount * 100).toStringAsFixed(0)),
-        'currency': currency,
-        'receipt': 'rcpt_${DateTime.now().millisecondsSinceEpoch}',
-        'payment_capture': 1,
-      },
-    );
+      final response = await _dio.post(
+        'https://api.razorpay.com/v1/orders',
+        headers: {'Authorization': auth, 'Content-Type': 'application/json'},
+        data: {
+          'amount': (amount * 100).round(),
+          'currency': currency,
+          'receipt': 'rcpt_${DateTime.now().millisecondsSinceEpoch}',
+          'payment_capture': 1,
+        },
+      );
 
-    return response.data['id'];
+      return response.data['id'];
+    } catch (_) {
+      throw PaymentFailure.network();
+    }
   }
 
   void openCheckout({
