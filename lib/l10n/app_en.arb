@@ -20,9 +20,7 @@
   "registrationFailed": "Registration failed",
   "somethingWentWrong": "Something went wrong",
 
-  /* ===========================
-   * PASSWORD RULES
-   * =========================== */
+  
   "passwordMinLength": "At least 8 characters",
   "passwordUppercase": "One uppercase letter",
   "passwordLowercase": "One lowercase letter",

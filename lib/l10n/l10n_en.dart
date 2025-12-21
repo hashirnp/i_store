@@ -12,7 +12,17 @@ class SEn extends S {
   String get loginIn => 'Log In';
 
   @override
+  String get signIn => 'Sign In';
+
+  @override
   String get welcomeBack => 'Welcome back!';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get createAccountToContinueShopping =>
+      'Create an account to continue shopping';
 
   @override
   String get email => 'Email';
@@ -21,25 +31,36 @@ class SEn extends S {
   String get password => 'Password';
 
   @override
-  String get signIn => 'Sign In';
+  String get name => 'Name';
 
   @override
   String get forgetPassword => 'Forgot Password';
 
   @override
-  String get createAccount => 'Create Account';
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your email and we’ll send you a reset link.';
+
+  @override
+  String get passwordLinkSend =>
+      'Link for resetting password is sent to your mail id';
 
   @override
   String get enterValidEmail => 'Enter a valid email';
 
   @override
-  String get enterValidPassword => 'Enter a valid password';
-
-  @override
   String get invalidEmail => 'Invalid email';
 
   @override
+  String get enterValidPassword => 'Enter a valid password';
+
+  @override
   String get registrationFailed => 'Registration failed';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
 
   @override
   String get passwordMinLength => 'At least 8 characters';
@@ -54,30 +75,6 @@ class SEn extends S {
   String get passwordNumber => 'One number';
 
   @override
-  String get products => 'Products';
-
-  @override
-  String get searchProducts => 'Search for Products';
-
-  @override
-  String get clear => 'Clear';
-
-  @override
-  String get total => 'Total';
-
-  @override
-  String get checkOut => 'Check Out';
-
-  @override
-  String get subtotal => 'Subtotal';
-
-  @override
-  String get delivery => 'Delivery';
-
-  @override
-  String get estimatedTotal => 'Estimated Total';
-
-  @override
   String get home => 'Home';
 
   @override
@@ -90,7 +87,10 @@ class SEn extends S {
   String get profile => 'Profile';
 
   @override
-  String get name => 'Name';
+  String get goBack => 'Go back';
+
+  @override
+  String get clear => 'Clear';
 
   @override
   String get changeLanguage => 'Change Language';
@@ -99,14 +99,40 @@ class SEn extends S {
   String get logout => 'Logout';
 
   @override
-  String get resetPassword => 'Rest Password';
+  String get products => 'Products';
 
   @override
-  String get passwordLinkSend =>
-      'Link for resetting password is sent to your mail id';
+  String get searchProducts => 'Search for Products';
+
+  @override
+  String get similarProducts => 'Similar products';
 
   @override
   String get addToCart => 'Add to Cart';
+
+  @override
+  String get added => 'Added';
+
+  @override
+  String get cartEmptyTitle => 'Your cart is empty';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get delivery => 'Delivery';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get estimatedTotal => 'Estimated Total';
+
+  @override
+  String get checkOut => 'Check Out';
+
+  @override
+  String get continueShopping => 'Continue shopping';
 
   @override
   String get wishList => 'Wishlist';
@@ -119,10 +145,10 @@ class SEn extends S {
       'Looks like you haven\'t added anything yet.';
 
   @override
-  String get cartEmptyTitle => 'Your cart is empty';
+  String get myOrders => 'My orders';
 
   @override
-  String get similarProducts => 'Similar products';
+  String get order => 'Order';
 
   @override
   String get orderSuccessfulTitle => 'Order Successful!';
@@ -140,13 +166,7 @@ class SEn extends S {
   String get items => 'Items';
 
   @override
-  String get totalAmount => 'Total amount';
-
-  @override
-  String get continueShopping => 'Continue shopping';
-
-  @override
-  String get myOrders => 'My orders';
+  String get qty => 'Qty';
 
   @override
   String get status => 'Status';
@@ -155,31 +175,11 @@ class SEn extends S {
   String get orderDate => 'Order date';
 
   @override
-  String get noOrdersFound => 'No orders found';
-
-  @override
-  String get somethingWentWrong => 'Something went wrong';
-
-  @override
-  String get order => 'Order';
-
-  @override
   String get placedOn => 'Placed on';
 
   @override
-  String get qty => 'Qty';
+  String get totalAmount => 'Total amount';
 
   @override
-  String get goBack => 'Go back';
-
-  @override
-  String get added => 'Added';
-
-  @override
-  String get forgotPasswordSubtitle =>
-      'Enter your email and we’ll send you a reset link.';
-
-  @override
-  String get createAccountToContinueShopping =>
-      'Create an account to continue shopping';
+  String get noOrdersFound => 'No orders found';
 }

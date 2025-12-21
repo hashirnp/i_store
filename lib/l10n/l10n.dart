@@ -103,11 +103,29 @@ abstract class S {
   /// **'Log In'**
   String get loginIn;
 
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
   /// No description provided for @welcomeBack.
   ///
   /// In en, this message translates to:
   /// **'Welcome back!'**
   String get welcomeBack;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @createAccountToContinueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to continue shopping'**
+  String get createAccountToContinueShopping;
 
   /// No description provided for @email.
   ///
@@ -121,11 +139,11 @@ abstract class S {
   /// **'Password'**
   String get password;
 
-  /// No description provided for @signIn.
+  /// No description provided for @name.
   ///
   /// In en, this message translates to:
-  /// **'Sign In'**
-  String get signIn;
+  /// **'Name'**
+  String get name;
 
   /// No description provided for @forgetPassword.
   ///
@@ -133,11 +151,23 @@ abstract class S {
   /// **'Forgot Password'**
   String get forgetPassword;
 
-  /// No description provided for @createAccount.
+  /// No description provided for @resetPassword.
   ///
   /// In en, this message translates to:
-  /// **'Create Account'**
-  String get createAccount;
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we’ll send you a reset link.'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @passwordLinkSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Link for resetting password is sent to your mail id'**
+  String get passwordLinkSend;
 
   /// No description provided for @enterValidEmail.
   ///
@@ -145,23 +175,29 @@ abstract class S {
   /// **'Enter a valid email'**
   String get enterValidEmail;
 
-  /// No description provided for @enterValidPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid password'**
-  String get enterValidPassword;
-
   /// No description provided for @invalidEmail.
   ///
   /// In en, this message translates to:
   /// **'Invalid email'**
   String get invalidEmail;
 
+  /// No description provided for @enterValidPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid password'**
+  String get enterValidPassword;
+
   /// No description provided for @registrationFailed.
   ///
   /// In en, this message translates to:
   /// **'Registration failed'**
   String get registrationFailed;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
 
   /// No description provided for @passwordMinLength.
   ///
@@ -187,54 +223,6 @@ abstract class S {
   /// **'One number'**
   String get passwordNumber;
 
-  /// No description provided for @products.
-  ///
-  /// In en, this message translates to:
-  /// **'Products'**
-  String get products;
-
-  /// No description provided for @searchProducts.
-  ///
-  /// In en, this message translates to:
-  /// **'Search for Products'**
-  String get searchProducts;
-
-  /// No description provided for @clear.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear'**
-  String get clear;
-
-  /// No description provided for @total.
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get total;
-
-  /// No description provided for @checkOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Check Out'**
-  String get checkOut;
-
-  /// No description provided for @subtotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Subtotal'**
-  String get subtotal;
-
-  /// No description provided for @delivery.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery'**
-  String get delivery;
-
-  /// No description provided for @estimatedTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimated Total'**
-  String get estimatedTotal;
-
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -259,11 +247,17 @@ abstract class S {
   /// **'Profile'**
   String get profile;
 
-  /// No description provided for @name.
+  /// No description provided for @goBack.
   ///
   /// In en, this message translates to:
-  /// **'Name'**
-  String get name;
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
 
   /// No description provided for @changeLanguage.
   ///
@@ -277,23 +271,77 @@ abstract class S {
   /// **'Logout'**
   String get logout;
 
-  /// No description provided for @resetPassword.
+  /// No description provided for @products.
   ///
   /// In en, this message translates to:
-  /// **'Rest Password'**
-  String get resetPassword;
+  /// **'Products'**
+  String get products;
 
-  /// No description provided for @passwordLinkSend.
+  /// No description provided for @searchProducts.
   ///
   /// In en, this message translates to:
-  /// **'Link for resetting password is sent to your mail id'**
-  String get passwordLinkSend;
+  /// **'Search for Products'**
+  String get searchProducts;
+
+  /// No description provided for @similarProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar products'**
+  String get similarProducts;
 
   /// No description provided for @addToCart.
   ///
   /// In en, this message translates to:
   /// **'Add to Cart'**
   String get addToCart;
+
+  /// No description provided for @added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get added;
+
+  /// No description provided for @cartEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get cartEmptyTitle;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get delivery;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @estimatedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Total'**
+  String get estimatedTotal;
+
+  /// No description provided for @checkOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Out'**
+  String get checkOut;
+
+  /// No description provided for @continueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get continueShopping;
 
   /// No description provided for @wishList.
   ///
@@ -313,17 +361,17 @@ abstract class S {
   /// **'Looks like you haven\'t added anything yet.'**
   String get wishlistEmptySubtitle;
 
-  /// No description provided for @cartEmptyTitle.
+  /// No description provided for @myOrders.
   ///
   /// In en, this message translates to:
-  /// **'Your cart is empty'**
-  String get cartEmptyTitle;
+  /// **'My orders'**
+  String get myOrders;
 
-  /// No description provided for @similarProducts.
+  /// No description provided for @order.
   ///
   /// In en, this message translates to:
-  /// **'Similar products'**
-  String get similarProducts;
+  /// **'Order'**
+  String get order;
 
   /// No description provided for @orderSuccessfulTitle.
   ///
@@ -355,23 +403,11 @@ abstract class S {
   /// **'Items'**
   String get items;
 
-  /// No description provided for @totalAmount.
+  /// No description provided for @qty.
   ///
   /// In en, this message translates to:
-  /// **'Total amount'**
-  String get totalAmount;
-
-  /// No description provided for @continueShopping.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue shopping'**
-  String get continueShopping;
-
-  /// No description provided for @myOrders.
-  ///
-  /// In en, this message translates to:
-  /// **'My orders'**
-  String get myOrders;
+  /// **'Qty'**
+  String get qty;
 
   /// No description provided for @status.
   ///
@@ -385,59 +421,23 @@ abstract class S {
   /// **'Order date'**
   String get orderDate;
 
-  /// No description provided for @noOrdersFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No orders found'**
-  String get noOrdersFound;
-
-  /// No description provided for @somethingWentWrong.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong'**
-  String get somethingWentWrong;
-
-  /// No description provided for @order.
-  ///
-  /// In en, this message translates to:
-  /// **'Order'**
-  String get order;
-
   /// No description provided for @placedOn.
   ///
   /// In en, this message translates to:
   /// **'Placed on'**
   String get placedOn;
 
-  /// No description provided for @qty.
+  /// No description provided for @totalAmount.
   ///
   /// In en, this message translates to:
-  /// **'Qty'**
-  String get qty;
+  /// **'Total amount'**
+  String get totalAmount;
 
-  /// No description provided for @goBack.
+  /// No description provided for @noOrdersFound.
   ///
   /// In en, this message translates to:
-  /// **'Go back'**
-  String get goBack;
-
-  /// No description provided for @added.
-  ///
-  /// In en, this message translates to:
-  /// **'Added'**
-  String get added;
-
-  /// No description provided for @forgotPasswordSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your email and we’ll send you a reset link.'**
-  String get forgotPasswordSubtitle;
-
-  /// No description provided for @createAccountToContinueShopping.
-  ///
-  /// In en, this message translates to:
-  /// **'Create an account to continue shopping'**
-  String get createAccountToContinueShopping;
+  /// **'No orders found'**
+  String get noOrdersFound;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {
