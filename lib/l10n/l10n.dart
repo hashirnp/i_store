@@ -414,6 +414,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Qty'**
   String get qty;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get added;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we’ll send you a reset link.'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @createAccountToContinueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to continue shopping'**
+  String get createAccountToContinueShopping;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

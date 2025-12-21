@@ -21,6 +21,7 @@ class UpdateCartItemQuantity extends CartEvent {
 
 class ClearCart extends CartEvent {}
 
+
 class LoadCartItems extends CartEvent {}
 
 class RemoveFromCart extends CartEvent {

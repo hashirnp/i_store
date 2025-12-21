@@ -86,6 +86,19 @@ This project focuses on **clean code**, **maintainable architecture**, and **pro
 
 ---
 
+## 🧩 Additional Enhancements
+
+### 🧵 String Extensions
+- Implemented **custom Dart String extensions** to improve code readability and consistency.
+- Used for capitalizing text, formatting order statuses, and cleaning UI labels.
+
+### 🚀 Onboarding Experience
+- Added a **dedicated onboarding screen** for first-time users.
+- Introduces app purpose and key features.
+- Onboarding state is persisted so it appears **only once**.
+
+---
+
 ## 🧱 Architecture
 
 The project follows **Clean Architecture** combined with a **feature-first folder structure**.

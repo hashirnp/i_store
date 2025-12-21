@@ -7,17 +7,27 @@ import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/features/Cart/ui/widgets/cart_item_tile.dart';
+import 'package:i_store/features/Cart/ui/widgets/cart_skelton.dart';
 import 'package:i_store/features/Cart/ui/widgets/check_out_bar.dart';
 import 'package:i_store/features/Cart/ui/widgets/empty_cart.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_state.dart';
 import 'package:i_store/features/Product/ui/pages/product_detail_page.dart';
-import 'package:i_store/features/Product/ui/widgets/product_skeleton.dart';
 
-class CartPage extends StatelessWidget {
+class CartPage extends StatefulWidget {
   const CartPage({super.key});
 
   static const double _checkoutBarHeight = 175;
+
+  @override
+  State<CartPage> createState() => _CartPageState();
+}
+
+class _CartPageState extends State<CartPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +38,7 @@ class CartPage extends StatelessWidget {
           if (state.status == CheckoutStatus.processing) {
             showDialog(
               context: context,
-              barrierDismissible: false, 
+              barrierDismissible: false,
               builder: (_) => const CustomLoadingDialogWithText(
                 title: 'Initiating Payment...',
               ),
@@ -37,15 +47,15 @@ class CartPage extends StatelessWidget {
 
           if (state.status == CheckoutStatus.success ||
               state.status == CheckoutStatus.failure) {
-            if (Navigator.canPop(context)) {
-              Navigator.pop(context); 
+            if (getIt<NavigationService>().canPop()) {
+              getIt<NavigationService>().pop(context);
             }
           }
         },
         child: BlocBuilder<CartBloc, CartState>(
           builder: (context, state) {
             if (state.status == CartStatus.loading) {
-              return const ProductSkeleton();
+              return const CartSkeleton();
             }
 
             if (state.items.isEmpty) {
@@ -59,7 +69,7 @@ class CartPage extends StatelessWidget {
                     16,
                     16,
                     16,
-                    _checkoutBarHeight + 16,
+                    CartPage._checkoutBarHeight + 16,
                   ),
                   itemCount: state.items.length,
                   separatorBuilder: (_, _) => verticalSpace(8),
@@ -77,7 +87,7 @@ class CartPage extends StatelessWidget {
                   right: 0,
                   bottom: 0,
                   child: SizedBox(
-                    height: _checkoutBarHeight,
+                    height: CartPage._checkoutBarHeight,
                     child: CheckoutBar(cartState: state),
                   ),
                 ),

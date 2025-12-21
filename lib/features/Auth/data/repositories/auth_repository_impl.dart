@@ -94,46 +94,6 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-  // @override
-  // Future<Either<Failure, User>> register({
-  //   required String email,
-  //   required String password,
-  //   required String name,
-  //   String? profileImage,
-  // }) async {
-  //   try {
-  //     log("starting user creation");
-  //     final result = await _firebaseAuth.createUserWithEmailAndPassword(
-  //       email: email,
-  //       password: password,
-  //     );
-  //     log("user created");
-  //     final firebaseUser = result.user!;
-  //     await firebaseUser.updateDisplayName(name);
-
-  //     final photoUrl = await _handleProfileImage(
-  //       uid: firebaseUser.uid,
-  //       profileImage: profileImage,
-  //     );
-  //     log("profile image handled");
-
-  //     await _saveUser(
-  //       uid: firebaseUser.uid,
-  //       email: email,
-  //       name: name,
-  //       photoUrl: photoUrl,
-  //     );
-  //     log("user saved to firestore");
-
-  //     await firebaseUser.updatePhotoURL(photoUrl);
-  //     log("photo URL updated");
-
-  //     return Right(_mapUser(firebaseUser));
-  //   } catch (e) {
-  //     return Left(ServerFailure(FirebaseFailure.map(e)));
-  //   }
-  // }
-
   @override
   Future<Either<Failure, bool>> logout() async {
     try {
@@ -191,21 +151,6 @@ class AuthRepositoryImpl implements AuthRepository {
       return '';
     }
   }
-
-  // Future<void> _saveUser({
-  //   required String uid,
-  //   required String email,
-  //   required String name,
-  //   required String photoUrl,
-  // }) {
-  //   return _firestore.collection('users').doc(uid).set({
-  //     'uid': uid,
-  //     'email': email,
-  //     'name': name,
-  //     'photoUrl': photoUrl,
-  //     'createdAt': FieldValue.serverTimestamp(),
-  //   });
-  // }
 
   @override
   Future<Either<Failure, void>> forgotPassword({required String email}) async {

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -18,20 +19,17 @@ import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/l10n/l10n.dart';
 
-//for local
-
-//for flavor
-
-//for get it
-
 class App extends StatelessWidget {
   const App({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
+      key: ValueKey(FirebaseAuth.instance.currentUser?.uid),
       providers: [
-        BlocProvider(create: (ctx) => getIt<SplashBloc>()..add(CheckUser())),
+        BlocProvider(
+          create: (ctx) => getIt<SplashBloc>()..add(CheckAppStart()),
+        ),
         BlocProvider(create: (ctx) => getIt<AuthBloc>()),
         BlocProvider(create: (ctx) => getIt<CartBloc>()..add(LoadCartItems())),
         BlocProvider(

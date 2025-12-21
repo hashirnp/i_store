@@ -63,17 +63,12 @@ class ProductCard extends StatelessWidget {
                   listener: (context, state) {
                     if (state.error != null &&
                         state.status == CartStatus.failure) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        showTopSnackBar(
-                          Overlay.of(context),
-                          AppToast(
-                            message: state.error!,
-                            type: ToastType.error,
-                          ),
-                          snackBarPosition: SnackBarPosition.top,
-                          padding: const EdgeInsets.all(30),
-                        );
-                      });
+                      showTopSnackBar(
+                        Overlay.of(context),
+                        AppToast(message: state.error!, type: ToastType.error),
+                        snackBarPosition: SnackBarPosition.top,
+                        padding: const EdgeInsets.all(30),
+                      );
                     }
                   },
                   child: TextButton(
@@ -116,20 +111,18 @@ class _ProductImage extends StatelessWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == WishStatus.failure) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            showTopSnackBar(
-              Overlay.of(context),
-              AppToast(message: state.error!, type: ToastType.error),
-              snackBarPosition: SnackBarPosition.top,
-              padding: const EdgeInsets.all(30),
-            );
-          });
+          showTopSnackBar(
+            Overlay.of(context),
+            AppToast(message: state.error!, type: ToastType.error),
+            snackBarPosition: SnackBarPosition.top,
+            padding: const EdgeInsets.all(30),
+          );
         }
       },
       child: Container(
         height: 175,
         decoration: BoxDecoration(
-          color: AppColors.dashboardColors[index % 4].withValues(alpha: 0.75),
+          color: AppColors.dashboardColors[index % 4].withValues(alpha: 0.6),
           borderRadius: BorderRadius.circular(28),
         ),
         child: Stack(
@@ -150,9 +143,9 @@ class _ProductImage extends StatelessWidget {
               buildWhen: (previous, current) =>
                   previous.items.length != current.items.length,
               builder: (context, state) {
-                final bool isOnWishList = state.items.any(
-                  (e) => e.id == item.id,
-                );
+                final bool isOnWishList =
+                    state.items.any((e) => e.id == item.id) &&
+                    state.status == WishStatus.success;
 
                 return Positioned(
                   top: 12,

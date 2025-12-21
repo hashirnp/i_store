@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -22,16 +20,21 @@ class WishlistRepoImple extends WishlistRepository {
     required Product product,
   }) async {
     try {
-      final cartItemRef = firestore.collection(StringConstants.wishList).doc();
+      final userId = auth.currentUser?.uid;
+      if (userId == null) {
+        return Left(ServerFailure("User not authenticated"));
+      }
 
-      await cartItemRef.set({
-        ...product.toMap(),
-        'userId': auth.currentUser?.uid,
-      });
+      final ref = firestore
+          .collection('users')
+          .doc(userId)
+          .collection(StringConstants.wishList)
+          .doc(product.id.toString());
+
+      await ref.set(product.toMap());
 
       return const Right(null);
     } catch (e) {
-      log(e.toString());
       return Left(ServerFailure(FirebaseFailure.map(e)));
     }
   }
@@ -39,17 +42,22 @@ class WishlistRepoImple extends WishlistRepository {
   @override
   Future<Either<Failure, List<Product>>> getWishLists() async {
     try {
-      final cartItemsRef = firestore.collection(StringConstants.wishList)
-        ..where("userId", isEqualTo: auth.currentUser!.uid);
+      final userId = auth.currentUser?.uid;
+      if (userId == null) {
+        return Left(ServerFailure("User not authenticated"));
+      }
 
-      final querySnapshot = await cartItemsRef.get();
+      final querySnapshot = await firestore
+          .collection('users')
+          .doc(userId)
+          .collection(StringConstants.wishList)
+          .get();
 
-      final wishListItems = querySnapshot.docs.map((doc) {
-        final data = doc.data();
-        return Product.fromMap(data);
-      }).toList();
+      final items = querySnapshot.docs
+          .map((doc) => Product.fromMap(doc.data()))
+          .toList();
 
-      return Right(wishListItems);
+      return Right(items);
     } catch (e) {
       return Left(ServerFailure(FirebaseFailure.map(e)));
     }
@@ -65,21 +73,12 @@ class WishlistRepoImple extends WishlistRepository {
         return Left(ServerFailure("User not authenticated"));
       }
 
-      final querySnapshot = await firestore
+      await firestore
+          .collection('users')
+          .doc(userId)
           .collection(StringConstants.wishList)
-          .where("userId", isEqualTo: userId)
-          .where("id", isEqualTo: int.parse(productId))
-          .get();
-
-      if (querySnapshot.docs.isEmpty) {
-        return const Right(null);
-      }
-
-      final batch = firestore.batch();
-      for (final doc in querySnapshot.docs) {
-        batch.delete(doc.reference);
-      }
-      await batch.commit();
+          .doc(productId)
+          .delete();
 
       return const Right(null);
     } catch (e) {

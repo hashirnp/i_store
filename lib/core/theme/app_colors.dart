@@ -23,7 +23,6 @@ class AppColors {
 
   static const Color error = Colors.red;
 
-  //custom
   static const Color black = Colors.black;
   static const Color white = Colors.white;
 }

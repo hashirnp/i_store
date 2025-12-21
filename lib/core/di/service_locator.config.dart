@@ -123,7 +123,6 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i295.HomeBloc>(() => _i295.HomeBloc());
-    gh.singleton<_i518.AppConfig>(() => _i518.AppConfig());
     gh.singleton<_i56.PaymentConfig>(() => _i56.PaymentConfig());
     gh.lazySingleton<_i59.FirebaseAuth>(() => customModule.firebaseAuth);
     gh.lazySingleton<_i974.FirebaseFirestore>(
@@ -146,6 +145,9 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.lazySingleton<_i69.SplashRepository>(() => _i680.SplashRepositoryImpl());
+    gh.singleton<_i518.AppConfig>(
+      () => _i518.AppConfig(gh<_i460.SharedPreferences>()),
+    );
     gh.factory<_i1072.LoadProductsUsecase>(
       () => _i1072.LoadProductsUsecase(gh<_i871.ProductRepository>()),
     );
@@ -277,6 +279,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i59.FirebaseAuth>(),
       ),
     );
+    gh.factory<_i423.SplashBloc>(
+      () => _i423.SplashBloc(
+        gh<_i518.AppConfig>(),
+        gh<_i1017.CheckuserUsecase>(),
+        gh<_i518.AppConfig>(),
+      ),
+    );
     gh.factory<_i228.CartBloc>(
       () => _i228.CartBloc(
         gh<_i1002.Addtocartusecase>(),
@@ -291,12 +300,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i134.AddOrderUsecase>(),
         gh<_i987.UpdateOrderUsecase>(),
         gh<_i108.GetOrdersUsecase>(),
-      ),
-    );
-    gh.factory<_i423.SplashBloc>(
-      () => _i423.SplashBloc(
-        gh<_i518.AppConfig>(),
-        gh<_i1017.CheckuserUsecase>(),
       ),
     );
     return this;

@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_state.dart';
-import 'package:i_store/features/Wishlist/domain/usecase/get_wishlist_items_usecase.dart';
 import 'package:i_store/features/Wishlist/domain/usecase/add_to_wishlist_usecase.dart';
+import 'package:i_store/features/Wishlist/domain/usecase/get_wishlist_items_usecase.dart';
 import 'package:i_store/features/Wishlist/domain/usecase/remove_from_wishlist_usecase.dart';
-
 import 'package:injectable/injectable.dart';
 
 @injectable
@@ -24,6 +23,7 @@ class WishListBloc extends Bloc<WishEvent, WishListState> {
 
     on<AddToWishList>(_onAdd);
     on<RemoveFromWishList>(_removeFromWishList);
+    on<ClearWishListLocal>(_onClearWishList);
   }
 
   Future<void> _getWishList(
@@ -95,5 +95,12 @@ class WishListBloc extends Bloc<WishEvent, WishListState> {
         );
       },
     );
+  }
+
+  FutureOr<void> _onClearWishList(
+    ClearWishListLocal event,
+    Emitter<WishListState> emit,
+  ) {
+    emit(WishListState(items: [], status: WishStatus.initial));
   }
 }

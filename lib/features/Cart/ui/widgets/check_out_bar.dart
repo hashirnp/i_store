@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
+import 'package:i_store/core/notification/local_notification_service.dart';
+import 'package:i_store/core/notification/notificaiton_helper.dart';
 import 'package:i_store/core/payment/payment_service.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/theme/app_theme.dart';
+import 'package:i_store/core/utils/order_notification_mapper.dart';
 import 'package:i_store/core/widgets/custom_toast.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
@@ -38,19 +41,26 @@ class _CheckoutBarState extends State<CheckoutBar> {
 
     _paymentService.registerCallbacks(
       onSuccess: (response) {
-        context.read<CheckoutBloc>().add(
-          PaymentSuccess(
-            paymentId: response.paymentId!,
-            orderId: response.orderId!,
-          ),
-        );
+        // if (!mounted) return;
+
+        getIt<NavigationService>().navigatorKey.currentContext!
+            .read<CheckoutBloc>()
+            .add(
+              PaymentSuccess(
+                paymentId: response.paymentId!,
+                orderId: response.orderId!,
+              ),
+            );
       },
       onError: (response) {
         final message = response.code == Razorpay.PAYMENT_CANCELLED
             ? "Payment cancelled by user"
             : response.message ?? "Payment failed";
+        // if (!mounted) return;
 
-        context.read<CheckoutBloc>().add(PaymentFailed(message));
+        getIt<NavigationService>().navigatorKey.currentContext!
+            .read<CheckoutBloc>()
+            .add(PaymentFailed(message));
       },
     );
   }
@@ -60,17 +70,26 @@ class _CheckoutBarState extends State<CheckoutBar> {
     return BlocListener<CheckoutBloc, CheckoutState>(
       listener: (context, state) {
         if (state.status == CheckoutStatus.success) {
-          getIt<OrderBloc>().add(
-            CreateOrder(
-              OrderModel(
-                orderId: state.orderId!,
-                paymentId: state.paymentId!,
-                products: widget.cartState.items,
-                orderStatus: OrderStatus.processing,
-                orderTime: DateTime.now(),
-                userId: '',
-              ),
-            ),
+          final order = OrderModel(
+            orderId: state.orderId!,
+            paymentId: state.paymentId!,
+            products: widget.cartState.items,
+            orderStatus: OrderStatus.processing,
+            orderTime: DateTime.now(),
+            userId: '',
+          );
+          getIt<OrderBloc>().add(CreateOrder(order));
+
+          final data = OrderNotificationMapper.map(
+            order.orderStatus,
+            order.orderId,
+          );
+
+          getIt<LocalNotificationService>().showOrderNotification(
+            id: order.orderId.hashCode,
+            title: data.title,
+            body: data.body,
+            type: NotificaitonHelper.getNotificationType(order.orderStatus),
           );
 
           getIt<NavigationService>().push(
@@ -84,10 +103,7 @@ class _CheckoutBarState extends State<CheckoutBar> {
         if (state.status == CheckoutStatus.failure) {
           showTopSnackBar(
             Overlay.of(context),
-            AppToast(
-              message: "Payment failed. Please try again.",
-              type: ToastType.error,
-            ),
+            AppToast(message: state.error!, type: ToastType.error),
             snackBarPosition: SnackBarPosition.top,
             padding: const EdgeInsets.all(30),
           );

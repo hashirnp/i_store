@@ -168,4 +168,18 @@ class SMl extends S {
 
   @override
   String get qty => 'എണ്ണം';
+
+  @override
+  String get goBack => 'തിരികെ പോകുക';
+
+  @override
+  String get added => 'ചേർത്തു';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'നിങ്ങളുടെ ഇമെയിൽ നൽകൂ, പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യാനുള്ള ലിങ്ക് ഞങ്ങൾ അയയ്ക്കും.';
+
+  @override
+  String get createAccountToContinueShopping =>
+      'ഷോപ്പിംഗ് തുടരാൻ ഒരു അക്കൗണ്ട് സൃഷ്ടിക്കുക';
 }

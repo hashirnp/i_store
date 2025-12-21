@@ -83,7 +83,6 @@ class ProductResponseModel extends Equatable {
     return [id, title, price, description, category, image, rating];
   }
 
-  //to product
   Product toProduct() {
     return Product(
       id: id,

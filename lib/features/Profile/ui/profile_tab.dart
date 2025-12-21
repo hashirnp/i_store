@@ -11,6 +11,8 @@ import 'package:i_store/features/Auth/bloc/auth_state.dart';
 import 'package:i_store/features/Auth/ui/pages/login_page.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
 import 'package:i_store/features/Order/ui/my_orders_page.dart';
+import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart';
+import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/features/Wishlist/ui/wishlist_page.dart';
 import 'package:i_store/l10n/l10n.dart';
 
@@ -19,15 +21,19 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            const _ProfileHeader(),
-            verticalSpace(24),
-            const _ProfileActions(),
-          ],
+    return Scaffold(
+      extendBody: true,
+      backgroundColor: AppTheme.backgroundColor,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              const _ProfileHeader(),
+              verticalSpace(20),
+              const _ProfileActions(),
+            ],
+          ),
         ),
       ),
     );
@@ -39,33 +45,35 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = getIt<FirebaseAuth>().currentUser?.displayName ?? "Hashir";
-    final email = getIt<FirebaseAuth>().currentUser?.email ?? "Hashir";
-    final imageUrl =
-        getIt<FirebaseAuth>().currentUser?.photoURL ??
-        "assets/images/default_profile.jpg";
+    final user = getIt<FirebaseAuth>().currentUser;
 
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceColor,
+        gradient: LinearGradient(
+          colors: [
+            AppTheme.primaryColor.withValues(alpha: .95),
+            AppTheme.primaryColor,
+          ],
+        ),
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: Colors.black.withValues(alpha: .15),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
       child: Row(
         children: [
           CircleAvatar(
-            radius: 36,
-            backgroundColor: AppTheme.borderColor,
-            backgroundImage: getIt<FirebaseAuth>().currentUser?.photoURL == null
-                ? AssetImage(imageUrl)
-                : NetworkImage(imageUrl),
+            radius: 40,
+            backgroundColor: Colors.white.withValues(alpha: .3),
+            backgroundImage: user?.photoURL != null
+                ? NetworkImage(user!.photoURL!)
+                : const AssetImage("assets/images/default_profile.jpg")
+                      as ImageProvider,
           ),
           horizontalSpace(16),
           Expanded(
@@ -73,11 +81,21 @@ class _ProfileHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  name,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  user?.displayName ?? "Guest User",
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 verticalSpace(4),
-                Text(email, style: TextStyle(color: AppTheme.textSecondary)),
+                Text(
+                  user?.email ?? "",
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: .85),
+                    fontSize: 13,
+                  ),
+                ),
               ],
             ),
           ),
@@ -98,9 +116,9 @@ class _ProfileActions extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: Colors.black.withValues(alpha: .06),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -109,42 +127,35 @@ class _ProfileActions extends StatelessWidget {
           _ActionTile(
             icon: Icons.language_outlined,
             title: S.of(context)!.changeLanguage,
-            onTap: () {
-              _showLanguageBottomSheet(context);
-            },
+            onTap: () => _showLanguageBottomSheet(context),
           ),
-          const Divider(height: 0, thickness: 0.2),
+          _divider(),
           _ActionTile(
-            icon: Icons.shop,
+            icon: Icons.favorite_border,
             title: S.of(context)!.wishList,
-            onTap: () {
-              getIt<NavigationService>().push(WishlistPage());
-            },
+            onTap: () => getIt<NavigationService>().push(WishlistPage()),
           ),
-          const Divider(height: 0, thickness: 0.2),
+          _divider(),
           _ActionTile(
-            icon: Icons.refresh,
+            icon: Icons.shopping_bag_outlined,
             title: S.of(context)!.myOrders,
-            onTap: () {
-              getIt<NavigationService>().push(MyOrdersPage());
-            },
+            onTap: () => getIt<NavigationService>().push(MyOrdersPage()),
           ),
-          const Divider(height: 0, thickness: 0.2),
+          _divider(),
           BlocConsumer<AuthBloc, AuthState>(
-            listenWhen: (previous, current) =>
-                previous.submission.status != current.submission.status,
+            listenWhen: (p, c) => p.submission.status != c.submission.status,
             listener: (context, state) {
               if (state.submission.status == AuthStatus.unauthenticated) {
-                
+                getIt<WishListBloc>().add(ClearWishListLocal());
                 getIt<NavigationService>().pushReplacement(LoginPage());
               }
             },
             builder: (context, state) {
               return _ActionTile(
                 icon: Icons.logout,
-                isLoading: state.submission.status == AuthStatus.loading,
                 title: S.of(context)!.logout,
                 isDestructive: true,
+                isLoading: state.submission.status == AuthStatus.loading,
                 onTap: () {
                   context.read<AuthBloc>().add(LogOut());
                 },
@@ -155,6 +166,8 @@ class _ProfileActions extends StatelessWidget {
       ),
     );
   }
+
+  Widget _divider() => const Divider(height: 1, thickness: .2);
 }
 
 class _ActionTile extends StatelessWidget {
@@ -177,24 +190,19 @@ class _ActionTile extends StatelessWidget {
     final color = isDestructive ? AppTheme.error : AppTheme.textPrimary;
 
     return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: Icon(icon, color: color),
-
       title: isLoading
-          ? const Align(
-              alignment: Alignment.centerLeft,
-              child: SizedBox(child: CircularProgressIndicator(strokeWidth: 2)),
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
             )
           : Text(
               title,
-              style: TextStyle(
-                color: color,
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: color, fontWeight: FontWeight.w500),
             ),
-
       trailing: isLoading ? null : const Icon(Icons.chevron_right),
-
       onTap: isLoading ? null : onTap,
     );
   }
@@ -203,9 +211,10 @@ class _ActionTile extends StatelessWidget {
 void _showLanguageBottomSheet(BuildContext context) {
   showModalBottomSheet(
     context: context,
-    useSafeArea: true,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppTheme.radiusLarge),
+      ),
     ),
     builder: (_) {
       return SafeArea(
@@ -214,33 +223,47 @@ void _showLanguageBottomSheet(BuildContext context) {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                S.of(context)!.changeLanguage,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               verticalSpace(16),
-              ListTile(
-                title: const Text("English"),
-                onTap: () {
-                  context.read<LocaleBloc>().add(
-                    ChangeLocale(localeCode: "en"),
-                  );
-                  Navigator.pop(context);
-                },
+              Text(
+                S.of(context)!.changeLanguage,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              ListTile(
-                title: const Text("Malayalam"),
-                onTap: () {
-                  context.read<LocaleBloc>().add(
-                    ChangeLocale(localeCode: "ml"),
-                  );
-                  Navigator.pop(context);
-                },
-              ),
+              verticalSpace(12),
+              _LanguageTile("English", "en"),
+              _LanguageTile("Malayalam", "ml"),
             ],
           ),
         ),
       );
     },
   );
+}
+
+class _LanguageTile extends StatelessWidget {
+  final String title;
+  final String code;
+
+  const _LanguageTile(this.title, this.code);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(title),
+      onTap: () {
+        context.read<LocaleBloc>().add(ChangeLocale(localeCode: code));
+        Navigator.pop(context);
+      },
+    );
+  }
 }

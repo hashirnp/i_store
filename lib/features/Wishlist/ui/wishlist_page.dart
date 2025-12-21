@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/theme/app_theme.dart';
-import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Product/ui/pages/product_detail_page.dart';
-import 'package:i_store/features/Product/ui/widgets/product_card.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_state.dart';
+import 'package:i_store/features/Wishlist/ui/widgets/wishlist_item.dart';
+import 'package:i_store/features/Wishlist/ui/widgets/wishlist_state_widgets.dart';
 import 'package:i_store/l10n/l10n.dart';
 
 class WishlistPage extends StatelessWidget {
@@ -16,76 +16,43 @@ class WishlistPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
-        title: Text(S.of(context)!.wishList),
+        elevation: 0,
+        centerTitle: true,
+        title: Text(
+          S.of(context)!.wishList,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
         leading: IconButton(
           onPressed: () => getIt<NavigationService>().pop(),
-          icon: Icon(Icons.chevron_left_rounded, size: 32),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded),
         ),
       ),
       body: SafeArea(
         child: BlocBuilder<WishListBloc, WishListState>(
           builder: (context, state) {
             if (state.items.isEmpty) {
-              return const _EmptyWishList();
+              return const EmptyWishlist();
             }
 
-            return Stack(
-              children: [
-                ListView.separated(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: state.items.length,
-                  separatorBuilder: (_, _) => verticalSpace(8),
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () => getIt<NavigationService>().push(
-                        ProductDetailPage(product: state.items[index]),
-                      ),
-                      child: ProductCard(
-                        item: state.items[index],
-                        index: index,
-                        showCartButton: true,
-                      ),
-                    );
-                  },
-                ),
-              ],
+            return ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              itemCount: state.items.length,
+              separatorBuilder: (c, i) => const SizedBox(height: 16),
+              itemBuilder: (context, index) {
+                final product = state.items[index];
+
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => getIt<NavigationService>().push(
+                    ProductDetailPage(product: product),
+                  ),
+                  child: WishlistItem(item: product),
+                );
+              },
             );
           },
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyWishList extends StatelessWidget {
-  const _EmptyWishList();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.shopping_cart_outlined,
-              size: 64,
-              color: AppTheme.textSecondary,
-            ),
-            verticalSpace(16),
-            Text(
-              S.of(context)!.wishlistEmptyTitle,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-            verticalSpace(8),
-            Text(
-              S.of(context)!.wishlistEmptySubtitle,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppTheme.textSecondary),
-            ),
-          ],
         ),
       ),
     );

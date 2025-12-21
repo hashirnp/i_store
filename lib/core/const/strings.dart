@@ -5,4 +5,5 @@ class StringConstants {
   static const String wishList = 'wishList';
 
   static const String orders = 'orders';
+  static const String onboardingKey = 'onboarding_completed';
 }

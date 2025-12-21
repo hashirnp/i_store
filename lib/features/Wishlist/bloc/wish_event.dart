@@ -19,3 +19,7 @@ class RemoveFromWishList extends WishEvent {
   final String productId;
   const RemoveFromWishList({required this.productId});
 }
+
+class ClearWishListLocal extends WishEvent {
+  const ClearWishListLocal();
+}

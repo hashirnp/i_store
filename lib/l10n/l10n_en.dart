@@ -168,4 +168,18 @@ class SEn extends S {
 
   @override
   String get qty => 'Qty';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get added => 'Added';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your email and we’ll send you a reset link.';
+
+  @override
+  String get createAccountToContinueShopping =>
+      'Create an account to continue shopping';
 }

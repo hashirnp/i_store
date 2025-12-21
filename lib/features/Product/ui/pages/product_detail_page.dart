@@ -71,12 +71,43 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           verticalSpace(8),
 
-          Text(
-            "₹${widget.product.price?.toStringAsFixed(2) ?? '--'}",
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: Colors.green,
-              fontWeight: FontWeight.w600,
-            ),
+          Row(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Text(
+                "₹${widget.product.price?.toStringAsFixed(2) ?? '--'}",
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Colors.green,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (widget.product.rating != null)
+                Column(
+                  mainAxisAlignment: .end,
+                  crossAxisAlignment: .end,
+                  children: [
+                    Row(
+                      children: List.generate(5, (index) {
+                        final filled =
+                            index < widget.product.rating!.rate!.round();
+                        return Icon(
+                          filled
+                              ? Icons.star_rounded
+                              : Icons.star_border_rounded,
+                          color: Colors.amber,
+                          size: 18,
+                        );
+                      }),
+                    ),
+                    Text(
+                      "(${widget.product.rating!.count})",
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
+                ),
+            ],
           ),
 
           verticalSpace(16),
@@ -102,7 +133,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
           AddToCartSection(product: widget.product),
 
-          //similar products
           SimilarProducts(),
         ],
       ),

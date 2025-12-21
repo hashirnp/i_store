@@ -7,6 +7,7 @@ import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_event.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
+import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/l10n/l10n.dart';
 import 'package:flutter_confetti/flutter_confetti.dart';
 
@@ -184,6 +185,9 @@ class _OrderSuccessPageState extends State<OrderSuccessPage>
                         ),
                         onPressed: () {
                           context.read<CartBloc>().add(ClearCart());
+                          context.read<HomeBloc>().add(
+                            NavigateToPage(index: 0),
+                          );
                           getIt<NavigationService>().popToRoot();
                         },
                         child: Text(

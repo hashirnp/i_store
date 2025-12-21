@@ -11,25 +11,32 @@ part 'splash_event.dart';
 class SplashBloc extends Bloc<SplashEvent, SplashState> {
   final AppConfig config;
   final CheckuserUsecase checkuserUsecase;
+  final AppConfig storage;
 
-  SplashBloc(this.config, this.checkuserUsecase)
+  SplashBloc(this.config, this.checkuserUsecase, this.storage)
     : super(SplashInitial(imageUrl: config.splashImage)) {
+    on<CheckAppStart>((event, emit) async {
+      await Future.delayed(const Duration(seconds: 1));
+
+      final seen = await storage.isOnboardingCompleted();
+
+      if (!seen) {
+        emit(SplashShowOnboarding(imageUrl: config.splashImage));
+      } else {
+        add(CheckUser());
+      }
+    });
+
     on<CheckUser>((event, emit) async {
-      await Future.delayed(const Duration(seconds: 2));
       final result = await checkuserUsecase();
       result.fold(
-        (failure) {
-          emit(
-            SplashError(message: failure.message, imageUrl: config.splashImage),
-          );
-        },
-        (status) {
-          if (status) {
-            emit(SplashAuthenticated(imageUrl: config.splashImage));
-          } else {
-            emit(SplashUnauthenticated(imageUrl: config.splashImage));
-          }
-        },
+        (f) =>
+            emit(SplashError(message: f.message, imageUrl: config.splashImage)),
+        (status) => emit(
+          status
+              ? SplashAuthenticated(imageUrl: config.splashImage)
+              : SplashUnauthenticated(imageUrl: config.splashImage),
+        ),
       );
     });
   }

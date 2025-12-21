@@ -7,4 +7,6 @@ sealed class SplashEvent extends Equatable {
   List<Object> get props => [];
 }
 
-final class CheckUser extends SplashEvent {}
+class CheckUser extends SplashEvent {}
+
+class CheckAppStart extends SplashEvent {}

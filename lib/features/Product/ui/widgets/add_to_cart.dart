@@ -43,17 +43,22 @@ class _AddButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<CartBloc, CartState>(
-      listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == CartStatus.failure) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            showTopSnackBar(
-              Overlay.of(context),
-              AppToast(message: state.error!, type: ToastType.error),
-              snackBarPosition: SnackBarPosition.top,
-              padding: const EdgeInsets.all(30),
-            );
-          });
+          showTopSnackBar(
+            Overlay.of(context),
+            AppToast(message: state.error!, type: ToastType.error),
+            snackBarPosition: SnackBarPosition.top,
+            padding: const EdgeInsets.all(30),
+          );
+        } else if (state.status == CartStatus.success &&
+            state.message != null) {
+          showTopSnackBar(
+            Overlay.of(context),
+            AppToast(message: state.message!, type: ToastType.success),
+            snackBarPosition: SnackBarPosition.top,
+            padding: const EdgeInsets.all(30),
+          );
         }
       },
       child: SizedBox(
@@ -94,17 +99,22 @@ class _QuantitySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<CartBloc, CartState>(
-      listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == CartStatus.failure) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            showTopSnackBar(
-              Overlay.of(context),
-              AppToast(message: state.error!, type: ToastType.error),
-              snackBarPosition: SnackBarPosition.top,
-              padding: const EdgeInsets.all(30),
-            );
-          });
+          showTopSnackBar(
+            Overlay.of(context),
+            AppToast(message: state.error!, type: ToastType.error),
+            snackBarPosition: SnackBarPosition.top,
+            padding: const EdgeInsets.all(30),
+          );
+        } else if (state.status == CartStatus.success &&
+            state.message != null) {
+          showTopSnackBar(
+            Overlay.of(context),
+            AppToast(message: state.message!, type: ToastType.success),
+            snackBarPosition: SnackBarPosition.top,
+            padding: const EdgeInsets.all(30),
+          );
         }
       },
       child: Column(

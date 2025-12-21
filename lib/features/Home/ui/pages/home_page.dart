@@ -23,8 +23,12 @@ class HomePage extends StatelessWidget {
       builder: (context, state) {
         return Scaffold(
           extendBody: true,
+
+          backgroundColor: AppColors.white,
           appBar: AppBar(
             title: Text(_title(context, state.selectedIndex)),
+            surfaceTintColor: AppColors.white,
+            scrolledUnderElevation: 0,
             actions: [
               if (state.selectedIndex == 2 &&
                   context.read<CartBloc>().state.items.isNotEmpty)

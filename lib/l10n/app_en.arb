@@ -2,61 +2,70 @@
   "@@locale": "en",
 
   "loginIn": "Log In",
+  "signIn": "Sign In",
   "welcomeBack": "Welcome back!",
+  "createAccount": "Create Account",
+  "createAccountToContinueShopping": "Create an account to continue shopping",
   "email": "Email",
   "password": "Password",
-  "signIn": "Sign In",
+  "name": "Name",
   "forgetPassword": "Forgot Password",
-  "createAccount": "Create Account",
+  "resetPassword": "Reset Password",
+  "forgotPasswordSubtitle": "Enter your email and we’ll send you a reset link.",
+  "passwordLinkSend": "Link for resetting password is sent to your mail id",
+
   "enterValidEmail": "Enter a valid email",
-  "enterValidPassword": "Enter a valid password",
   "invalidEmail": "Invalid email",
-  "registrationFailed": "Registration failed","passwordMinLength": "At least 8 characters",
+  "enterValidPassword": "Enter a valid password",
+  "registrationFailed": "Registration failed",
+  "somethingWentWrong": "Something went wrong",
+
+  /* ===========================
+   * PASSWORD RULES
+   * =========================== */
+  "passwordMinLength": "At least 8 characters",
   "passwordUppercase": "One uppercase letter",
   "passwordLowercase": "One lowercase letter",
   "passwordNumber": "One number",
-
-  "products": "Products",
-  "searchProducts": "Search for Products",
-  "clear":"Clear",
-  "total" : "Total",
-  "checkOut": "Check Out",
-  "subtotal": "Subtotal",
-  "delivery": "Delivery",
-  "estimatedTotal": "Estimated Total",
 
   "home": "Home",
   "search": "Search",
   "cart": "Cart",
   "profile": "Profile",
-
-  "name": "Name",
-
+  "goBack": "Go back",
+  "clear": "Clear",
   "changeLanguage": "Change Language",
-  "logout":"Logout",
-  "resetPassword" : "Rest Password",
-  "passwordLinkSend" : "Link for resetting password is sent to your mail id",
+  "logout": "Logout",
+
+  "products": "Products",
+  "searchProducts": "Search for Products",
+  "similarProducts": "Similar products",
+
   "addToCart": "Add to Cart",
-  "wishList":"Wishlist",
+  "added": "Added",
+  "cartEmptyTitle": "Your cart is empty",
+  "subtotal": "Subtotal",
+  "delivery": "Delivery",
+  "total": "Total",
+  "estimatedTotal": "Estimated Total",
+  "checkOut": "Check Out",
+  "continueShopping": "Continue shopping",
+
+  "wishList": "Wishlist",
   "wishlistEmptyTitle": "Your wishlist is empty",
   "wishlistEmptySubtitle": "Looks like you haven't added anything yet.",
-  "cartEmptyTitle": "Your cart is empty",  "similarProducts": "Similar products",
+
+  "myOrders": "My orders",
+  "order": "Order",
   "orderSuccessfulTitle": "Order Successful!",
   "orderSuccessfulMessage": "Thank you for your purchase.",
   "orderId": "Order ID",
   "transactionId": "Transaction ID",
   "items": "Items",
-  "totalAmount": "Total amount",
-  "continueShopping": "Continue shopping",
-    "myOrders": "My orders","status": "Status",
+  "qty": "Qty",
+  "status": "Status",
   "orderDate": "Order date",
-  "items": "Items",
-  "noOrdersFound": "No orders found",
-  "somethingWentWrong": "Something went wrong",
-  "myOrders": "My orders",
-  "order": "Order",
   "placedOn": "Placed on",
-  "qty": "Qty"
-
-
+  "totalAmount": "Total amount",
+  "noOrdersFound": "No orders found"
 }

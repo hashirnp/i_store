@@ -6,9 +6,9 @@ import 'package:i_store/features/Product/ui/widgets/product_card.dart';
 import 'package:i_store/features/Product/ui/widgets/product_error_widget.dart';
 import 'package:i_store/features/Product/ui/widgets/product_skeleton.dart';
 
-class ProductWidget extends StatelessWidget {
+class HomeProductWidget extends StatelessWidget {
   final bool isFromSearch;
-  const ProductWidget({super.key, required this.isFromSearch});
+  const HomeProductWidget({super.key, required this.isFromSearch});
 
   @override
   Widget build(BuildContext context) {

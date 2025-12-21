@@ -33,7 +33,7 @@ class AppToast extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.12),
+              color: Colors.black.withValues(alpha: .12),
               blurRadius: 18,
               offset: const Offset(0, 6),
             ),
@@ -81,21 +81,21 @@ class _ToastStyle {
     switch (type) {
       case ToastType.success:
         return const _ToastStyle(
-          backgroundColor: Color(0xFF16A34A), // green-600
+          backgroundColor: Color(0xFF16A34A),
           iconColor: Colors.white,
           icon: Icons.check_circle_outline,
         );
 
       case ToastType.error:
         return const _ToastStyle(
-          backgroundColor: Color(0xFFDC2626), // red-600
+          backgroundColor: Color(0xFFDC2626),
           iconColor: Colors.white,
           icon: Icons.error_outline,
         );
 
       case ToastType.info:
         return const _ToastStyle(
-          backgroundColor: Color(0xFF2563EB), // blue-600
+          backgroundColor: Color(0xFF2563EB),
           iconColor: Colors.white,
           icon: Icons.info_outline,
         );

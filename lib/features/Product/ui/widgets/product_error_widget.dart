@@ -26,7 +26,7 @@ class ProductErrorWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(.08),
+                color: Colors.black.withValues(alpha: .08),
                 blurRadius: 16,
                 offset: const Offset(0, 8),
               ),
@@ -35,7 +35,6 @@ class ProductErrorWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Icon with gradient background
               Container(
                 width: 72,
                 height: 72,

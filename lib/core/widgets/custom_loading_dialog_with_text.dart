@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/widgets/loading_widget.dart';
+import 'package:i_store/core/widgets/size_widgets.dart';
 
 class CustomLoadingDialogWithText extends StatelessWidget {
   final String title;
@@ -30,7 +31,7 @@ class CustomLoadingDialogWithText extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const LoadingWidget(),
-              const SizedBox(height: 16),
+              verticalSpace(16),
               Text(title, textAlign: TextAlign.center),
             ],
           ),

@@ -20,65 +20,73 @@ class CreateAccountPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (p, c) => p.submission.status != c.submission.status,
-
       listener: (context, state) {
         if (state.submission.status == AuthStatus.success) {
           context.read<HomeBloc>().add(NavigateToPage(index: 0));
-          getIt<NavigationService>().pushAndRemoveUntil(HomePage());
+          getIt<NavigationService>().pushAndRemoveUntil(const HomePage());
         }
       },
       child: Scaffold(
+        backgroundColor: theme.scaffoldBackgroundColor,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                verticalSpace(24),
-
-                Row(
-                  mainAxisAlignment: .spaceBetween,
-                  children: [
-                    IconButton(
-                      onPressed: () => getIt<NavigationService>().pop(),
-                      icon: Icon(Icons.chevron_left, size: 32),
-                    ),
-
-                    Text(
-                      S.of(context)!.createAccount,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(),
-                  ],
+                IconButton(
+                  onPressed: () => getIt<NavigationService>().pop(),
+                  icon: const Icon(Icons.arrow_back_ios_new_rounded),
                 ),
 
-                verticalSpace(24),
+                verticalSpace(16),
 
-                BlocBuilder<AuthBloc, AuthState>(
-                  buildWhen: (p, c) =>
-                      p.form.profileImage != c.form.profileImage,
-                  builder: (context, state) {
-                    return ProfileImagePicker(
-                      image: state.form.profileImage != null
-                          ? FileImage(File(state.form.profileImage!))
-                          : null,
-                      onTap: () async {
-                        final path = await pickImage();
-
-                        // ignore: use_build_context_synchronously
-                        context.read<AuthBloc>().add(
-                          ProfileImageSelected(path),
-                        );
-                      },
-                    );
-                  },
+                Text(
+                  S.of(context)!.createAccount,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
 
-                verticalSpace(24),
-                const CreateAccountForm(),
+                verticalSpace(8),
+
+                Text(
+                  S.of(context)!.createAccountToContinueShopping,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+
+                verticalSpace(32),
+
+                Center(
+                  child: BlocBuilder<AuthBloc, AuthState>(
+                    buildWhen: (p, c) =>
+                        p.form.profileImage != c.form.profileImage,
+                    builder: (context, state) {
+                      return ProfileImagePicker(
+                        image: state.form.profileImage != null
+                            ? FileImage(File(state.form.profileImage!))
+                            : null,
+                        onTap: () async {
+                          final path = await pickImage();
+                          // ignore: use_build_context_synchronously
+                          context.read<AuthBloc>().add(
+                            ProfileImageSelected(path!),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+
+                verticalSpace(32),
+
+                CreateAccountForm(),
               ],
             ),
           ),
@@ -87,9 +95,9 @@ class CreateAccountPage extends StatelessWidget {
     );
   }
 
-  Future<dynamic> pickImage() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+  Future<String?> pickImage() async {
+    final picker = ImagePicker();
+    final image = await picker.pickImage(source: ImageSource.gallery);
     return image?.path;
   }
 }
