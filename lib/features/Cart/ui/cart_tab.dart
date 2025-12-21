@@ -6,7 +6,7 @@ import 'package:i_store/core/widgets/custom_loading_dialog_with_text.dart';
 import 'package:i_store/core/widgets/size_widgets.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
-import 'package:i_store/features/Cart/ui/widgets/cart_item_title.dart';
+import 'package:i_store/features/Cart/ui/widgets/cart_item_tile.dart';
 import 'package:i_store/features/Cart/ui/widgets/check_out_bar.dart';
 import 'package:i_store/features/Cart/ui/widgets/empty_cart.dart';
 import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';

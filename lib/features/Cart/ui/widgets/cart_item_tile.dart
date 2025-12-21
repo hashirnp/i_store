@@ -13,33 +13,46 @@ class CartItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.surfaceColor,
-        borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+        borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          // Product Image
           ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.network(
-              item.product.image ?? '',
-              width: 64,
-              height: 64,
-              fit: BoxFit.contain,
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              color: Colors.grey.shade100,
+              width: 72,
+              height: 72,
+              child: Image.network(
+                item.product.image ?? '',
+                fit: BoxFit.contain,
+                errorBuilder: (_, __, ___) => const Icon(
+                  Icons.image_not_supported_outlined,
+                  size: 28,
+                  color: Colors.grey,
+                ),
+              ),
             ),
           ),
 
-          horizontalSpace(12),
+          horizontalSpace(14),
 
+          // Product Details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,19 +61,50 @@ class CartItemTile extends StatelessWidget {
                   item.product.title ?? '',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  ),
                 ),
+
                 verticalSpace(6),
+
                 Text(
                   "₹${item.product.price?.toStringAsFixed(2)}",
-                  style: const TextStyle(color: AppTheme.textSecondary),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.green.shade700,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
           ),
 
-          Row(
+          // Quantity Controls
+          Column(
             children: [
+              _QtyButton(
+                icon: Icons.add,
+                onTap: () {
+                  context.read<CartBloc>().add(
+                    UpdateCartItemQuantity(
+                      id: item.product.id.toString(),
+                      quantity: item.quantity + 1,
+                    ),
+                  );
+                },
+              ),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(
+                  item.quantity.toString(),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+
               _QtyButton(
                 icon: Icons.remove,
                 onTap: () {
@@ -74,24 +118,6 @@ class CartItemTile extends StatelessWidget {
                             quantity: item.quantity - 1,
                           ),
                         );
-                },
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(
-                  item.quantity.toString(),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-              _QtyButton(
-                icon: Icons.add,
-                onTap: () {
-                  context.read<CartBloc>().add(
-                    UpdateCartItemQuantity(
-                      id: item.product.id.toString(),
-                      quantity: item.quantity + 1,
-                    ),
-                  );
                 },
               ),
             ],
@@ -111,16 +137,17 @@ class _QtyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(8),
       onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
       child: Container(
-        width: 32,
-        height: 32,
+        width: 34,
+        height: 34,
         decoration: BoxDecoration(
-          border: Border.all(color: AppTheme.borderColor),
-          borderRadius: BorderRadius.circular(8),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppTheme.borderColor.withOpacity(.6)),
         ),
-        child: Icon(icon, size: 18),
+        child: Icon(icon, size: 18, color: Colors.black87),
       ),
     );
   }

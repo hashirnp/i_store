@@ -84,7 +84,10 @@ class _CheckoutBarState extends State<CheckoutBar> {
         if (state.status == CheckoutStatus.failure) {
           showTopSnackBar(
             Overlay.of(context),
-            ErrorToast(maxLines: 3, message: state.error),
+            AppToast(
+              message: "Payment failed. Please try again.",
+              type: ToastType.error,
+            ),
             snackBarPosition: SnackBarPosition.top,
             padding: const EdgeInsets.all(30),
           );

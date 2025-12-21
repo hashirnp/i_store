@@ -48,7 +48,10 @@ class _AuthFormState extends State<AuthForm> {
         if (state.submission.status == AuthStatus.failure) {
           showTopSnackBar(
             Overlay.of(context),
-            ErrorToast(maxLines: 3, message: state.submission.error!),
+            AppToast(
+              message: state.submission.error!,
+              type: ToastType.error,
+            ),
             snackBarPosition: SnackBarPosition.top,
             padding: const EdgeInsets.all(30),
           );
@@ -97,8 +100,7 @@ class _AuthFormState extends State<AuthForm> {
               ),
 
               verticalSpace(12),
-              
-              
+
               ElevatedButton(
                 onPressed:
                     state.form.isLoginValid &&
@@ -121,9 +123,7 @@ class _AuthFormState extends State<AuthForm> {
                   backgroundColor: WidgetStateProperty.resolveWith<Color?>((
                     Set<WidgetState> states,
                   ) {
-                    return AppColors.grey.withValues(
-                      alpha: 0.1,
-                    ); 
+                    return AppColors.grey.withValues(alpha: 0.1);
                   }),
                 ),
                 onPressed: () {

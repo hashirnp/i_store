@@ -66,7 +66,10 @@ class ProductCard extends StatelessWidget {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         showTopSnackBar(
                           Overlay.of(context),
-                          ErrorToast(maxLines: 3, message: state.error),
+                          AppToast(
+                            message: state.error!,
+                            type: ToastType.error,
+                          ),
                           snackBarPosition: SnackBarPosition.top,
                           padding: const EdgeInsets.all(30),
                         );
@@ -116,7 +119,7 @@ class _ProductImage extends StatelessWidget {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             showTopSnackBar(
               Overlay.of(context),
-              ErrorToast(maxLines: 3, message: state.error),
+              AppToast(message: state.error!, type: ToastType.error),
               snackBarPosition: SnackBarPosition.top,
               padding: const EdgeInsets.all(30),
             );

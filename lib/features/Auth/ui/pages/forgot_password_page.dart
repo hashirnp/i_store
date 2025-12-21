@@ -40,7 +40,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             showTopSnackBar(
               Overlay.of(context),
-              ErrorToast(maxLines: 3, message: S.of(context)!.passwordLinkSend),
+              AppToast(
+                message: S.of(context)!.passwordLinkSend,
+                type: ToastType.error,
+              ),
+
               snackBarPosition: SnackBarPosition.top,
               padding: const EdgeInsets.all(30),
             );
@@ -61,7 +65,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     crossAxisAlignment: .center,
                     mainAxisAlignment: .center,
                     children: [
-                      
                       verticalSpace(maxHeight * 0.05),
 
                       Row(
@@ -71,7 +74,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                             onPressed: () => getIt<NavigationService>().pop(),
                             icon: Icon(Icons.chevron_left, size: 32),
                           ),
-                          
+
                           Text(
                             S.of(context)!.forgetPassword,
 
@@ -84,7 +87,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
                       verticalSpace(maxHeight * 0.3),
 
-                      
                       AppTextField(
                         controller: _emailController,
                         hint: S.of(context)!.email,
