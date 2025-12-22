@@ -135,7 +135,7 @@ class _QuantitySelector extends StatelessWidget {
             child: Column(
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: .spaceEvenly,
                   children: [
                     _ActionButton(
                       icon: Icons.remove,

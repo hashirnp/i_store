@@ -22,4 +22,5 @@ abstract class CustomModule {
 
   @lazySingleton
   Razorpay get razorpay => Razorpay();
+
 }

@@ -36,7 +36,7 @@ class CreateAccountPage extends StatelessWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 IconButton(
                   onPressed: () => getIt<NavigationService>().pop(),

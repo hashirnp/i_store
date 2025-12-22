@@ -4,17 +4,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
+import 'package:i_store/core/payment/bloc/payment_bloc.dart';
 import 'package:i_store/core/theme/app_theme.dart';
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart';
+import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_event.dart';
-import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
 import 'package:i_store/features/Home/bloc/home_bloc.dart';
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart';
 import 'package:i_store/features/Order/bloc/order_bloc.dart';
 import 'package:i_store/features/Product/bloc/product_bloc.dart';
 import 'package:i_store/features/Splash/bloc/splash_bloc.dart';
 import 'package:i_store/features/Splash/ui/pages/splash_page.dart';
-import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_bloc.dart';
 import 'package:i_store/features/Wishlist/bloc/wish_event.dart';
 import 'package:i_store/l10n/l10n.dart';
@@ -40,8 +40,8 @@ class App extends StatelessWidget {
         BlocProvider(
           create: (ctx) => getIt<WishListBloc>()..add(LoadWishList()),
         ),
-        BlocProvider(create: (ctx) => getIt<CheckoutBloc>()),
         BlocProvider(create: (ctx) => getIt<OrderBloc>()),
+        BlocProvider(create: (ctx) => getIt<PaymentBloc>()),
       ],
       child: BlocBuilder<LocaleBloc, LocaleState>(
         buildWhen: (previous, current) {

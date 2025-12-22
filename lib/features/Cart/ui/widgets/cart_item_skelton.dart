@@ -19,7 +19,7 @@ class CartItemTileSkeleton extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: .center,
           children: [
             _box(width: 72, height: 50, radius: 14),
 
@@ -27,7 +27,7 @@ class CartItemTileSkeleton extends StatelessWidget {
 
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   _box(height: 14, width: double.infinity),
                   verticalSpace(6),

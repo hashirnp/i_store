@@ -39,7 +39,7 @@ class OrdersList extends StatelessWidget {
               ],
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 OrderHeader(order),
                 const SizedBox(height: 12),

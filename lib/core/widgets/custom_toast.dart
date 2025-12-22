@@ -40,7 +40,7 @@ class AppToast extends StatelessWidget {
           ],
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .center,
           children: [
             Icon(style.icon, color: style.iconColor, size: 22),
 

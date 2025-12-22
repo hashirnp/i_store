@@ -46,7 +46,7 @@ class OrderItemTile extends StatelessWidget {
           verticalSpace(12),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   cartItem.product.title ?? 'Product',

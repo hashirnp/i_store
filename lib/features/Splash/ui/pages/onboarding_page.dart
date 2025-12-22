@@ -105,7 +105,7 @@ class _OnboardPage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(32),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: .center,
         children: [
           Image.asset(data.image, height: 220),
           verticalSpace(32),

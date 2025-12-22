@@ -14,7 +14,7 @@ class PasswordRules extends StatelessWidget {
       buildWhen: (p, c) => p.form.password.value != c.form.password.value,
       builder: (context, state) {
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             _RuleItem(
               label: S.of(context)!.passwordMinLength,

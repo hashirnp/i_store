@@ -37,7 +37,7 @@ class ProductCard extends StatelessWidget {
         getIt<NavigationService>().push(ProductDetailPage(product: item));
       },
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           _ProductImage(item: item, index: index),
           verticalSpace(12),
@@ -128,7 +128,7 @@ class _ProductImage extends StatelessWidget {
         child: Stack(
           children: [
             Container(
-              alignment: Alignment.center,
+              alignment: .center,
               padding: const EdgeInsets.all(24),
               child: Image.network(
                 item.image ?? '',

@@ -51,7 +51,7 @@ class CartItemTile extends StatelessWidget {
           ],
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: .center,
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(14),
@@ -75,7 +75,7 @@ class CartItemTile extends StatelessWidget {
 
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Text(
                     item.product.title ?? '',

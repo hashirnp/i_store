@@ -53,7 +53,7 @@ class _CreateAccountFormState extends State<CreateAccountForm> {
     return Form(
       key: _formKey,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Text(S.of(context)!.name, style: theme.textTheme.labelMedium),
           verticalSpace(6),

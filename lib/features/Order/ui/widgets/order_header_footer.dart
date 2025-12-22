@@ -11,7 +11,7 @@ class OrderHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Text(
           '${S.of(context)!.order} #${order.orderId}',
@@ -39,7 +39,7 @@ class OrderFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: .spaceBetween,
       children: [
         StatusChip(order.orderStatus),
         Text(

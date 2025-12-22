@@ -20,7 +20,13 @@ import 'package:i_store/core/navigation/navigation_service.dart' as _i8;
 import 'package:i_store/core/network/dio_client.dart' as _i503;
 import 'package:i_store/core/notification/local_notification_service.dart'
     as _i377;
-import 'package:i_store/core/payment/payment_service.dart' as _i147;
+import 'package:i_store/core/payment/bloc/payment_bloc.dart' as _i745;
+import 'package:i_store/core/payment/data/repositories/payment_repo_imple.dart'
+    as _i91;
+import 'package:i_store/core/payment/domain/repositories/payment_repository.dart'
+    as _i791;
+import 'package:i_store/core/payment/domain/usecases/start_payment_usecase.dart'
+    as _i597;
 import 'package:i_store/features/Auth/bloc/auth_bloc.dart' as _i1031;
 import 'package:i_store/features/Auth/data/repositories/auth_repository_impl.dart'
     as _i93;
@@ -53,15 +59,6 @@ import 'package:i_store/features/Cart/domain/usecase/remove_from_cart_usecase.da
     as _i1055;
 import 'package:i_store/features/Cart/domain/usecase/update_cart_item_quantity.dart'
     as _i452;
-import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart' as _i128;
-import 'package:i_store/features/Checkout/domain/repositories/payment_repository.dart'
-    as _i570;
-import 'package:i_store/features/Checkout/domain/usecases/create_order_usecase.dart'
-    as _i895;
-import 'package:i_store/features/Checkout/domain/usecases/open_checkout_usecase.dart'
-    as _i661;
-import 'package:i_store/features/Checkout/domain/usecases/start_payment_usecase.dart'
-    as _i551;
 import 'package:i_store/features/Home/bloc/home_bloc.dart' as _i295;
 import 'package:i_store/features/Locale/bloc/locale_bloc.dart' as _i313;
 import 'package:i_store/features/Locale/data/repositories/locale_repository_impl.dart'
@@ -132,9 +129,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i135.Razorpay>(() => customModule.razorpay);
     gh.lazySingleton<_i8.NavigationService>(() => _i8.NavigationService());
     gh.lazySingleton<_i503.DioClient>(() => _i503.DioClient());
-    gh.factory<_i895.CreateOrderUsecase>(
-      () => _i895.CreateOrderUsecase(gh<_i570.PaymentRepository>()),
-    );
     gh.lazySingleton<_i871.ProductRepository>(
       () => _i1056.ProductRepositoryImpl(gh<_i503.DioClient>()),
     );
@@ -175,19 +169,18 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i798.ProductBloc>(
       () => _i798.ProductBloc(gh<_i1072.LoadProductsUsecase>()),
     );
+    gh.lazySingleton<_i791.PaymentRepository>(
+      () => _i91.RazorpayPaymentRepository(
+        gh<_i135.Razorpay>(),
+        gh<_i503.DioClient>(),
+        gh<_i56.PaymentConfig>(),
+      ),
+    );
     gh.lazySingleton<_i359.OrderRepository>(
       () => _i16.OrderRepositoryImpl(
         gh<_i59.FirebaseAuth>(),
         gh<_i974.FirebaseFirestore>(),
       ),
-    );
-    gh.lazySingleton<_i147.PaymentService>(
-      () => _i147.PaymentService(
-        gh<_i135.Razorpay>(),
-        gh<_i503.DioClient>(),
-        gh<_i56.PaymentConfig>(),
-      ),
-      dispose: (i) => i.dispose(),
     );
     gh.factory<_i452.UpdateCartItemQuantityUsecase>(
       () => _i452.UpdateCartItemQuantityUsecase(gh<_i601.CartRepository>()),
@@ -251,11 +244,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i480.RegisterUserUsecase>(
       () => _i480.RegisterUserUsecase(gh<_i548.AuthRepository>()),
     );
-    gh.factory<_i661.OpenCheckoutUsecase>(
-      () => _i661.OpenCheckoutUsecase(gh<_i147.PaymentService>()),
-    );
-    gh.factory<_i551.StartPaymentUsecase>(
-      () => _i551.StartPaymentUsecase(gh<_i147.PaymentService>()),
+    gh.factory<_i597.StartPaymentUseCase>(
+      () => _i597.StartPaymentUseCase(gh<_i791.PaymentRepository>()),
     );
     gh.factory<_i313.LocaleBloc>(
       () => _i313.LocaleBloc(
@@ -270,13 +260,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i567.CompleteProfileUsecase>(),
         gh<_i746.LogoutUsecase>(),
         gh<_i302.ForgotPasswordUsecase>(),
-      ),
-    );
-    gh.factory<_i128.CheckoutBloc>(
-      () => _i128.CheckoutBloc(
-        gh<_i551.StartPaymentUsecase>(),
-        gh<_i134.AddOrderUsecase>(),
-        gh<_i59.FirebaseAuth>(),
       ),
     );
     gh.factory<_i423.SplashBloc>(
@@ -300,6 +283,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i134.AddOrderUsecase>(),
         gh<_i987.UpdateOrderUsecase>(),
         gh<_i108.GetOrdersUsecase>(),
+      ),
+    );
+    gh.factory<_i745.PaymentBloc>(
+      () => _i745.PaymentBloc(
+        gh<_i791.PaymentRepository>(),
+        gh<_i597.StartPaymentUseCase>(),
       ),
     );
     return this;

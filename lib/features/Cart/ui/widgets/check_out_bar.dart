@@ -4,7 +4,11 @@ import 'package:i_store/core/di/service_locator.dart';
 import 'package:i_store/core/navigation/navigation_service.dart';
 import 'package:i_store/core/notification/local_notification_service.dart';
 import 'package:i_store/core/notification/notificaiton_helper.dart';
-import 'package:i_store/core/payment/payment_service.dart';
+import 'package:i_store/core/payment/bloc/payment_bloc.dart';
+import 'package:i_store/core/payment/bloc/payment_event.dart';
+import 'package:i_store/core/payment/bloc/payment_state.dart';
+import 'package:i_store/core/payment/domain/entities/payment_context.dart';
+import 'package:i_store/core/payment/domain/entities/payment_request.dart';
 import 'package:i_store/core/theme/app_colors.dart';
 import 'package:i_store/core/theme/app_theme.dart';
 import 'package:i_store/core/utils/order_notification_mapper.dart';
@@ -12,72 +16,31 @@ import 'package:i_store/core/widgets/custom_toast.dart';
 import 'package:i_store/features/Cart/bloc/cart_bloc.dart';
 import 'package:i_store/features/Cart/bloc/cart_state.dart';
 import 'package:i_store/features/Cart/ui/widgets/check_out_text_widget.dart';
-import 'package:i_store/features/Checkout/bloc/check_out_bloc.dart';
-import 'package:i_store/features/Checkout/bloc/check_out_event.dart';
-import 'package:i_store/features/Checkout/bloc/check_out_state.dart';
 import 'package:i_store/features/Order/Domain/entities/order.dart';
 import 'package:i_store/features/Order/bloc/order_bloc.dart';
 import 'package:i_store/features/Order/ui/order_success_page.dart';
 import 'package:i_store/l10n/l10n.dart';
-import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
-class CheckoutBar extends StatefulWidget {
+class CheckoutBar extends StatelessWidget {
   final CartState cartState;
+
   const CheckoutBar({super.key, required this.cartState});
 
   @override
-  State<CheckoutBar> createState() => _CheckoutBarState();
-}
-
-class _CheckoutBarState extends State<CheckoutBar> {
-  late final PaymentService _paymentService;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _paymentService = getIt<PaymentService>();
-
-    _paymentService.registerCallbacks(
-      onSuccess: (response) {
-        // if (!mounted) return;
-
-        getIt<NavigationService>().navigatorKey.currentContext!
-            .read<CheckoutBloc>()
-            .add(
-              PaymentSuccess(
-                paymentId: response.paymentId!,
-                orderId: response.orderId!,
-              ),
-            );
-      },
-      onError: (response) {
-        final message = response.code == Razorpay.PAYMENT_CANCELLED
-            ? "Payment cancelled by user"
-            : response.message ?? "Payment failed";
-        // if (!mounted) return;
-
-        getIt<NavigationService>().navigatorKey.currentContext!
-            .read<CheckoutBloc>()
-            .add(PaymentFailed(message));
-      },
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return BlocListener<CheckoutBloc, CheckoutState>(
+    return BlocListener<PaymentBloc, PaymentState>(
       listener: (context, state) {
-        if (state.status == CheckoutStatus.success) {
+        if (state.success != null) {
           final order = OrderModel(
-            orderId: state.orderId!,
-            paymentId: state.paymentId!,
-            products: widget.cartState.items,
+            orderId: state.success!.orderId!,
+            paymentId: state.success!.paymentId!,
+            products: cartState.items,
             orderStatus: OrderStatus.processing,
             orderTime: DateTime.now(),
             userId: '',
           );
+
           getIt<OrderBloc>().add(CreateOrder(order));
 
           final data = OrderNotificationMapper.map(
@@ -94,24 +57,28 @@ class _CheckoutBarState extends State<CheckoutBar> {
 
           getIt<NavigationService>().push(
             OrderSuccessPage(
-              orderId: state.orderId!,
-              paymentId: state.paymentId!,
+              orderId: order.orderId,
+              paymentId: order.paymentId,
             ),
           );
+
+          context.read<PaymentBloc>().add(ClearPayment());
         }
 
-        if (state.status == CheckoutStatus.failure) {
+        if (state.error != null) {
           showTopSnackBar(
             Overlay.of(context),
             AppToast(message: state.error!, type: ToastType.error),
             snackBarPosition: SnackBarPosition.top,
             padding: const EdgeInsets.all(30),
           );
+
+          context.read<PaymentBloc>().add(ClearPayment());
         }
       },
       child: Container(
         height: 175,
-        alignment: Alignment.bottomCenter,
+        alignment: .bottomCenter,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppTheme.surfaceColor,
@@ -127,30 +94,40 @@ class _CheckoutBarState extends State<CheckoutBar> {
           builder: (context, state) {
             return Column(
               mainAxisAlignment: .end,
-              spacing: 8,
               children: [
                 CheckOutTextWidget(
                   isBold: false,
                   label: S.of(context)!.subtotal,
                   value: "₹${state.totalPrice.toStringAsFixed(2)}",
                 ),
-
+                const SizedBox(height: 8),
                 CheckOutTextWidget(
                   isBold: false,
                   label: S.of(context)!.delivery,
                   value: "Free",
                 ),
-
+                const SizedBox(height: 8),
                 CheckOutTextWidget(
                   isBold: true,
                   label: S.of(context)!.estimatedTotal,
                   value: "₹${state.totalPrice.toStringAsFixed(2)}",
                 ),
+                const SizedBox(height: 12),
 
                 GestureDetector(
                   onTap: () {
-                    context.read<CheckoutBloc>().add(
-                      CheckoutStarted(amount: state.totalPrice),
+                    context.read<PaymentBloc>().add(
+                      StartPayment(
+                        PaymentRequest(
+                          amount: state.totalPrice,
+                          currency: 'INR',
+                          email: 'user@email.com',
+                          contact: '9999999999',
+                          referenceId:
+                              'order_${DateTime.now().millisecondsSinceEpoch}',
+                          context: PaymentContextType.order,
+                        ),
+                      ),
                     );
                   },
                   child: Container(
@@ -168,12 +145,12 @@ class _CheckoutBarState extends State<CheckoutBar> {
                       ],
                     ),
                     alignment: .center,
-                    child: Text(
-                      S.of(context)!.checkOut,
+                    child: const Text(
+                      'Checkout',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
-                        fontWeight: .w600,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),

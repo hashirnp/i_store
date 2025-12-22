@@ -33,7 +33,7 @@ class WishlistItem extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: .center,
           children: [
             _WishlistThumbnail(item: item),
             verticalSpace(14),
@@ -81,7 +81,7 @@ class _WishlistDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Text(
             item.title ?? '',

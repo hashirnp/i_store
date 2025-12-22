@@ -78,7 +78,7 @@ class _ProfileHeader extends StatelessWidget {
           horizontalSpace(16),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   user?.displayName ?? "Guest User",

@@ -81,14 +81,14 @@ class _SplashViewState extends State<_SplashView>
         height: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: .topLeft,
+            end: .bottomRight,
             colors: [Color(0xFFF9FAFB), Color(0xFFEFF1F5)],
           ),
         ),
         child: SafeArea(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: .center,
             children: [
               FadeTransition(
                 opacity: _opacity,
